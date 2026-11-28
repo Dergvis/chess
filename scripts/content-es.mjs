@@ -1,4 +1,5 @@
-import {preschoolPages} from './guides-es.mjs';
+import {preschoolPages,piezasPages,piezasGuia} from './guides-es.mjs';
+export {piezasGuia};
 export {preschoolTable} from './guides-es.mjs';
 // Spanish (neutral Latin American, "tú") site content. Each page names its English twin for hreflang.
 export const description='CHEZZIES es un juego de aventuras de ajedrez para niños. Explora un mundo de fantasía y practica ajedrez con retos interactivos, gratis en tu navegador.';
@@ -94,4 +95,4 @@ export const keyFacts=[
   ['Idioma','Español (también disponible en inglés).']
 ];
 
-pages.push(...preschoolPages);
+pages.push(...preschoolPages,...piezasPages);

@@ -44,3 +44,42 @@ export const preschoolPages=[
  ],links:['aprender-ajedrez-para-ninos','ajedrez-para-preescolar','padres']}
 
 ];
+
+// Hipótesis #142 (UX 28.11.2026): par en español de /how-do-chess-pieces-move/. Sin hreflang con #97 hasta el 24.12 (#97 en medición).
+// [nombre, código, casilla, cómo se mueve, cómo captura, valor, regla en una línea, párrafo]
+export const piezasGuia=[
+ ['Peón','p','e2','Una casilla hacia adelante. Desde su casilla inicial puede avanzar dos, si las dos están libres.','Una casilla en diagonal hacia adelante. Nunca captura de frente.','1',
+  'El peón avanza recto y captura en diagonal.',
+  'El peón nunca retrocede. Si otra pieza está justo delante, no puede avanzar, aunque pueda capturar a un lado. En el tablero, los puntos muestran las dos casillas del primer movimiento y los círculos, dónde podría capturar.'],
+ ['Caballo','n','d4','En forma de L: dos casillas en una dirección y una hacia un lado.','Captura en la casilla donde cae.','3',
+  'El caballo salta en L y puede pasar por encima de otras piezas.',
+  'Es la única pieza que salta. Un truco para niños: cuenta en voz alta «uno, dos, giro, uno». Otro: el caballo siempre cae en una casilla del otro color. Desde el centro tiene ocho saltos posibles; desde una esquina, solo dos. Por eso es más fuerte en el centro.'],
+ ['Alfil','b','d4','En diagonal, todas las casillas libres que quiera.','Captura la primera pieza que encuentra en su diagonal.','3',
+  'El alfil se desliza en diagonal y siempre se queda en su color.',
+  'Un alfil que empieza en casilla clara se queda en casillas claras toda la partida. Cada jugador tiene un alfil de casillas claras y otro de oscuras, y juntos llegan a todo el tablero. El alfil no salta: cualquier pieza en el camino lo detiene.'],
+ ['Torre','r','d4','En línea recta por filas y columnas, todas las casillas libres que quiera.','Captura la primera pieza que encuentra en esa línea.','5',
+  'La torre va recta: hacia adelante, hacia atrás y a los lados.',
+  'Las torres empiezan en las esquinas y se vuelven fuertes cuando el tablero se abre. Dos torres en la misma fila o columna forman un gran equipo. La torre también participa en el enroque, un movimiento especial con el rey.'],
+ ['Reina','q','d4','En cualquier línea recta o diagonal, todas las casillas libres que quiera.','Captura la primera pieza que encuentra en cualquiera de esas direcciones.','9',
+  'La reina (también llamada dama) se mueve como la torre y el alfil juntos.',
+  'Es la pieza más fuerte, por eso los principiantes la sacan demasiado pronto y el rival la persigue. Un buen hábito: antes de mover la reina, mira si una pieza enemiga podría atacarla en la casilla nueva.'],
+ ['Rey','k','d4','Una casilla en cualquier dirección.','Una casilla en cualquier dirección, pero nunca a una casilla atacada.','—',
+  'El rey avanza de una en una casilla y nunca puede quedarse en jaque.',
+  'El rey no tiene valor en puntos porque la partida termina cuando queda atrapado. Nunca puede moverse a una casilla atacada, y los dos reyes nunca pueden estar uno al lado del otro. Al final de la partida, con menos piezas, el rey se vuelve un luchador activo.']
+];
+export const piezasPages=[
+{slug:'como-se-mueven-las-piezas-de-ajedrez',en:null,title:'Cómo se mueven las piezas de ajedrez para niños | CHEZZIES',h1:'¿Cómo se mueven las piezas de ajedrez?',
+ meta:'Por el equipo de CHEZZIES · Actualizado en noviembre de 2026',
+ intro:'Torre: recto. Alfil: en diagonal. Reina: recto o en diagonal. Rey: una casilla. Caballo: salta en L. Peón: avanza recto y captura en diagonal.',
+ sections:[
+ ['¿Cuáles son los movimientos especiales?','Son tres. El enroque: el rey se mueve dos casillas hacia una torre y esa torre salta al otro lado del rey. Ninguna de las dos piezas puede haberse movido antes, las casillas entre ellas deben estar libres y el rey no puede enrocar si está en jaque ni pasar por una casilla atacada. La coronación: cuando un peón llega a la última fila, se cambia por una reina, una torre, un alfil o un caballo; casi siempre se elige la reina. La captura al paso: si un peón avanza dos casillas y queda al lado de un peón enemigo, ese peón puede capturarlo como si hubiera avanzado solo una, pero solo en la jugada siguiente.'],
+ ['¿Qué pieza cuesta más aprender?','Para la mayoría de los niños, el caballo, porque es la única pieza que no va en línea recta. Cuenta en voz alta «uno, dos, giro, uno» y recuerda que siempre cae en una casilla del otro color.'],
+ ['¿Qué errores cometen los principiantes?','Mover un peón hacia atrás o hacia un lado. Capturar de frente con un peón. Dejar que un alfil o una torre salte por encima de una pieza: solo salta el caballo. Mover el rey a una casilla atacada, que no está permitido. Olvidar que un peón que llega a la última fila se corona.'],
+ ['¿Cuánto vale cada pieza de ajedrez?','Una guía común: peón 1, caballo 3, alfil 3, torre 5 y reina 9. El rey no tiene valor porque perderlo termina la partida. Los puntos ayudan a responder una pregunta sencilla: ¿me conviene este cambio? Dar un caballo (3) por una torre (5) suele ser bueno.'],
+ ['¿Quién mueve primero en el ajedrez?','Siempre empiezan las blancas. Después los jugadores se turnan, una jugada cada uno. En tu turno tienes que mover: no se puede pasar.'],
+ ['¿Una pieza puede pasar por encima de otras?','No, salvo el caballo. La torre, el alfil y la reina se detienen cuando hay una pieza en el camino. Pueden capturar una pieza enemiga que les cierre el paso, pero nunca una propia.'],
+ ['¿El rey puede capturar?','Sí. El rey captura igual que se mueve: una casilla en cualquier dirección. No puede capturar una pieza protegida, porque quedaría en jaque.'],
+ ['¿En qué orden se enseñan las piezas a un niño?','Una pieza por sesión: peón, caballo, alfil, torre, reina y rey. Después, el jaque y el jaque mate con pocas piezas. El enroque y la captura al paso pueden esperar a que el niño juegue partidas completas.',{note:'Guía para madres y padres: <a href="/es/aprender-ajedrez-para-ninos/">cómo enseñar ajedrez a niños</a>. ¿Desde qué edad? <a href="/es/a-que-edad-aprender-ajedrez/">A qué edad aprender ajedrez</a>.'}],
+ ['¿Dónde puede practicar estos movimientos un niño?','En CHEZZIES, una aventura de ajedrez gratis para niños que funciona en el navegador de la computadora (u ordenador) o del celular (o móvil), sin descargas. La guía de piezas muestra cada pieza, el tablero comprueba cada jugada y los retos cortos de las fortalezas convierten cada regla en un juego.',{note:'Practica con problemas: <a href="/es/problemas-de-ajedrez-para-ninos/">{count} problemas de ajedrez para niños</a>.'}]
+ ],links:['como-jugar-ajedrez-para-ninos','aprender-ajedrez-para-ninos','problemas-de-ajedrez-para-ninos']}
+];
