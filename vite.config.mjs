@@ -1,5 +1,5 @@
 import {defineConfig} from 'vite';
 import react from '@vitejs/plugin-react';
 import {resolve} from 'node:path';
-const routes=['','play','chess-games-for-kids','online-chess-for-kids','learn-chess-for-kids','how-to-play-chess-for-kids','chess-puzzles-for-kids','parents','how-do-chess-pieces-move','how-to-teach-a-child-chess','what-age-to-start-chess','checkmate-in-one-puzzles'];
+const routes=['','play','chess-games-for-kids','online-chess-for-kids','learn-chess-for-kids','how-to-play-chess-for-kids','chess-puzzles-for-kids','parents','how-do-chess-pieces-move','how-to-teach-a-child-chess','what-age-to-start-chess','checkmate-in-one-puzzles','chess-story-game-for-kids'];
 export default defineConfig({plugins:[react()],build:{outDir:'dist',rollupOptions:{input:Object.fromEntries([...routes.map(p=>[p||'home',resolve(p,'index.html')]),['404',resolve('404.html')]])}},worker:{format:'es'}});
