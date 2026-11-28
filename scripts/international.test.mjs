@@ -24,7 +24,7 @@ test('Puzzle hub lists every single-move production puzzle by theme with a legal
  const {puzzleSets,puzzleCount}=await import('./puzzles.mjs');
  const html=readFileSync('dist/chess-puzzles-for-kids/index.html','utf8');
  assert(puzzleCount>=50);assert.equal((html.match(/class="example-card puzzle-card"/g)||[]).length,puzzleCount);
- assert(html.includes(`<title>Chess Puzzles for Kids — ${puzzleCount} Free Puzzles with Answers | CHEZZIES</title>`));assert(!html.includes('{count}'));
+ assert(html.includes(`<title>Chess Puzzles for Kids: ${puzzleCount} Free, with Answers | CHEZZIES</title>`));assert(!html.includes('{count}'));
  for(const set of puzzleSets){assert(html.includes(`id="${set.anchor}"`));for(const p of set.puzzles){const b=new Chess(p.fen);const m=b.move({from:p.solution.slice(0,2),to:p.solution.slice(2,4),promotion:'q'});assert(m,p.id);if(set.anchor==='checkmate')assert(b.isCheckmate(),p.id);assert(html.includes(`data-puzzle-id="${p.id}"`));assert(!/undefined|null/.test(p.task+p.hint+p.answer),p.id);}}
 });
 test('Five article examples use playable positions from the production game',()=>{
