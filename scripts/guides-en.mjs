@@ -119,7 +119,7 @@ export const guidePages=[
  ['How do we start?','Press Start Adventure. The game opens in the browser. Your child picks a hero and lands on the world map, where each place holds short chess challenges. For the first session, sit next to your child, read the task together and let them make the move. After a few challenges, ask which piece did the work.']
  ],links:['chess-games-for-kids','how-do-chess-pieces-move','parents']},
 // #165, #166, #168 (strategist brief 29.11): new pages only
-{slug:'benefits-of-chess-for-kids',article:true,title:'Is Chess Good for Kids? 9 Benefits and What Research Shows | CHEZZIES',h1:'Is Chess Good for Kids?',
+{slug:'benefits-of-chess-for-kids',article:true,title:'Is Chess Good for Kids? 9 Benefits | CHEZZIES',h1:'Is Chess Good for Kids?',
  meta:'By the CHEZZIES team · Updated November 2026',
  intro:'Yes, but no miracles. Chess is a good way for kids to practise thinking before a move, waiting their turn and losing calmly. Here are 9 benefits, what research really shows and how to start.',
  sections:[
@@ -167,7 +167,7 @@ export const guidePages=[
  ['What mistakes do kids make with the knight?','Moving it in a straight line of three squares, like a small rook. Making the L too long, three plus one. Forgetting that it can jump, so a child thinks the knight is trapped behind pawns. Forgetting that it can move backward. A quick fix for all of them: count out loud and check the colour of the landing square.'],
  ['How can a child practise the knight?','Put a knight on an empty board and ask your child to show all the squares it can reach. Then try a knight hunt: place three pawns on the board and see how many moves the knight needs to capture them all. In CHEZZIES, the piece guide shows each piece and checks every move, so a child cannot move the knight the wrong way by accident. It is free in the browser: press Start Adventure to open the game.',{note:'Practise the knight in <a href="/play/">CHEZZIES</a>. All six pieces: <a href="/how-do-chess-pieces-move/">how chess pieces move</a>.'}]
  ],links:['how-do-chess-pieces-move','chess-puzzles-for-kids','checkmate-in-one-puzzles']},
-{slug:'chess-activities-for-kids',article:true,title:'Fun Chess Activities for Kids: 10 Ideas to Try at Home | CHEZZIES',h1:'Fun Chess Activities for Kids',
+{slug:'chess-activities-for-kids',article:true,title:'Chess Activities for Kids: 10 Fun Ideas | CHEZZIES',h1:'Fun Chess Activities for Kids',
  meta:'By the CHEZZIES team · Updated November 2026',
  intro:'Ten short chess games to try at home, from age 3. Most need only a board and a few pieces and take 5–15 minutes. For each idea: the age it suits and what to try next in CHEZZIES.',
  sections:[
