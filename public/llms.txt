@@ -22,13 +22,16 @@ CHEZZIES (also written CHEZZIES Chess) is a chess adventure game for young begin
 - [Online Chess for Kids](https://chezzies.app/online-chess-for-kids/): CHEZZIES is a free browser-based chess adventure for kids. Choose a hero, solve short challenges and face computer opponents in the Arena.
 - [Chess Tutorial for Kids: Learn Chess Step by Step](https://chezzies.app/learn-chess-for-kids/): A free chess tutorial for kids in your browser. The goal of chess is checkmate: attack the king so it cannot escape. Learn one piece at a time, then checkmate, then a first full game.
 - [How to Play Chess for Kids](https://chezzies.app/how-to-play-chess-for-kids/): Learn how to play chess for kids: the rules, how a game ends, a simple plan for the first moves and common mistakes. Then practise free in CHEZZIES.
-- [Free Chess Puzzles for Kids](https://chezzies.app/chess-puzzles-for-kids/): 64 free chess puzzles for kids with answers: checkmate in one, forks, pins, double attacks and defense. Tap the board to solve, or open the answer.
+- [Free Chess Puzzles for Kids](https://chezzies.app/chess-puzzles-for-kids/): 64 free chess puzzles for kids: checkmate in one, forks, pins. One move each, with a hint and the answer.
 - [CHEZZIES for parents](https://chezzies.app/parents/): CHEZZIES is a free browser-based chess adventure for young beginners. Children choose a hero, solve chess challenges, explore a fantasy map and play against computer opponents.
 - [How Do Chess Pieces Move?](https://chezzies.app/how-do-chess-pieces-move/): Rook: straight. Bishop: diagonally. Queen: straight or diagonally. King: one square. Knight: an L jump. Pawn: forward, captures diagonally. Practise free in CHEZZIES.
 - [How to Teach a Child Chess](https://chezzies.app/how-to-teach-a-child-chess/): Start at 4–6 years old in four steps: the board, one piece at a time, checkmate, a first game. Keep lessons to 10–15 minutes. Practise free in CHEZZIES.
 - [What Age to Start Chess?](https://chezzies.app/what-age-to-start-chess/): Most kids can learn the basics at 4–6, in sessions of about 10 minutes. See what a child can do at each age and the signs of readiness, then try it free.
 - [Checkmate in One Move Puzzles](https://chezzies.app/checkmate-in-one-puzzles/): Find the one move that traps the king. 12 free checkmate-in-one puzzles for kids, from easy to harder, each with a hint and the answer.
 - [A Free Chess Adventure for Kids](https://chezzies.app/chess-story-game-for-kids/): CHEZZIES turns learning chess into a story: your child picks a hero, travels a world map and solves chess challenges in fortresses. Free, no download.
+- [Is Chess Good for Kids?](https://chezzies.app/benefits-of-chess-for-kids/): Yes, but no miracles. Chess is a good way for kids to practise thinking before a move, waiting their turn and losing calmly. Here are 9 benefits, what research really shows and how to start.
+- [How Does the Knight Move in Chess?](https://chezzies.app/how-does-the-knight-move/): The knight moves in an L shape: two squares straight, then one to the side. It jumps over pieces and always lands on a square of the other colour. Pictures, counting tricks and FAQ.
+- [Fun Chess Activities for Kids](https://chezzies.app/chess-activities-for-kids/): Ten short chess games to try at home, from age 3. Most need only a board and a few pieces and take 5–15 minutes. For each idea: the age it suits and what to try next in CHEZZIES.
 
 ## Español
 
