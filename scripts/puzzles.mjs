@@ -7,28 +7,29 @@ import {puzzleExamples} from './content.mjs';
 
 const pieceName={k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'};
 const side=c=>c==='w'?'White':'Black';
+const cap=s=>s[0].toUpperCase()+s.slice(1);
 
 export const puzzleThemes=[
   {skill:'mate',anchor:'checkmate',title:'Checkmate in one move',short:'Checkmate',
-   intro:'Checkmate means the king is attacked and has no legal way out. In each position, find the one move that gives checkmate.',
+   intro:'Checkmate means the king is attacked and has no legal way out. Find the one move that does it. Before you move, check every square the king could escape to.',
    task:()=> 'Find checkmate in one move.',
-   hint:m=>`Use the ${pieceName[m.piece]} on ${m.from}. Before you move, check every square the king could escape to.`},
+   hint:m=>`Use the ${pieceName[m.piece]} on ${m.from}.`},
   {skill:'fork',anchor:'fork',title:'Fork puzzles',short:'Fork',
    intro:'A fork is one piece attacking two or more enemy pieces at the same time. Knights are famous for it, but every piece can fork.',
-   task:()=> 'Find a fork: one move that attacks two pieces at once.',
-   hint:m=>`Move the ${pieceName[m.piece]} on ${m.from}. Look for a square that touches two targets.`},
+   task:()=> 'Find a fork: one move, two targets.',
+   hint:m=>`Move the ${pieceName[m.piece]} on ${m.from}.`},
   {skill:'pin',anchor:'pin',title:'Pin puzzles',short:'Pin',
    intro:'A pin holds an enemy piece in place because a more valuable piece, often the king, stands behind it on the same line.',
-   task:()=> 'Find the move that pins an enemy piece to its king.',
-   hint:m=>`Use the ${pieceName[m.piece]} on ${m.from}. Line up your piece, the enemy piece and the enemy king.`},
+   task:()=> 'Pin an enemy piece to its king.',
+   hint:m=>`Use the ${pieceName[m.piece]} on ${m.from}.`},
   {skill:'doubleAttack',anchor:'double-attack',title:'Double attack puzzles',short:'Double Attack',
    intro:'A double attack creates two threats with one move. Your opponent can usually answer only one of them.',
    task:()=> 'Make two threats with one move.',
-   hint:m=>`Move the ${pieceName[m.piece]} on ${m.from}. Find a square where it threatens two things at once.`},
+   hint:m=>`Move the ${pieceName[m.piece]} on ${m.from}.`},
   {skill:'defense',anchor:'defense',title:'Defense puzzles',short:'Defense',
    intro:'Good players look at the opponent’s threats first. Escape, capture the attacker or protect the piece that is in danger.',
-   task:(m,inCheck)=> inCheck?'Your king is in check. Find the move that makes it safe.':'One of your pieces is under attack. Find the move that removes the threat.',
-   hint:m=>m.captured?`Look at the ${pieceName[m.piece]} on ${m.from}. Can it capture the attacker?`:m.piece==='k'?`Your king on ${m.from} has to move. Which square is not attacked?`:`Look at the ${pieceName[m.piece]} on ${m.from}. Where is it safe?`}
+   task:(m,inCheck)=> inCheck?'Your king is in check. Make it safe.':'A piece is under attack. Remove the threat.',
+   hint:m=>m.captured?`Can the ${pieceName[m.piece]} on ${m.from} capture the attacker?`:m.piece==='k'?`King on ${m.from} must move. Which square is safe?`:`Look at the ${pieceName[m.piece]} on ${m.from}. Where is it safe?`}
 ];
 
 const handwritten=new Map(puzzleExamples.map(p=>[p.id,p]));
@@ -43,9 +44,9 @@ function build(entry,theme){
   const own=handwritten.get(entry.id);
   return {id:entry.id,theme:theme.anchor,themeTitle:theme.short,fen:entry.fen,solution,source:move.from,san:move.san,
     turn:move.color,level:entry.difficulty,
-    task:own?.tryIt??`${mover} to move. ${theme.task(move,inCheck)}`,
+    task:own?.tryIt??theme.task(move,inCheck),
     hint:own?.hint??theme.hint(move,inCheck),
-    answer:own?.answer??`${move.captured?`${mover}’s ${piece} on ${move.from} takes the ${pieceName[move.captured]} on ${move.to}`:`${mover}’s ${piece} moves from ${move.from} to ${move.to}`} (${move.san}). ${why}`};
+    answer:own?.answer??`${cap(piece)} ${move.captured?`takes the ${pieceName[move.captured]} on ${move.to}`:`${move.from} to ${move.to}`} (${move.san}). ${theme.skill==='mate'?'Checkmate.':why.replace(/ It cannot leave the line and expose check\.$/,'')}`};
 }
 
 // Single-move positions only: those are the ones a child can solve with two taps.
