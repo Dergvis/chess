@@ -126,8 +126,21 @@ function html(L,{title,h1,body,slug='',intro=L.content.description,game=false,no
  return `<!doctype html><html lang="${L.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${esc(title)}</title><meta name="description" content="${esc(intro)}"><meta name="theme-color" content="#0c2029"><meta name="robots" content="${noindex||preview?'noindex,nofollow':'index,follow'}">${noindex?'':`<link rel="canonical" href="${url}">`}${hreflang}<meta property="og:type" content="website"><meta property="og:site_name" content="CHEZZIES"><meta property="og:locale" content="${L.lang==='es'?'es_419':'en_US'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(intro)}">${noindex?'':`<meta property="og:url" content="${url}">`}<meta property="og:image" content="${origin}/marketing/world-wide.webp"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(intro)}"><meta name="twitter:image" content="${origin}/marketing/world-wide.webp"><link rel="icon" href="/favicon.svg">${game?'':'<link rel="stylesheet" href="/src/marketing.css">'}<script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':entities}).replaceAll('<','\\u003c')}</script></head><body>${game?body:`<a class="skip" href="#main">${L.t.skip}</a>${header(L,alt)}<main id="main">${body}</main>${footer(L)}`}<script type="module" src="/src/${game?'international.tsx':'marketing.ts'}"></script></body></html>`;}
 
 function writePage(path,content){mkdirSync(path||'.',{recursive:true});writeFileSync((path?path+'/':'')+'index.html',content);}
+// Topic clusters for "keep reading" links (owner 06.12.2026: pages must be linked to each other, no orphans).
+// Manual links stay first; then same-topic pages with the fewest incoming links, up to 5 per page.
+const TOPICS=[['chess-games-for-kids','online-chess-for-kids','chess-story-game-for-kids','chess-puzzles-for-kids'],
+ ['learn-chess-for-kids','how-to-play-chess-for-kids','how-to-set-up-a-chessboard','how-do-chess-pieces-move','how-does-the-knight-move','como-se-mueven-las-piezas-de-ajedrez'],
+ ['parents','how-to-teach-a-child-chess','what-age-to-start-chess','chess-for-5-year-olds','teach-chess-to-toddlers','benefits-of-chess-for-kids','ajedrez-para-preescolar'],
+ ['chess-puzzles-for-kids','checkmate-in-one-puzzles','chess-worksheets-for-kids','chess-activities-for-kids']];
+function linkPages(C){const key=p=>p.en||p.slug,by=new Map(C.pages.map(p=>[key(p),p.slug])),inc={};
+ for(const p of C.pages)for(const s of p.links||[])inc[s]=(inc[s]||0)+1;
+ for(const p of C.pages){const k=key(p),mates=[...new Set(TOPICS.filter(t=>t.includes(k)).flat())].filter(x=>x!==k).map(x=>by.get(x)).filter(Boolean);
+  const out=[...(p.links||[])];
+  for(const s of mates.sort((a,b)=>(inc[a]||0)-(inc[b]||0))){if(out.length>=5)break;if(s!==p.slug&&!out.includes(s)){out.push(s);inc[s]=(inc[s]||0)+1;}}
+  p.links=out;}}
 function renderLocale(L){
- const dir=L.root.replace(/^\/|\/$/g,''),at=s=>[dir,s].filter(Boolean).join('/'),c=cta(L),C=L.content;
+
+ linkPages(L.content);const dir=L.root.replace(/^\/|\/$/g,''),at=s=>[dir,s].filter(Boolean).join('/'),c=cta(L),C=L.content;
  writePage(dir,html(L,{title:L.t.homeTitle,h1:L.t.homeH1,body:L.homepage(c,factsBlock(L),puzzleCount)}));
  for(const page of C.pages){const p={...page,sections:page.sections.map(([q,a,x])=>[q,a.replaceAll('{count}',String(puzzleCount)),x&&JSON.parse(JSON.stringify(x).replaceAll('{count}',String(puzzleCount)))]),intro:page.intro.replaceAll('{count}',String(puzzleCount)),meta:page.meta&&page.meta.replaceAll('{count}',String(puzzleCount)),title:page.title.replaceAll('{count}',String(puzzleCount))};const key=p.en||p.slug;
   const crumb=L.lang==='es'?p.h1:p.slug.replaceAll('-',' ');
