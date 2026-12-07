@@ -205,6 +205,42 @@ export const piezasPages=[
  ['Errores comunes de los niños con el peón','Capturar hacia adelante en línea recta. Moverlo hacia atrás. Avanzar dos casillas cuando ya se movió antes. Olvidar que puede coronarse.'],
  ['¿Dónde puede practicar el peón un niño?',W4+' El tablero comprueba cada jugada, así que el peón solo puede ir por casillas correctas.']
  ],links:L4('como-se-mueve-el-peon-en-ajedrez')},
+{slug:'enroque-en-ajedrez',en:null,article:true,title:'Enroque en ajedrez: qué es y cómo se hace | CHEZZIES',h1:'¿Qué es el enroque en ajedrez?',meta:M4,
+ intro:'En el enroque, el rey va dos casillas hacia una torre y la torre salta al otro lado.',
+ sections:[
+ ['¿Cómo se hace el enroque?','Es la única jugada en la que se mueven dos piezas a la vez: el rey y una torre. El rey va dos casillas hacia la torre, y la torre se pone justo al otro lado del rey. Sirve para esconder al rey en una esquina y sacar la torre al centro. '+CASILLA4,{top:true,table:['El enroque de un vistazo',['Pregunta','Respuesta'],[
+  ['¿Qué piezas se mueven?','El rey y una torre, en la misma jugada'],
+  ['Enroque corto (blancas)','Rey de e1 a g1, torre de h1 a f1'],
+  ['Enroque largo (blancas)','Rey de e1 a c1, torre de a1 a d1'],
+  ['Enroque corto (negras)','Rey de e8 a g8, torre de h8 a f8'],
+  ['Enroque largo (negras)','Rey de e8 a c8, torre de a8 a d8'],
+  ['¿Cuántas veces?','Una sola vez en toda la partida'],
+  ['Cómo se escribe','O-O el corto, O-O-O el largo']]]}],
+ ['¿Cuándo se puede enrocar?','Solo si se cumplen las cinco condiciones: el rey todavía no se ha movido; esa torre todavía no se ha movido; no hay ninguna pieza entre el rey y la torre; el rey no está en jaque; y el rey no pasa ni cae en una casilla atacada por el rival.'],
+ ['¿Cuándo no se puede enrocar?','Si el rey ya se movió, aunque haya vuelto a su casilla, ya no puede enrocar nunca. Si se movió una torre, ya no puedes enrocar hacia ese lado, pero sí hacia el otro. Si estás en jaque, primero sal del jaque; el enroque puede esperar a otra jugada.'],
+ ['Enroque corto o largo: ¿cuál es mejor?','El corto es el más común: es más rápido, porque entre el rey y la torre solo hay dos piezas, el caballo y el alfil. El largo deja la torre más cerca del centro, pero el rey queda un poco menos protegido y hay que mover tres piezas antes: caballo, alfil y reina (dama).'],
+ ['¿Por qué enrocar pronto?','En el centro, el rey recibe ataques. Después del enroque queda detrás de sus peones y la torre entra en juego. Por eso muchos jugadores enrocan en las primeras diez jugadas.'],
+ ['Mini-reto para niños','Las blancas ya movieron el caballo de g1 y el alfil de f1. El rey está en e1 y la torre en h1, y ninguno se ha movido. ¿Adónde van el rey y la torre si las blancas enrocan corto?',{note:'Respuesta: el rey a g1 y la torre a f1.'}],
+ ['Errores comunes de los niños con el enroque','Mover primero la torre y después el rey en otra jugada. Enrocar estando en jaque. Enrocar después de haber movido el rey. Poner el rey solo una casilla al lado.'],
+ ['¿Dónde puede practicar el enroque un niño?',W4+' Para enrocar en el juego tocas el rey y después tu torre: si el enroque está permitido, el juego lo hace; si no, te explica por qué.']
+ ],links:['como-se-mueve-el-rey-en-ajedrez','como-se-mueve-la-torre-en-ajedrez','como-se-mueven-las-piezas-de-ajedrez','como-colocar-las-piezas-de-ajedrez']},
+{slug:'como-colocar-las-piezas-de-ajedrez',en:null,article:true,title:'Cómo colocar las piezas de ajedrez en el tablero | CHEZZIES',h1:'¿Cómo se colocan las piezas de ajedrez?',meta:M4,
+ intro:'Casilla clara a tu derecha; detrás: torre, caballo, alfil, reina, rey, alfil, caballo, torre; delante, los peones.',
+ sections:[
+ ['¿Cómo se ordenan las piezas de ajedrez?','Primero el tablero: cada jugador tiene a su derecha una casilla clara en la esquina. Después, en la fila de atrás, de izquierda a derecha para las blancas: torre, caballo, alfil, reina (dama), rey, alfil, caballo y torre. En la fila de delante van los 8 peones. Las negras se ubican igual, frente a las blancas: cada pieza mira a la misma pieza del rival. '+CASILLA4,{top:true,table:['La colocación de un vistazo',['Pieza','Blancas','Negras'],[
+  ['Torres','a1 y h1','a8 y h8'],
+  ['Caballos','b1 y g1','b8 y g8'],
+  ['Alfiles','c1 y f1','c8 y f8'],
+  ['Reina (dama)','d1','d8'],
+  ['Rey','e1','e8'],
+  ['Peones','toda la fila 2','toda la fila 7']]]}],
+ ['¿Dónde va la reina y dónde el rey?','La reina va en la casilla de su color: la reina blanca en d1, una casilla clara; la negra en d8, una casilla oscura. El rey se coloca a su lado, en e1 y e8. Truco: «la reina en su color».'],
+ ['¿Cómo se acomoda el tablero?','Gira el tablero hasta que la esquina de tu derecha sea clara. Truco: «blanca a la derecha». Si el tablero tiene letras y números, las letras de la a a la h quedan delante de las blancas, de izquierda a derecha.'],
+ ['¿Cómo se ubican las piezas paso a paso con un niño?','1. Torres en las esquinas, como dos castillos. 2. Caballos al lado de las torres. 3. Alfiles al lado de los caballos. 4. La reina en la casilla de su color. 5. El rey en la casilla que queda. 6. Los peones delante, como un muro. Después, haz lo mismo con las negras frente a las blancas.'],
+ ['Errores comunes al colocar las piezas','Poner el tablero con la casilla oscura a la derecha. Cambiar el rey y la reina de lugar. Poner los alfiles al lado de las torres. Dejar los peones en la fila de atrás.'],
+ ['Mini-reto para niños','Coloca las piezas blancas sin mirar esta página y luego comprueba con la tabla. ¿En qué casilla quedó tu reina?',{note:'Respuesta: en d1, una casilla clara.'}],
+ ['¿Dónde puede practicar un niño?',W4+' En el juego el tablero ya aparece ordenado, así que el niño puede comparar su tablero de casa con el de la pantalla.']
+ ],links:['piezas-de-ajedrez-nombres','como-se-mueven-las-piezas-de-ajedrez','enroque-en-ajedrez','como-se-mueve-la-reina-en-ajedrez','como-se-mueve-el-rey-en-ajedrez']},
 {slug:'piezas-de-ajedrez-nombres',en:null,article:true,title:'Cómo se llaman las piezas de ajedrez: nombres y valor',h1:'¿Cómo se llaman las piezas de ajedrez?',
  meta:'Por el equipo de CHEZZIES · Actualizado en diciembre de 2026',
  intro:'Son seis: rey, reina (o dama), torre, alfil, caballo y peón. Cada jugador empieza con 16.',
