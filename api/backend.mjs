@@ -12,7 +12,7 @@ export default async function handler(req,res){
  const origins=new Set(['https://chezzies.app','https://www.chezzies.app',host?'https://'+host:'',process.env.VERCEL_BRANCH_URL?'https://'+process.env.VERCEL_BRANCH_URL:'']);
  if(req.headers.origin&&!origins.has(req.headers.origin))return res.status(403).json({error:'This origin is not allowed.'});
  // The page asks once how it may count: 'eu' (store nothing), 'off' (GPC/DNT) or 'std'. No database needed.
- if(path==='/api/site-events'&&req.method==='GET')return res.status(200).json({mode:privacyMode(req)});
+ if(path==='/api/site-events'&&req.method==='GET'){res.setHeader('Cache-Control','private, no-store');res.setHeader('Vary','Sec-GPC, DNT, X-Vercel-IP-Country');return res.status(200).json({mode:privacyMode(req)});}
  if(process.env.DATABASE_URL)return neonAccount(req,res,path);
  if(!process.env.CHEZZIES_API_ORIGIN||!process.env.API_BRIDGE_TOKEN)return res.status(503).json({error:'Account service is not connected yet. You can continue playing as a guest.'});
  let upstream;try{upstream=new URL(process.env.CHEZZIES_API_ORIGIN);if(upstream.protocol!=='https:'||upstream.username||upstream.password||/(^|\.)chezzies\.ru$/.test(upstream.hostname))throw Error();}catch{return res.status(503).json({error:'The international account service is not configured correctly.'});}

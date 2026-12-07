@@ -111,7 +111,7 @@ export function startVisitClock(){if(pinging||typeof document==='undefined')retu
 export function recordVisit(){void privacy().then(m=>{if(m==='std')rememberVisit();});startVisitClock();installClickTracking();}
 function rememberVisit(){try{if(!localStorage.getItem('chezzies-visited')&&!sessionStorage.getItem('chezzies-session'))sessionStorage.setItem('chezzies-first','1');if(localStorage.getItem('chezzies-visited')&&!sessionStorage.getItem('chezzies-session'))track('return_visit');localStorage.setItem('chezzies-visited','1');sessionStorage.setItem('chezzies-session','1');}catch{/* Play does not depend on analytics. */}}
 
-if (typeof window !== 'undefined' && ['chezzies.app','www.chezzies.app'].includes(location.hostname)) {
+if (typeof window !== 'undefined' && ['chezzies.app','www.chezzies.app'].includes(location.hostname) && !browserOptOut()) {   // GPC/DNT: Vercel Analytics off too (applaw 07.12)
  inject({mode:'production',beforeSend(event){const url=new URL(event.url);url.search='';url.hash='';url.pathname=safePath(url.pathname);return {...event,url:url.toString()};}});
 }
 
