@@ -81,5 +81,47 @@ export const piezasPages=[
  ['¿El rey puede capturar?','Sí, pero no cualquier pieza. El rey captura igual que se mueve: una casilla en cualquier dirección. No puede capturar una pieza protegida por otra, porque quedaría en jaque.'],
  ['¿En qué orden se enseñan las piezas a un niño?','Una pieza por sesión: peón, caballo, alfil, torre, reina y rey. Después, el jaque y el jaque mate con pocas piezas. El enroque y la captura al paso pueden esperar a que el niño juegue partidas completas.',{note:'Guía para madres y padres: <a href="/es/aprender-ajedrez-para-ninos/">cómo enseñar ajedrez a niños</a>. ¿Desde qué edad? <a href="/es/a-que-edad-aprender-ajedrez/">A qué edad aprender ajedrez</a>.'}],
  ['¿Dónde puede practicar estos movimientos un niño?','En CHEZZIES, una aventura de ajedrez gratis para niños que funciona en el navegador de la computadora (u ordenador) o del celular (o móvil), sin descargas. La guía de piezas muestra cada pieza, el tablero comprueba cada jugada y los retos cortos de las fortalezas convierten cada regla en un juego.',{note:'Practica con problemas: <a href="/es/problemas-de-ajedrez-para-ninos/">{count} problemas de ajedrez para niños</a>.'}]
- ],links:['como-jugar-ajedrez-para-ninos','aprender-ajedrez-para-ninos','problemas-de-ajedrez-para-ninos']}
+ ],links:['como-jugar-ajedrez-para-ninos','aprender-ajedrez-para-ninos','problemas-de-ajedrez-para-ninos']},
+{slug:'como-se-mueve-el-rey-en-ajedrez',en:null,article:true,title:'Cómo se mueve el rey en ajedrez y cómo captura | CHEZZIES',h1:'¿Cómo se mueve el rey en ajedrez?',
+ meta:'Por el equipo de CHEZZIES · Actualizado en diciembre de 2026',
+ intro:'El rey se mueve una casilla en cualquier dirección. Captura igual, pero nunca a una casilla atacada.',
+ sections:[
+ ['¿Cómo se mueve el rey?','Una sola casilla cada vez: hacia adelante, hacia atrás, a los lados o en diagonal. Desde el centro del tablero tiene ocho casillas posibles; desde una esquina, solo tres. El rey no salta y no puede terminar su jugada en una casilla atacada por una pieza enemiga.',{top:true,table:['El rey en una tabla',['Pregunta','Respuesta'],[
+  ['¿Cuántas casillas avanza?','Una, en cualquier dirección'],
+  ['¿Cómo captura?','Igual que se mueve: una casilla, si la pieza enemiga no está protegida'],
+  ['¿Puede ir a una casilla atacada?','No, nunca'],
+  ['¿Puede ponerse al lado del otro rey?','No, los dos reyes siempre quedan con una casilla de separación'],
+  ['Casillas posibles','8 en el centro, 5 en un borde, 3 en una esquina'],
+  ['Valor','No tiene puntos: si queda atrapado, termina la partida'],
+  ['Movimiento especial','El enroque, junto con una torre']]]}],
+ ['¿Cómo captura el rey?','El rey captura igual que se mueve: pasa a la casilla de al lado donde está la pieza enemiga. Solo puede hacerlo si esa pieza no está protegida. Ejemplo: el rey blanco está en e4 y hay un peón negro en d5. Si otro peón negro está en e6, protege d5, y el rey no puede capturar: quedaría en jaque. Por eso el rey solo come piezas sueltas.'],
+ ['¿Cómo ataca el rey?','El rey ataca las ocho casillas que lo rodean. No puede dar jaque al otro rey, porque los reyes nunca se tocan, pero sí ayuda: en el final de la partida empuja al rey rival hacia el borde y protege a sus propias piezas. Con pocas piezas en el tablero, el rey se vuelve una pieza activa y fuerte.'],
+ ['¿Qué es el jaque, el jaque mate y el ahogado?','Jaque: una pieza enemiga ataca al rey. Hay que salir del jaque en la misma jugada: mover el rey, tapar el ataque con otra pieza o capturar a la pieza que ataca. Jaque mate: el rey está en jaque y no hay forma de salir; la partida termina. Ahogado: el rey no está en jaque, pero el jugador no tiene ninguna jugada legal; la partida termina en tablas, nadie gana.'],
+ ['¿Qué es el enroque?','Es el único movimiento en el que el rey avanza dos casillas. El rey va dos casillas hacia una torre y esa torre salta al otro lado del rey. Se puede hacer si ni el rey ni esa torre se han movido, si no hay piezas entre ellos, si el rey no está en jaque y si no pasa ni termina en una casilla atacada. En CHEZZIES tocas el rey y después tu torre: si el enroque está permitido, el juego lo hace; si no, te explica por qué.'],
+ ['¿En qué se diferencian el rey y la reina?','La reina (también llamada dama) se mueve en línea recta y en diagonal todas las casillas libres que quiera. El rey va en las mismas direcciones, pero solo una casilla. La reina es la pieza más fuerte y vale 9 puntos; el rey no vale puntos, pero es la pieza más importante: si cae en jaque mate, se pierde la partida.'],
+ ['Errores comunes de los niños con el rey','Mover el rey dos casillas fuera del enroque. Ponerlo al lado del rey rival. Capturar una pieza protegida. Dejar el rey en jaque y mover otra pieza. Un buen hábito antes de mover el rey: mira las ocho casillas de alrededor y pregúntate «¿alguien ataca esta casilla?».'],
+ ['¿Dónde puede practicar el rey un niño?','En CHEZZIES, una aventura de ajedrez gratis para niños desde 3 años. Funciona en el navegador de la computadora (u ordenador) o del celular (o móvil), sin descargas. El tablero comprueba cada jugada: si intentas mover el rey a una casilla atacada, el juego no lo permite y te dice por qué.']
+ ],links:['como-se-mueven-las-piezas-de-ajedrez','problemas-de-ajedrez-para-ninos','ajedrez-para-preescolar','juegos-de-ajedrez-para-ninos']},
+{slug:'como-se-mueve-el-alfil-en-ajedrez',en:null,article:true,title:'Cómo se mueve el alfil en ajedrez y cómo captura | CHEZZIES',h1:'¿Cómo se mueve el alfil en ajedrez?',
+ meta:'Por el equipo de CHEZZIES · Actualizado en diciembre de 2026',
+ intro:'El alfil se mueve en diagonal todas las casillas libres que quiera y captura la primera pieza enemiga del camino.',
+ sections:[
+ ['¿Cómo se mueve el alfil?','En diagonal, hacia adelante o hacia atrás, todas las casillas libres que quiera en una jugada. No salta: si hay una pieza en el camino, se detiene. Por eso un alfil que empieza en una casilla clara se queda en casillas claras toda la partida.',{top:true,table:['El alfil en una tabla',['Pregunta','Respuesta'],[
+  ['¿Hacia dónde va?','En diagonal, en las cuatro direcciones'],
+  ['¿Cuántas casillas?','Todas las libres que quiera, en una sola dirección por jugada'],
+  ['¿Puede saltar piezas?','No, solo salta el caballo'],
+  ['¿Cómo captura?','Ocupa la casilla de la primera pieza enemiga de su diagonal'],
+  ['Color de las casillas','Siempre el mismo con el que empezó'],
+  ['Casillas posibles','Hasta 13 desde el centro, 7 desde una esquina'],
+  ['Valor','3 puntos, más o menos como un caballo'],
+  ['Alfiles al empezar','2 por jugador, junto al rey y a la reina (dama)']]]}],
+ ['¿Cómo captura el alfil?','El alfil captura en la misma diagonal por la que se mueve: ocupa la casilla de la primera pieza enemiga que encuentra. Ejemplo: alfil blanco en d4, peón negro en b6 y torre negra en h8. El alfil puede capturar cualquiera de las dos, porque nada las tapa. Si en e3 hay un peón blanco, el alfil no puede ir hacia abajo a la derecha: nunca captura ni salta una pieza propia.'],
+ ['¿Por qué el alfil siempre se queda en su color?','Cada paso en diagonal cambia de columna y de fila a la vez, y así la casilla sigue siendo del mismo color. Cada jugador tiene un alfil de casillas claras y otro de casillas oscuras. Juntos llegan a todo el tablero; uno solo, a la mitad.'],
+ ['¿Dónde empiezan los alfiles?','En la fila de atrás, entre el caballo y la reina (dama) o el rey: c1 y f1 para las blancas, c8 y f8 para las negras. Al empezar no pueden moverse, porque los peones les cierran las diagonales. Mueve primero un peón del centro y el alfil queda libre.'],
+ ['Alfil o caballo: ¿cuál es mejor?','Valen casi lo mismo, unos 3 puntos. El alfil es más fuerte cuando el tablero está abierto, con diagonales largas y libres. El caballo es mejor cuando hay muchas piezas juntas, porque salta por encima. Dos alfiles juntos suelen ser una gran pareja.'],
+ ['Mini-reto para niños','Pon un alfil en d4 y cuenta en voz alta todas las casillas adonde puede ir. Pista: son 13. Después ponlo en una esquina, en a1, y cuenta otra vez: 7. ¿Dónde es más fuerte el alfil, en el centro o en la esquina?',{note:'Respuesta: en el centro, porque llega a más casillas.'}],
+ ['Errores comunes de los niños con el alfil','Moverlo en línea recta como una torre. Saltar por encima de un peón. Cambiar de color de casilla. Olvidar que puede ir hacia atrás. Dejarlo encerrado detrás de sus propios peones toda la partida.'],
+ ['¿Dónde puede practicar el alfil un niño?','En CHEZZIES, una aventura de ajedrez gratis para niños desde 3 años. Funciona en el navegador de la computadora (u ordenador) o del celular (o móvil), sin descargas. El tablero comprueba cada jugada, así que el alfil solo puede ir por casillas correctas.']
+ ],links:['como-se-mueven-las-piezas-de-ajedrez','como-se-mueve-el-rey-en-ajedrez','problemas-de-ajedrez-para-ninos','juegos-de-ajedrez-para-ninos']}
+
 ];

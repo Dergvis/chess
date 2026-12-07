@@ -47,6 +47,8 @@ document.querySelectorAll<HTMLElement>('.example-card[data-fen]').forEach(card=>
   const source=card.querySelector<HTMLButtonElement>(`[data-square="${from}"]`),image=source?.querySelector('img');
   if(image)square.replaceChildren(image);
   card.classList.add('solved');
+  // Owner 07.12 (appux run 3093): after the child's own correct move, one button into the game (es only; not after «Ver la solución»).
+  if(document.documentElement.lang==='es'&&!card.querySelector('.keep-playing')){const go=document.createElement('a');go.className='cta keep-playing';go.href='/es/play/';go.textContent='Seguir jugando en el juego';go.onclick=()=>track('puzzle_keep_playing');status!.after(go);}
   track('puzzle_complete');
  }));
 });
