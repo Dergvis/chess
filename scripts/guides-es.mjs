@@ -69,6 +69,11 @@ export const piezasGuia=[
   'El rey se mueve una sola casilla cada vez y nunca puede terminar su jugada en jaque.',
   'El rey no tiene valor en puntos porque la partida termina cuando queda atrapado. Nunca puede moverse a una casilla atacada, y los dos reyes nunca pueden estar uno al lado del otro. Al final de la partida, con menos piezas, el rey se vuelve una pieza activa.']
 ];
+const W4="En CHEZZIES, un juego de ajedrez gratis para niños desde 3 años, los más pequeños juegan acompañados de un adulto, con una historia de aventuras. Se juega en el navegador de la computadora (u ordenador) o del celular (o móvil), sin descargas.";
+const CASILLA4='Cada casilla tiene un nombre: una letra de la columna (de la a a la h, de izquierda a derecha) y un número de la fila (del 1 al 8, desde el lado de las blancas). Por ejemplo, d4 es una casilla cerca del centro.';
+const M4='Por el equipo de CHEZZIES · Actualizado en diciembre de 2026';
+const P4=['como-se-mueven-las-piezas-de-ajedrez','como-se-mueve-el-caballo-en-ajedrez','como-se-mueve-la-torre-en-ajedrez','como-se-mueve-la-reina-en-ajedrez','como-se-mueve-el-peon-en-ajedrez','como-se-mueve-el-rey-en-ajedrez','como-se-mueve-el-alfil-en-ajedrez'];
+const L4=s=>P4.filter(x=>x!==s).concat(['piezas-de-ajedrez-nombres','problemas-de-ajedrez-para-ninos']);
 export const piezasPages=[
 {slug:'como-se-mueven-las-piezas-de-ajedrez',en:null,title:'Cómo se mueven las piezas de ajedrez para niños | CHEZZIES',h1:'¿Cómo se mueven las piezas de ajedrez?',
  meta:'Por el equipo de CHEZZIES · Actualizado en noviembre de 2026',
@@ -102,6 +107,7 @@ export const piezasPages=[
  ['¿Qué es el enroque?','Es el único movimiento en el que el rey avanza dos casillas. El rey va dos casillas hacia una torre y esa torre salta al otro lado del rey. Se puede hacer si ni el rey ni esa torre se han movido, si no hay piezas entre ellos, si el rey no está en jaque y si no pasa ni termina en una casilla atacada. En CHEZZIES tocas el rey y después tu torre: si el enroque está permitido, el juego lo hace; si no, te explica por qué.'],
  ['¿En qué se diferencian el rey y la reina?','La reina (también llamada dama) se mueve en línea recta y en diagonal todas las casillas libres que quiera. El rey va en las mismas direcciones, pero solo una casilla. La reina es la pieza más fuerte y vale 9 puntos; el rey no vale puntos, pero es la pieza más importante: si cae en jaque mate, se pierde la partida.'],
  ['Errores comunes de los niños con el rey','Mover el rey dos casillas fuera del enroque. Ponerlo al lado del rey rival. Capturar una pieza protegida. Dejar el rey en jaque y mover otra pieza. Un buen hábito antes de mover el rey: mira las ocho casillas de alrededor y pregúntate «¿alguien ataca esta casilla?».'],
+ ['¿El rey y la reina se mueven igual?','No. El rey va solo una casilla en cualquier dirección. La reina (dama) va en línea recta y en diagonal todas las casillas libres que quiera.',{note:'Más detalles: <a href="/es/como-se-mueve-la-reina-en-ajedrez/">cómo se mueve la reina (dama) en ajedrez</a>.'}],
  ['¿Dónde puede un niño practicar con el rey?','En CHEZZIES, un juego de ajedrez gratis para niños desde 3 años, los más pequeños juegan acompañados de un adulto, con una historia de aventuras. Se juega en el navegador de la computadora (u ordenador) o del celular (o móvil), sin descargas. El tablero comprueba cada jugada: si intentas mover el rey a una casilla atacada, el juego no lo permite y te dice por qué.']
  ],links:['como-se-mueven-las-piezas-de-ajedrez','problemas-de-ajedrez-para-ninos','ajedrez-para-preescolar','juegos-de-ajedrez-para-ninos']},
 {slug:'como-se-mueve-el-alfil-en-ajedrez',en:null,article:true,title:'Cómo se mueve el alfil en ajedrez y cómo captura | CHEZZIES',h1:'¿Cómo se mueve el alfil en ajedrez?',
@@ -125,6 +131,80 @@ export const piezasPages=[
  ['Errores comunes de los niños con el alfil','Moverlo en línea recta como una torre. Saltar por encima de un peón. Cambiar de color de casilla. Olvidar que puede ir hacia atrás. Dejarlo encerrado detrás de sus propios peones toda la partida.'],
  ['¿Dónde puede practicar el alfil un niño?','En CHEZZIES, un juego de ajedrez gratis para niños desde 3 años, los más pequeños juegan acompañados de un adulto, con una historia de aventuras. Se juega en el navegador de la computadora (u ordenador) o del celular (o móvil), sin descargas. El tablero comprueba cada jugada, así que el alfil solo puede ir por casillas correctas.']
  ],links:['como-se-mueven-las-piezas-de-ajedrez','como-se-mueve-el-rey-en-ajedrez','problemas-de-ajedrez-para-ninos','juegos-de-ajedrez-para-ninos']},
+{slug:'como-se-mueve-el-caballo-en-ajedrez',en:null,article:true,title:'Cómo se mueve el caballo en ajedrez: salto en L | CHEZZIES',h1:'¿Cómo se mueve el caballo en ajedrez?',meta:M4,
+ intro:'El caballo se mueve en L: dos casillas en línea recta y una de lado, y puede saltar piezas.',
+ sections:[
+ ['¿Cómo se mueve el caballo?','Hace una L: dos casillas hacia adelante, atrás o a un lado, y después una casilla en ángulo recto. Es la única pieza que salta: no importa qué piezas haya en el camino. Cada salto lo lleva a una casilla de otro color. '+CASILLA4,{top:true,table:['El caballo de un vistazo',['Pregunta','Respuesta'],[
+  ['¿Qué forma tiene su jugada?','Una L: dos casillas rectas y una de lado'],
+  ['¿Puede saltar piezas?','Sí, es la única pieza que salta'],
+  ['¿Cómo captura?','Cae en la casilla de una pieza enemiga al final de la L'],
+  ['Color de la casilla','Siempre cambia: de clara a oscura o al revés'],
+  ['Casillas posibles','8 desde el centro (d4), 2 desde una esquina (a1)'],
+  ['Valor','3 puntos, como el alfil (los puntos sirven para saber si un cambio de piezas conviene)'],
+  ['Caballos al empezar','2 por jugador, entre la torre y el alfil']]]}],
+ ['¿Cómo captura el caballo?','Captura igual que se mueve: si al final de su L hay una pieza enemiga, la saca del tablero y se queda en su casilla. Las piezas que salta no se capturan. Ejemplo: caballo blanco en d4 y peón negro en e6. El caballo salta a e6 y captura el peón, aunque haya piezas entre los dos.'],
+ ['¿Por qué el caballo puede saltar?','Es la regla de esta pieza desde hace siglos: el caballo «salta por encima» de la batalla. Por eso puede salir al principio de la partida, cuando los peones todavía tapan a las demás piezas. Desde b1 puede ir a a3 o c3; desde g1, a f3 o h3.'],
+ ['¿Dónde empiezan los caballos?','En la fila de atrás, entre la torre y el alfil: b1 y g1 para las blancas, b8 y g8 para las negras.'],
+ ['Truco para recordar la L','Di en voz alta «uno, dos… ¡y al lado!». Dos pasos rectos y uno de lado. Otro truco: el caballo siempre cae en una casilla de otro color.'],
+ ['Mini-reto para niños','Pon un caballo en d4 y cuenta todas las casillas adonde puede saltar. Pista: son 8. Después ponlo en la esquina a1 y cuenta otra vez: solo 2. ¿Dónde es más fuerte el caballo?',{note:'Respuesta: en el centro. Por eso dicen «caballo en el borde, caballo que se pierde».'}],
+ ['Errores comunes de los niños con el caballo','Hacer una L de tres pasos rectos. Moverlo en diagonal. Creer que captura las piezas que salta. Dejarlo en el borde, donde llega a pocas casillas.'],
+ ['¿Dónde puede practicar el caballo un niño?',W4+' El tablero comprueba cada jugada, así que el caballo solo puede hacer saltos correctos.']
+ ],links:L4('como-se-mueve-el-caballo-en-ajedrez')},
+{slug:'como-se-mueve-la-torre-en-ajedrez',en:null,article:true,title:'Cómo se mueve la torre en ajedrez para niños | CHEZZIES',h1:'¿Cómo se mueve la torre en ajedrez?',meta:M4,
+ intro:'La torre se mueve en línea recta, hacia adelante, atrás o a los lados, todas las casillas libres que quiera.',
+ sections:[
+ ['¿Cómo se mueve la torre?','Va en línea recta por su columna o por su fila, todas las casillas libres que quiera en una jugada. No salta: si hay una pieza en el camino, se detiene. '+CASILLA4,{top:true,table:['La torre de un vistazo',['Pregunta','Respuesta'],[
+  ['¿Hacia dónde va?','En línea recta: adelante, atrás, a la izquierda o a la derecha'],
+  ['¿Cuántas casillas?','Todas las libres que quiera, en una sola dirección por jugada'],
+  ['¿Puede saltar piezas?','No, solo salta el caballo'],
+  ['¿Cómo captura?','Ocupa la casilla de la primera pieza enemiga de su línea'],
+  ['Casillas posibles','14 desde cualquier casilla, si el tablero está vacío'],
+  ['Valor','5 puntos (los puntos sirven para saber si un cambio de piezas conviene)'],
+  ['Torres al empezar','2 por jugador, en las esquinas: a1 y h1, a8 y h8']]]}],
+ ['¿Cómo se mueve la torre en el tablero?','Las torres empiezan en las esquinas del tablero. Para las blancas, en a1 y h1; para las negras, en a8 y h8. Al principio no pueden moverse, porque los peones y las demás piezas les cierran el camino. Cuando se abre una columna sin peones, la torre se vuelve muy fuerte.'],
+ ['¿Cómo captura la torre?','Captura en la misma línea por la que se mueve: ocupa la casilla de la primera pieza enemiga que encuentra. Ejemplo: torre blanca en d4 y caballo negro en d7. Si d5 y d6 están libres, la torre captura el caballo. Nunca captura ni salta una pieza propia.'],
+ ['La torre y el enroque','El enroque es la única jugada en la que se mueven dos piezas: el rey va dos casillas hacia la torre y la torre salta al otro lado del rey. Más detalles en la página del rey.'],
+ ['Mini-reto para niños','Pon una torre en d4 en un tablero vacío y cuenta todas las casillas adonde puede ir. Pista: son 14. Ahora ponla en a1 y cuenta otra vez. ¿Cambia el número?',{note:'Respuesta: no, también son 14. La torre llega igual de lejos desde cualquier casilla de un tablero vacío.'}],
+ ['Errores comunes de los niños con la torre','Moverla en diagonal. Saltar por encima de un peón. Girar a mitad de la jugada. Dejarla encerrada en la esquina toda la partida.'],
+ ['¿Dónde puede practicar la torre un niño?',W4+' El tablero comprueba cada jugada, así que la torre solo puede ir por casillas correctas.']
+ ],links:L4('como-se-mueve-la-torre-en-ajedrez')},
+{slug:'como-se-mueve-la-reina-en-ajedrez',en:null,article:true,title:'Cómo se mueve la reina en ajedrez (dama) y cómo captura',h1:'¿Cómo se mueve la reina en ajedrez?',meta:M4,
+ intro:'La reina (dama) se mueve en línea recta y en diagonal, todas las casillas libres que quiera.',
+ sections:[
+ ['¿Cómo se mueve la reina?','La reina, que en libros y torneos se llama dama, junta la torre y el alfil: va en línea recta o en diagonal, en cualquiera de las 8 direcciones, todas las casillas libres que quiera. No salta: si hay una pieza en el camino, se detiene. '+CASILLA4,{top:true,table:['La reina (dama) de un vistazo',['Pregunta','Respuesta'],[
+  ['¿Hacia dónde va?','En línea recta y en diagonal: 8 direcciones'],
+  ['¿Cuántas casillas?','Todas las libres que quiera, en una sola dirección por jugada'],
+  ['¿Puede saltar piezas?','No, solo salta el caballo'],
+  ['¿Cómo captura?','Ocupa la casilla de la primera pieza enemiga de su línea o diagonal'],
+  ['Casillas posibles','27 desde el centro (d4), 21 desde una esquina (a1)'],
+  ['Valor','9 puntos, la pieza más fuerte (los puntos sirven para saber si un cambio de piezas conviene)'],
+  ['Reinas al empezar','1 por jugador, en su color: blanca en d1, negra en d8']]]}],
+ ['¿Cómo captura la reina?','Igual que se mueve: ocupa la casilla de la primera pieza enemiga de su línea o diagonal. Ejemplo: reina blanca en d1, peón negro en h5. Si e2, f3 y g4 están libres, la reina captura el peón en diagonal. Nunca captura ni salta una pieza propia.'],
+ ['¿Reina o dama?','Es la misma pieza. En casa y en la escuela muchos niños dicen «reina»; en libros y torneos se dice «dama». La letra de la dama en las partidas escritas es la D.'],
+ ['¿Dónde empieza la reina?','En la fila de atrás, al lado del rey, en la casilla de su color: la reina blanca en d1 (casilla clara), la negra en d8 (casilla oscura). Truco: «la reina en su color».'],
+ ['¿Por qué no sacar la reina muy pronto?','Es tu pieza más valiosa después del rey. Si sale al principio, las piezas del rival la persiguen y ganan tiempo. Es mejor sacar antes los caballos y los alfiles.'],
+ ['Mini-reto para niños','Pon la reina en d4 en un tablero vacío y cuenta las casillas adonde puede ir: 14 como una torre y 13 como un alfil. ¿Cuánto da?',{note:'Respuesta: 27.'}],
+ ['Errores comunes de los niños con la reina','Moverla como un caballo. Saltar por encima de una pieza. Sacarla muy pronto y perderla. Ponerla en la casilla del otro color al empezar.'],
+ ['¿Dónde puede practicar la reina un niño?',W4+' El tablero comprueba cada jugada, así que la reina solo puede ir por casillas correctas.']
+ ],links:L4('como-se-mueve-la-reina-en-ajedrez')},
+{slug:'como-se-mueve-el-peon-en-ajedrez',en:null,article:true,title:'Cómo se mueve el peón en ajedrez para niños | CHEZZIES',h1:'¿Cómo se mueve el peón en ajedrez?',meta:M4,
+ intro:'El peón avanza una casilla hacia adelante, dos en su primera jugada, y captura en diagonal.',
+ sections:[
+ ['¿Cómo se mueve el peón?','Solo hacia adelante, una casilla. En su primera jugada puede avanzar una o dos. Nunca va hacia atrás ni a los lados. Si hay una pieza justo delante, se queda quieto. '+CASILLA4,{top:true,table:['El peón de un vistazo',['Pregunta','Respuesta'],[
+  ['¿Hacia dónde va?','Solo hacia adelante'],
+  ['¿Cuántas casillas?','1; en su primera jugada, 1 o 2'],
+  ['¿Cómo captura?','Una casilla en diagonal hacia adelante'],
+  ['¿Puede ir hacia atrás?','No, nunca'],
+  ['Al llegar al final','Se convierte en otra pieza: casi siempre en reina (dama)'],
+  ['Valor','1 punto (los puntos sirven para saber si un cambio de piezas conviene)'],
+  ['Peones al empezar','8 por jugador, en la segunda fila']]]}],
+ ['¿Cómo captura el peón?','El peón se mueve recto, pero captura en diagonal: una casilla adelante a la izquierda o a la derecha. Ejemplo: peón blanco en e4, peón negro en d5. El blanco puede capturar en d5. Si el peón negro está en e5, justo delante, ninguno de los dos puede avanzar.'],
+ ['¿Qué pasa cuando el peón llega al final?','Cuando un peón llega a la última fila del otro lado, se corona: se cambia por una reina, una torre, un alfil o un caballo, del mismo color. Casi siempre se elige la reina. Así un peón pequeño puede ganar la partida.'],
+ ['¿Qué es la captura al paso?','Es una regla especial. Si un peón rival avanza dos casillas y queda justo al lado de tu peón, en la jugada siguiente puedes capturarlo como si hubiera avanzado solo una. Ejemplo: tu peón blanco está en e5 y el negro va de d7 a d5: tu peón captura en d6. Solo se puede en esa misma jugada.'],
+ ['Mini-reto para niños','Pon un peón blanco en e2, uno negro en d3 y otro negro en f4. ¿Adónde puede ir el peón blanco?',{note:'Respuesta: a e3 o e4 avanzando, o a d3 capturando. A f4 no: está a dos casillas.'}],
+ ['Errores comunes de los niños con el peón','Capturar hacia adelante en línea recta. Moverlo hacia atrás. Avanzar dos casillas cuando ya se movió antes. Olvidar que puede coronarse.'],
+ ['¿Dónde puede practicar el peón un niño?',W4+' El tablero comprueba cada jugada, así que el peón solo puede ir por casillas correctas.']
+ ],links:L4('como-se-mueve-el-peon-en-ajedrez')},
 {slug:'piezas-de-ajedrez-nombres',en:null,article:true,title:'Cómo se llaman las piezas de ajedrez: nombres y valor',h1:'¿Cómo se llaman las piezas de ajedrez?',
  meta:'Por el equipo de CHEZZIES · Actualizado en diciembre de 2026',
  intro:'Son seis: rey, reina (o dama), torre, alfil, caballo y peón. Cada jugador empieza con 16.',
