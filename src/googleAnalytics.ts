@@ -2,7 +2,10 @@ import './googleAnalytics.css';
 
 const measurementId = 'G-NCWBHEH877';
 const consentKey = 'chezzies-google-analytics-consent-v1';
-const production = ['chezzies.app', 'www.chezzies.app'].includes(location.hostname);
+// Owner decision 07.12: no Google Analytics inside the game (/play/, /es/play/) for any country.
+// On the parents' pages it starts only after "Allow analytics"; before that nothing is loaded or sent.
+const inGame = /^\/(es\/)?play(\/|$)/.test(location.pathname);
+const production = ['chezzies.app', 'www.chezzies.app'].includes(location.hostname) && !inGame;
 const analyticsWindow = window as typeof window & {
   dataLayer?: unknown[];
   gtag?: (...args: unknown[]) => void;

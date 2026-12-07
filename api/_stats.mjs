@@ -2,6 +2,7 @@
 // Kept apart from player accounts: every table here is created by statsDb(), so a stats failure
 // never breaks sign-in or saves. The leading underscore keeps Vercel from exposing this file as a route.
 import {timingSafeEqual} from 'node:crypto';
+import {privacyMode,countryOf,clientIp,markOf,monthSalt,dayKey} from './_privacy.mjs';
 
 const out=(res,status,body)=>res.status(status).json(body);
 let statsInit;
@@ -11,6 +12,8 @@ export async function statsDb(sql){
     await sql`ALTER TABLE international_site_events ADD COLUMN IF NOT EXISTS player_id TEXT NOT NULL DEFAULT ''`;
     await sql`ALTER TABLE international_site_events ADD COLUMN IF NOT EXISTS params JSONB`;
     await sql`ALTER TABLE international_site_events ADD COLUMN IF NOT EXISTS label TEXT NOT NULL DEFAULT ''`;
+    // 'id' — random id kept in the browser; 'mark' — EU/UK/CH server-side pseudonymous monthly mark.
+    await sql`ALTER TABLE international_site_events ADD COLUMN IF NOT EXISTS id_kind TEXT NOT NULL DEFAULT 'id'`;
     await sql`CREATE INDEX IF NOT EXISTS international_site_events_time_idx ON international_site_events(created_at)`;
     await sql`CREATE INDEX IF NOT EXISTS international_site_events_player_idx ON international_site_events(player_id,created_at)`;
     await sql`CREATE INDEX IF NOT EXISTS international_site_events_visit_idx ON international_site_events(visit_id,created_at)`;
@@ -48,15 +51,24 @@ const KINDS=['event','screen','ping','click'],SOURCES=['direct','internal','goog
 /** POST /api/site-events — one anonymous event. Invalid input is silently ignored (204). */
 export async function ingest(sql,req,res,b){
   if(BOTS.test(String(req.headers['user-agent']||'')))return res.status(204).end();
+  const mode=privacyMode(req);
+  if(mode==='off')return res.status(204).end();   // Sec-GPC / DNT: not counted at all
   const e=b||{};
+  if(mode==='eu'){   // nothing comes from browser storage; the visit and player ids are derived here
+    const salt=await monthSalt(sql),ip=clientIp(req),ua=String(req.headers['user-agent']||'');
+    if(!ip)return res.status(204).end();
+    e.p=markOf(salt,ip,ua);e.v=markOf(salt,ip,ua,'v'+dayKey());
+  }
   if(!/^[a-f0-9]{16}$/.test(String(e.v))||!KINDS.includes(e.kind)||!/^[a-z_:]{2,48}$/.test(String(e.name))||!['en','es'].includes(e.lang)||!/^\/[a-z\-/]{0,60}$/.test(String(e.path))||!SOURCES.includes(e.source)||!['mobile','desktop'].includes(e.device))return res.status(204).end();
   if(/premium|payment|paywall|subscri|billing/.test(e.name))return res.status(204).end();
   const player=/^[a-f0-9]{16}$/.test(String(e.p||''))?String(e.p):'';
   const params=e.kind==='ping'?null:cleanParams(e.params);
   const label=e.kind==='click'?cleanLabel(e.label):'';
   if(e.kind==='click'&&!label)return res.status(204).end();
-  const country=/^[A-Z]{2}$/.test(String(req.headers['x-vercel-ip-country']||''))?String(req.headers['x-vercel-ip-country']):'';
-  await sql`INSERT INTO international_site_events(visit_id,player_id,kind,name,label,params,lang,path,source,device,country,is_return) VALUES(${e.v},${player},${e.kind},${e.name},${label},${params?JSON.stringify(params):null}::jsonb,${e.lang},${e.path},${e.source},${e.device},${country},${e.ret===true})`;
+  const country=countryOf(req);
+  let ret=e.ret===true;
+  if(mode==='eu')ret=(await sql`SELECT 1 FROM international_site_events WHERE player_id=${player} AND visit_id<>${e.v} LIMIT 1`).length>0;
+  await sql`INSERT INTO international_site_events(visit_id,player_id,kind,name,label,params,lang,path,source,device,country,is_return,id_kind) VALUES(${e.v},${player},${e.kind},${e.name},${label},${params?JSON.stringify(params):null}::jsonb,${e.lang},${e.path},${e.source},${e.device},${country},${ret},${mode==='eu'?'mark':'id'})`;
   return res.status(204).end();
 }
 
@@ -99,7 +111,7 @@ export async function adminData(sql,req,res,path){
     const days=daysOf(req),q=param(req,'q').trim().toLowerCase().slice(0,20);await prune(sql);
     const rows=await sql`WITH fin AS (SELECT DISTINCT params->>'id' AS gid FROM international_site_events WHERE name IN ('game:game_finished','game:game_result') AND params ? 'id' AND created_at>now()-make_interval(days=>${days+1})),
       e AS (SELECT CASE WHEN x.player_id<>'' THEN x.player_id ELSE 'v'||x.visit_id END AS pid,x.*,(x.name='game:game_abandoned' AND fin.gid IS NULL) AS ab FROM international_site_events x LEFT JOIN fin ON x.name='game:game_abandoned' AND fin.gid=x.params->>'id' WHERE x.created_at>now()-make_interval(days=>${days}))
-      SELECT pid,min(created_at) AS first_in_period,max(created_at) AS last_seen,count(DISTINCT visit_id)::int AS visits,count(DISTINCT (created_at AT TIME ZONE 'UTC')::date)::int AS days_active,
+      SELECT pid,min(created_at) AS first_in_period,max(created_at) AS last_seen,count(DISTINCT visit_id)::int AS visits,count(DISTINCT (created_at AT TIME ZONE 'UTC')::date)::int AS days_active,max(id_kind) AS id_kind,
         (array_agg(country ORDER BY created_at DESC) FILTER (WHERE country<>''))[1] AS country,(array_agg(lang ORDER BY created_at DESC))[1] AS lang,(array_agg(device ORDER BY created_at DESC))[1] AS device,
         (array_agg(source ORDER BY created_at))[1] AS source,(array_agg(path ORDER BY created_at))[1] AS landing,count(*) FILTER (WHERE kind='ping')::int AS pings,
         count(*) FILTER (WHERE name='game:game_started')::int AS started,count(*) FILTER (WHERE name='game:game_finished')::int AS finished,

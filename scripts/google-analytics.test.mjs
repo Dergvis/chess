@@ -6,10 +6,10 @@ import ts from 'typescript';
 
 const source=readFileSync(new URL('../src/googleAnalytics.ts',import.meta.url),'utf8').replace("import './googleAnalytics.css';",'');
 const code=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
-function run(host='www.chezzies.app',saved=null){
+function run(host='www.chezzies.app',saved=null,path='/parents/'){
  const elements=[],scripts=[],storage=new Map(saved?[['chezzies-google-analytics-consent-v1',saved]]:[]);
  const create=tag=>{const e={tag,children:[],removed:false,setAttribute(){},append(...children){this.children.push(...children);},remove(){this.removed=true;}};elements.push(e);return e;};
- const location={hostname:host,href:`https://${host}/play/reset-password/?token=private#private`,pathname:'/play/reset-password/',reload(){this.reloaded=true;}};
+ const location={hostname:host,href:`https://${host}${path}?token=private#private`,pathname:path,reload(){this.reloaded=true;}};
  const window={addEventListener(){}};
  const context={exports:{},window,location,URL,document:{title:'Play CHEZZIES',cookie:'',createElement:create,head:{append(s){scripts.push(s);}},body:{append(){}}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)}};
  vm.runInNewContext(code,context);
@@ -38,4 +38,12 @@ test('Revocation disables measurement and reloads without the tag',()=>{
  assert.equal(c.window['ga-disable-G-NCWBHEH877'],true);
  assert.equal(c.storage.get('chezzies-google-analytics-consent-v1'),'denied');
  assert.equal(c.location.reloaded,true);
+});
+test('No Google Analytics inside the game, even with consent saved (owner 07.12)',()=>{
+ for(const path of ['/play/','/play/reset-password/','/es/play/']){
+  const c=run('chezzies.app','granted',path);
+  c.exports.trackGoogle('game_start',{source:'direct',landing_page:'/play/'});
+  assert.equal(c.scripts.length,0);assert.equal(c.window.dataLayer,undefined);
+  assert.equal(c.elements.length,0);   // no consent panel, no settings button in the game
+ }
 });
