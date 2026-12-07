@@ -122,6 +122,23 @@ export const piezasPages=[
  ['Mini-reto para niños','Pon un alfil en d4 y cuenta en voz alta todas las casillas adonde puede ir. Pista: son 13. Después ponlo en una esquina, en a1, y cuenta otra vez: 7. ¿Dónde es más fuerte el alfil, en el centro o en la esquina?',{note:'Respuesta: en el centro, porque llega a más casillas.'}],
  ['Errores comunes de los niños con el alfil','Moverlo en línea recta como una torre. Saltar por encima de un peón. Cambiar de color de casilla. Olvidar que puede ir hacia atrás. Dejarlo encerrado detrás de sus propios peones toda la partida.'],
  ['¿Dónde puede practicar el alfil un niño?','En CHEZZIES, una aventura de ajedrez gratis para niños desde 3 años. Funciona en el navegador de la computadora (u ordenador) o del celular (o móvil), sin descargas. El tablero comprueba cada jugada, así que el alfil solo puede ir por casillas correctas.']
- ],links:['como-se-mueven-las-piezas-de-ajedrez','como-se-mueve-el-rey-en-ajedrez','problemas-de-ajedrez-para-ninos','juegos-de-ajedrez-para-ninos']}
+ ],links:['como-se-mueven-las-piezas-de-ajedrez','como-se-mueve-el-rey-en-ajedrez','problemas-de-ajedrez-para-ninos','juegos-de-ajedrez-para-ninos']},
+{slug:'piezas-de-ajedrez-nombres',en:null,article:true,title:'Cómo se llaman las piezas de ajedrez: nombres y valor',h1:'¿Cómo se llaman las piezas de ajedrez?',
+ meta:'Por el equipo de CHEZZIES · Actualizado en diciembre de 2026',
+ intro:'Son seis: rey, reina (o dama), torre, alfil, caballo y peón. Cada jugador empieza con 16.',
+ sections:[
+ ['¿Cuáles son las piezas de ajedrez?','Hay seis tipos de piezas. Cada jugador tiene 16 al empezar: 1 rey, 1 reina (también llamada dama), 2 torres, 2 alfiles, 2 caballos y 8 peones. Un jugador lleva las blancas y el otro las negras; las blancas mueven primero.',{top:true,table:['Las piezas de ajedrez en una tabla',['Pieza','Cuántas tiene cada jugador','Valor','Cómo se mueve'],[
+  ['Rey','1','Sin valor: si cae en jaque mate, termina la partida','Una casilla en cualquier dirección'],
+  ['Reina o dama','1','9','En línea recta o en diagonal, todas las casillas libres'],
+  ['Torre','2','5','En línea recta, todas las casillas libres'],
+  ['Alfil','2','3','En diagonal, todas las casillas libres'],
+  ['Caballo','2','3','En L y salta por encima de otras piezas'],
+  ['Peón','8','1','Hacia adelante; captura en diagonal']]]}],
+ ['¿Reina o dama? ¿Cuál es el nombre correcto?','Los dos son correctos. En los libros y torneos se dice «dama»; en casa y en la escuela muchos niños dicen «reina». Es la misma pieza: la más fuerte del tablero.'],
+ ['¿Cómo reconocer cada pieza?','El rey es la pieza más alta y lleva una cruz arriba. La reina (dama) es casi igual de alta y lleva una corona. La torre parece la torre de un castillo. El alfil tiene la punta con un corte. El caballo tiene forma de cabeza de caballo. El peón es la pieza más pequeña y hay ocho de cada color.'],
+ ['¿Por qué las piezas tienen valor?','Los puntos ayudan a decidir si un cambio conviene. Si entregas un alfil (3) y recibes una torre (5), ganas. Es una guía para empezar, no una regla fija: a veces una pieza vale más por dónde está.'],
+ ['¿En qué orden aprende un niño las piezas?','Una pieza por sesión: peón, torre, alfil, reina (dama), rey y, al final, el caballo, que es el más difícil porque salta en L. Primero el nombre y la forma; después, cómo se mueve.',{note:'Juego rápido: pon todas las piezas en una bolsa. El niño saca una sin mirar, dice su nombre y la coloca en su casilla inicial.'}],
+ ['¿Dónde puede aprender los nombres un niño?','En CHEZZIES, una aventura de ajedrez gratis para niños desde 3 años. Funciona en el navegador de la computadora (u ordenador) o del celular (o móvil), sin descargas. La guía de piezas del juego presenta cada pieza y el tablero comprueba cada jugada.']
+ ],links:['como-se-mueven-las-piezas-de-ajedrez','como-se-mueve-el-rey-en-ajedrez','como-se-mueve-el-alfil-en-ajedrez','ajedrez-para-preescolar']}
 
 ];

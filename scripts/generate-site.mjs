@@ -131,7 +131,7 @@ function writePage(path,content){mkdirSync(path||'.',{recursive:true});writeFile
 // Topic clusters for "keep reading" links (owner 06.12.2026: pages must be linked to each other, no orphans).
 // Manual links stay first; then same-topic pages with the fewest incoming links, up to 5 per page.
 const TOPICS=[['chess-games-for-kids','online-chess-for-kids','chess-story-game-for-kids','chess-puzzles-for-kids'],
- ['learn-chess-for-kids','how-to-play-chess-for-kids','how-to-set-up-a-chessboard','how-do-chess-pieces-move','how-does-the-knight-move','como-se-mueven-las-piezas-de-ajedrez','como-se-mueve-el-rey-en-ajedrez','como-se-mueve-el-alfil-en-ajedrez'],
+ ['learn-chess-for-kids','how-to-play-chess-for-kids','how-to-set-up-a-chessboard','how-do-chess-pieces-move','how-does-the-knight-move','como-se-mueven-las-piezas-de-ajedrez','como-se-mueve-el-rey-en-ajedrez','como-se-mueve-el-alfil-en-ajedrez','piezas-de-ajedrez-nombres'],
  ['parents','how-to-teach-a-child-chess','what-age-to-start-chess','chess-for-5-year-olds','teach-chess-to-toddlers','benefits-of-chess-for-kids','ajedrez-para-preescolar'],
  ['chess-puzzles-for-kids','checkmate-in-one-puzzles','chess-worksheets-for-kids','chess-activities-for-kids']];
 function linkPages(C){const key=p=>p.en||p.slug,by=new Map(C.pages.map(p=>[key(p),p.slug])),inc={};
