@@ -87,12 +87,12 @@ export async function seoImport(sql,req,res,b){
 }
 
 let prunedAt=0;
-/** Data older than ~13 months is deleted (owner decision). At most once an hour per instance. */
+/** Data older than 180 days is deleted (owner decision 07.12). At most once an hour per instance. */
 async function prune(sql){
   if(Date.now()-prunedAt<3600000)return;prunedAt=Date.now();
-  await sql`DELETE FROM international_site_events WHERE created_at<now()-interval '395 days'`;
+  await sql`DELETE FROM international_site_events WHERE created_at<now()-interval '180 days'`;
 }
-const daysOf=req=>Math.min(395,Math.max(1,Math.floor(Number(new URL(req.url,'https://chezzies.app').searchParams.get('days')))||7));
+const daysOf=req=>Math.min(180,Math.max(1,Math.floor(Number(new URL(req.url,'https://chezzies.app').searchParams.get('days')))||7));
 const param=(req,k)=>new URL(req.url,'https://chezzies.app').searchParams.get(k)||'';
 
 /** GET admin data endpoints; returns false if the path is not one of them. Caller has checked the admin session. */

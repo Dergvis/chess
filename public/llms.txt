@@ -50,3 +50,12 @@ CHEZZIES (also written CHEZZIES Chess) is a chess adventure game for young begin
 - [Ajedrez para preescolar](https://chezzies.app/es/ajedrez-para-preescolar/): Sí. De 3 a 4 años, juegos con las piezas de 5–10 minutos; de 5 a 6, cómo mueve cada pieza y el jaque mate en 10–15 minutos. Gratis en CHEZZIES.
 - [¿A qué edad aprender ajedrez?](https://chezzies.app/es/a-que-edad-aprender-ajedrez/): La mayoría de los niños aprende lo básico entre los 4 y los 6 años, en sesiones de 10 minutos. Qué puede hacer a cada edad y cómo saber si está listo.
 - [¿Cómo se mueven las piezas de ajedrez?](https://chezzies.app/es/como-se-mueven-las-piezas-de-ajedrez/): Peón: avanza recto y captura en diagonal. Caballo: salta en L. Alfil: en diagonal. Torre: recto. Reina: recto o en diagonal. Rey: una casilla.
+- [¿Cómo se mueve el rey en ajedrez?](https://chezzies.app/es/como-se-mueve-el-rey-en-ajedrez/): El rey se mueve una casilla en cualquier dirección. Captura igual, pero nunca a una casilla atacada.
+- [¿Cómo se mueve el alfil en ajedrez?](https://chezzies.app/es/como-se-mueve-el-alfil-en-ajedrez/): El alfil se mueve en diagonal, todas las casillas que quiera, y captura la primera pieza enemiga.
+- [¿Cómo se mueve el caballo en ajedrez?](https://chezzies.app/es/como-se-mueve-el-caballo-en-ajedrez/): El caballo se mueve en L: dos casillas en línea recta y una de lado, y puede saltar piezas.
+- [¿Cómo se mueve la torre en ajedrez?](https://chezzies.app/es/como-se-mueve-la-torre-en-ajedrez/): La torre se mueve en línea recta, hacia adelante, atrás o a los lados, todas las casillas libres que quiera.
+- [¿Cómo se mueve la reina en ajedrez?](https://chezzies.app/es/como-se-mueve-la-reina-en-ajedrez/): La reina (dama) se mueve en línea recta y en diagonal, todas las casillas libres que quiera.
+- [¿Cómo se mueve el peón en ajedrez?](https://chezzies.app/es/como-se-mueve-el-peon-en-ajedrez/): El peón avanza una casilla hacia adelante, dos en su primera jugada, y captura en diagonal.
+- [¿Qué es el enroque en ajedrez?](https://chezzies.app/es/enroque-en-ajedrez/): En el enroque, el rey va dos casillas hacia una torre y la torre salta al otro lado.
+- [¿Cómo se colocan las piezas de ajedrez?](https://chezzies.app/es/como-colocar-las-piezas-de-ajedrez/): Casilla clara a tu derecha; detrás: torre, caballo, alfil, reina, rey, alfil, caballo, torre; delante, los peones.
+- [¿Cómo se llaman las piezas de ajedrez?](https://chezzies.app/es/piezas-de-ajedrez-nombres/): Son seis: rey, reina (o dama), torre, alfil, caballo y peón. Cada jugador empieza con 16.
