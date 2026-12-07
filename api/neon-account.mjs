@@ -61,6 +61,10 @@ async function sendResetEmail(email,token){const base=process.env.VERCEL_ENV==='
 
 const clientIp=req=>String(req.headers['x-forwarded-for']||req.socket?.remoteAddress||'unknown').split(',')[0].trim();
 function adminTokenOf(req){return String(req.headers.cookie||'').match(/(?:^|;\s*)chezzies_admin=([a-f0-9]{64})(?:;|$)/)?.[1]||'';}
+// Read-only key for the owner's agent console (pult, owner 06.12.2026): GET admin data only, never codes/replies/logout.
+// Only the SHA-256 of the key is stored here; the key itself lives in the console's secrets.
+const PULT_READ_SHA='e9087e4bac2ab41a056e5ea1001f971638d85e00451c0e0d308ce43e1f4827bc';
+function pultReader(req){const k=String(req.headers['x-pult-key']||'');return req.method==='GET'&&/^[a-f0-9]{64}$/.test(k)&&sha(k)===PULT_READ_SHA;}
 async function isAdmin(sql,req){const t=adminTokenOf(req);if(!t)return false;const r=await sql`SELECT 1 FROM international_admin_sessions WHERE token_hash=${sha(t)} AND expires_at>now() LIMIT 1`;return r.length>0;}
 async function tg(method,body){try{const r=await fetch(`https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}/${method}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(10000)});return await r.json();}catch{return null;}}
 
@@ -106,7 +110,7 @@ export default async function account(req,res,path){
       res.setHeader('Set-Cookie',`chezzies_admin=${token}; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=604800${process.env.VERCEL==='1'?'; Secure':''}`);
       return out(res,200,{ok:true});
     }
-    if(path.startsWith('/api/admin/')&&!await isAdmin(sql,req))return out(res,401,{error:'Нужен вход'});
+    if(path.startsWith('/api/admin/')&&!pultReader(req)&&!await isAdmin(sql,req))return out(res,401,{error:'Нужен вход'});
     if(path==='/api/admin/logout'){const t=adminTokenOf(req);if(t)await sql`DELETE FROM international_admin_sessions WHERE token_hash=${sha(t)}`;res.setHeader('Set-Cookie','chezzies_admin=; Path=/api/admin; HttpOnly; SameSite=Strict; Max-Age=0');return out(res,200,{ok:true});}
     if(req.method==='GET'&&await adminData(sql,req,res,path))return;
     if(path==='/api/admin/feedback'){await feedbackDb(sql);const rows=await sql`SELECT id,player_id,lang,age,chess_since,liked,disliked,problems,friends,ideas,hero,games,country,device,created_at FROM international_feedback ORDER BY created_at DESC LIMIT 300`;return out(res,200,{feedback:rows});}
