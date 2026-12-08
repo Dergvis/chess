@@ -1,4 +1,5 @@
 import {preschoolPages,piezasPages,piezasGuia} from './guides-es.mjs';
+import {batch1Es} from './batch1-es.mjs';
 export {piezasGuia};
 export {preschoolTable} from './guides-es.mjs';
 // Spanish (neutral Latin American, "tú") site content. Each page names its English twin for hreflang.
@@ -99,4 +100,4 @@ export const keyFacts=[
   ['Idioma','Español (también disponible en inglés).']
 ];
 
-pages.push(...preschoolPages,...piezasPages);
+pages.push(...preschoolPages,...piezasPages,...batch1Es);

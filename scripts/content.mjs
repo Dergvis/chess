@@ -1,4 +1,5 @@
 import {guidePages} from './guides-en.mjs';
+import {batch1En} from './batch1-en.mjs';
 export {pieceGuide,teachSteps,sessionPlan} from './guides-en.mjs';
 export const origin='https://chezzies.app';
 export const description='CHEZZIES is an online chess adventure game for kids. Explore a fantasy world and practice chess through interactive challenges, free in your browser.';
@@ -63,7 +64,7 @@ export const pages=[
 ],links:['learn-chess-for-kids','online-chess-for-kids']}
 ];
 
-pages.push(...guidePages);
+pages.push(...guidePages,...batch1En);
 
 // IDs refer to reviewed, playable positions in the production challenge catalogue.
 export const puzzleExamples=[

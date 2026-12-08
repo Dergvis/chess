@@ -117,12 +117,19 @@ function richContent(L,key){
   :`<ol class="learning-route"><li><h2>Open the game</h2><p>Press Start Adventure. The international game is free in a browser and needs no download.</p></li><li><h2>Choose a hero</h2><p>Pick a character and begin on the world map. An account is optional when starting.</p></li><li><h2>Solve a position or play</h2><p>Fortresses offer short chess tasks. The Arena has full games against computer opponents.</p></li><li><h2>Keep your progress</h2><p>Guest progress stays in this browser. Create a free account to save online and restore your adventure on another device.</p></li></ol>`;
  if(key==='learn-chess-for-kids')return `<ol class="learning-route">${C.learningSteps.map(([title,text,href])=>`<li><h2>${title}</h2><p>${text}</p><a href="${href}">${es?'Pruébalo en CHEZZIES ↗':'Try this step ↗'}</a></li>`).join('')}</ol>`;
  if(key==='parents')return factsBlock(L);
+ // Batch 1 (director 08.12): each new page has its own puzzle from the game + a "keep playing" button; optional static boards.
+ const pg=C.pages.find(p=>(p.en||p.slug)===key);
+ if(pg?.puzzle){const [set,i]=pg.puzzle,t=L.puzzles.find(x=>x.anchor===set),p=t.puzzles[i];
+  const go=`<a class="cta keep-playing" href="${L.game}">${es?'Seguir jugando en el juego':'Keep playing'}<span aria-hidden="true">↗</span></a>`;
+  return (pg.boards||[]).map(([fen,label,note])=>`<section class="illustrated-guide"><h2>${label}</h2>${posBoard(fen,label)}${note?`<p class="example-note">${note}</p>`:''}</section>`).join('')
+   +`<section class="illustrated-guide" id="try-it"><h2>${es?'Pruébalo ahora: un reto del juego':'Try it now: a challenge from the game'}</h2>${puzzleCard(L,p,i+1).replace(/<\/section>$/,go+'</section>')}</section>`;}
  return '';
 }
 
 const cta=L=>(label=L.t.start)=>`<a class="cta" href="${L.game}">${label}<span aria-hidden="true">↗</span></a>`;
 function header(L,alt){const other=L.lang==='en'?'es':'en';return `<header class="site-header"><a class="logo" href="${L.root}" aria-label="${L.t.homeAria}"><span aria-hidden="true">♜</span> CHEZZIES</a><nav aria-label="${L.t.navLabel}">${L.t.nav.map(([label,href])=>`<a href="${href}">${label}</a>`).join('')}${alt?`<a class="lang-switch" href="${alt[other]}" hreflang="${other}" lang="${other}" title="${L.t.switchHint}">${L.t.switchLabel}</a>`:''}</nav>${cta(L)()}</header>`;}
-function footer(L){const P=L.content.pages;return `<footer><a class="logo" href="${L.root}">CHEZZIES</a><p>${L.t.tagline}</p><nav aria-label="${L.t.exploreLabel}">${P.map(p=>`<a href="${pathOf(L,p.slug)}">${L.lang==='es'?p.h1.replace(/^Vienen a jugar.*$/,'Para madres y padres'):p.slug==='parents'?'For parents':p.slug.replaceAll('-',' ')}</a>`).join('')}</nav><small>© ${new Date().getFullYear()} CHEZZIES · ${L.t.footerSmall}</small></footer>`;}
+function footer(L){const P=L.content.pages.filter(p=>!p.puzzle);  // footer frozen to 26.12: batch-1 pages not added
+return `<footer><a class="logo" href="${L.root}">CHEZZIES</a><p>${L.t.tagline}</p><nav aria-label="${L.t.exploreLabel}">${P.map(p=>`<a href="${pathOf(L,p.slug)}">${L.lang==='es'?p.h1.replace(/^Vienen a jugar.*$/,'Para madres y padres'):p.slug==='parents'?'For parents':p.slug.replaceAll('-',' ')}</a>`).join('')}</nav><small>© ${new Date().getFullYear()} CHEZZIES · ${L.t.footerSmall}</small></footer>`;}
 
 function html(L,{title,h1,body,slug='',intro=L.content.description,game=false,noindex=false,faq=[],article=false,meta=''}){
  const url=origin+pathOf(L,slug),desc=L.content.description,alt=noindex?null:alternates(L,slug),inLanguage=L.lang;
@@ -141,8 +148,8 @@ const TOPICS=[['chess-games-for-kids','online-chess-for-kids','chess-story-game-
  ['parents','how-to-teach-a-child-chess','what-age-to-start-chess','chess-for-5-year-olds','teach-chess-to-toddlers','benefits-of-chess-for-kids','ajedrez-para-preescolar'],
  ['chess-puzzles-for-kids','checkmate-in-one-puzzles','chess-worksheets-for-kids','chess-activities-for-kids']];
 function linkPages(C){const key=p=>p.en||p.slug,by=new Map(C.pages.map(p=>[key(p),p.slug])),inc={};
- for(const p of C.pages)for(const s of p.links||[])inc[s]=(inc[s]||0)+1;
- for(const p of C.pages){const k=key(p),mates=[...new Set(TOPICS.filter(t=>t.includes(k)).flat())].filter(x=>x!==k).map(x=>by.get(x)).filter(Boolean);
+ for(const p of C.pages)if(!p.puzzle)for(const s of p.links||[])inc[s]=(inc[s]||0)+1;  // batch-1 links do not reshuffle old pages (frozen to 24–27.12)
+ for(const p of C.pages){if(p.puzzle)continue;const k=key(p),mates=[...new Set(TOPICS.filter(t=>t.includes(k)).flat())].filter(x=>x!==k).map(x=>by.get(x)).filter(Boolean);
   const out=[...(p.links||[])];
   for(const s of mates.sort((a,b)=>(inc[a]||0)-(inc[b]||0))){if(out.length>=5)break;if(s!==p.slug&&!out.includes(s)){out.push(s);inc[s]=(inc[s]||0)+1;}}
   p.links=out;}}
