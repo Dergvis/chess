@@ -94,4 +94,16 @@ export const batch2Es=[
  ['¿Sirve buscar mates rápidos?','Contra alguien que ya sabe jugar, casi nunca. Pero conocerlos ayuda a tu hijo o hija a no caer en ellos y a ver por qué el rey necesita protección.'],
  ['¿Dónde practicar jaque mate?','En CHEZZIES hay {count} problemas de ajedrez para niños con pista y respuesta, también de jaque mate en una jugada.',{note:'Más ejercicios: <a href="/es/jaque-mate-en-una-jugada/">jaque mate en una jugada</a> y <a href="/es/mate-en-2-y-3-jugadas-ejercicios/">mate en 2 y 3 jugadas</a>.'}]
  ],links:['jaque-mate-pastor','jaque-mate-en-una-jugada','mate-en-2-y-3-jugadas-ejercicios']},
+// #271 ajedrez educativo (la portada /es/ no se toca: congelada hasta el 27.12). Sin promesas de notas ni de IQ.
+{slug:'ajedrez-educativo',en:null,title:'Ajedrez educativo para niños: en casa y en clase | CHEZZIES',h1:'Ajedrez educativo',
+ intro:'El ajedrez educativo usa partidas y retos cortos para que los niños practiquen atención, reglas y paciencia.',puzzle:['checkmate',0],
+ sections:[
+ ['¿Qué es el ajedrez educativo?','Es usar el ajedrez como juego para aprender, no para competir. Lo importante no es ganar, sino pensar antes de mover, respetar turnos y reglas, y saber perder.'],
+ ['¿Qué practican los niños con el ajedrez?','',{table:['Qué se practica jugando',['Habilidad','Cómo aparece en el tablero'],[['Atención','Mirar todo el tablero antes de mover.'],['Planificar','Pensar «si muevo aquí, ¿qué hace el rival?».'],['Reglas y turnos','Cada pieza se mueve a su manera; se juega por turnos.'],['Paciencia','Esperar su turno y no mover sin pensar.'],['Saber perder','Dar la mano y empezar otra partida.']]]}],
+ ['¿El ajedrez mejora las notas?','No lo prometemos. Es un juego que entrena hábitos útiles, pero cada niño es distinto y el resultado depende de muchas cosas.'],
+ ['Ajedrez educativo en casa','Basta con 10 a 15 minutos: una pieza nueva, un minijuego y un reto. Juega con tu hijo o hija y pregúntale por qué eligió su jugada.',{note:'Paso a paso: <a href="/es/aprender-ajedrez-para-ninos/">cómo enseñar ajedrez a niños</a>.'}],
+ ['Ajedrez en la escuela: ideas para el maestro o profesor','Empieza con el tablero y los nombres de las piezas, luego una pieza por clase con un minijuego (por ejemplo, la guerra de peones). Al final de la clase, un reto corto para todo el grupo.',{note:'Ideas para clase: <a href="/es/actividades-de-ajedrez-para-ninos/">actividades de ajedrez para niños</a>.'}],
+ ['¿Desde qué edad?','Los juegos más sencillos, como conocer el tablero y las piezas, sirven desde los 3 o 4 años. Las partidas completas suelen llegar más tarde.',{note:'Más detalles: <a href="/es/a-que-edad-aprender-ajedrez/">a qué edad aprender ajedrez</a>.'}],
+ ['¿Dónde practicar?','CHEZZIES es un juego de ajedrez para niños, gratis en el navegador, con {count} problemas con pista y respuesta. Sin chat con otros jugadores.']
+ ],links:['aprender-ajedrez-para-ninos','actividades-de-ajedrez-para-ninos','reglas-del-ajedrez-para-ninos']},
 ];

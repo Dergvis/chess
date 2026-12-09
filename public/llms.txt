@@ -92,3 +92,4 @@ CHEZZIES (also written CHEZZIES Chess) is a chess adventure game for young begin
 - [Jugar ajedrez gratis sin registrarse](https://chezzies.app/es/jugar-ajedrez-gratis-sin-registrarse/): Sí: en CHEZZIES juegas ajedrez gratis, en español y sin registrarte; la cuenta solo guarda el progreso.
 - [Aprender ajedrez desde cero](https://chezzies.app/es/aprender-ajedrez-desde-cero/): Para aprender ajedrez desde cero sigue 7 pasos: tablero, piezas, capturas, jaque, jaque mate, reglas especiales y partidas.
 - [Jaque mate en pocas jugadas](https://chezzies.app/es/jaque-mate-en-pocas-jugadas/): El jaque mate más rápido es el mate del loco: las negras ganan en 2 jugadas.
+- [Ajedrez educativo](https://chezzies.app/es/ajedrez-educativo/): El ajedrez educativo usa partidas y retos cortos para que los niños practiquen atención, reglas y paciencia.
