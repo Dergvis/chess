@@ -12,7 +12,7 @@ export const batch1Es=[
  ['¿A qué edad puede un niño resolver mates en una jugada?','Muchos niños de 5 o 6 años ya los resuelven cuando conocen cómo se mueven las piezas y qué es el jaque. Empieza con posiciones de pocas piezas y una sola idea.',{note:'Más por edades: <a href="/es/a-que-edad-aprender-ajedrez/">¿a qué edad aprender ajedrez?</a>'}],
  ['Errores típicos al buscar el mate','Dar el primer jaque que aparece sin contar las salidas del rey. Olvidar que el rey puede capturar a una pieza que no está protegida. No ver que otra pieza puede ponerse en medio.'],
  ['¿Dónde hay más ejercicios de mate en una jugada?','En CHEZZIES hay {count} problemas de ajedrez para niños con pista y respuesta; los de jaque mate están en la Fortaleza del Jaque Mate.',{note:'Todos los temas: <a href="/es/problemas-de-ajedrez-para-ninos/">problemas de ajedrez para niños</a>.'}]
- ],links:['problemas-de-ajedrez-para-ninos','jaque-mate-pastor','ejercicios-de-ajedrez-para-ninos']},
+ ],links:['problemas-de-ajedrez-para-ninos','jaque-mate-pastor','mate-en-2-y-3-jugadas-ejercicios']},
 
 {slug:'reglas-del-ajedrez-para-ninos',en:'chess-rules-for-kids',title:'Reglas del ajedrez para niños: explicadas fácil | CHEZZIES',h1:'Reglas del ajedrez para niños',
  intro:'Las reglas del ajedrez para niños caben en diez frases: tablero, turnos, movimientos, jaque, jaque mate y tablas.',puzzle:['checkmate',1],
