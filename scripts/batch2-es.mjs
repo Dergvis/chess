@@ -79,4 +79,19 @@ export const batch2Es=[
  ['¿Y si quiero enseñar ajedrez a un niño?','Los pasos son los mismos, pero más cortos y con juegos.',{note:'Para niños: <a href="/es/como-jugar-ajedrez-para-ninos/">cómo jugar ajedrez para niños</a>.'}],
  ['¿Dónde practicar desde cero?',W+' Puedes jugar sin cuenta; la cuenta solo sirve para guardar el progreso.']
  ],links:['como-jugar-ajedrez-para-ninos','como-se-mueven-las-piezas-de-ajedrez','reglas-basicas-del-ajedrez']},
+// #256 (directora: solo el mate del loco; el pastor ya tiene su página). Tableros comprobados con chess.js.
+{slug:'jaque-mate-en-pocas-jugadas',en:null,title:'Jaque mate en pocas jugadas: mate en 2 y en 3 | CHEZZIES',h1:'Jaque mate en pocas jugadas',
+ intro:'El jaque mate más rápido es el mate del loco: las negras ganan en 2 jugadas.',puzzle:['checkmate',1],
+ boards:[['rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3','Mate del loco en 2 jugadas: 1. f3 e5 2. g4 Dh4#','La reina (dama) negra da jaque desde h4. El rey blanco no tiene casilla libre y nada puede tapar el jaque.'],
+  ['rnbqkbnr/ppppp2p/5p2/6pQ/3PP3/8/PPP2PPP/RNB1KBNR b KQkq - 1 3','Mate en 3 jugadas con blancas: 1. e4 f6 2. d4 g5 3. Dh5#','La misma idea al revés: las negras abren su rey y la reina (dama) blanca da mate desde h5.']],
+ sections:[
+ ['¿Cuál es el jaque mate más rápido?','El mate del loco (también lo llaman mate del tonto): 1. f3 e5 2. g4 Dh4#. Las negras dan mate en su segunda jugada. Es la partida más corta posible.'],
+ ['¿Cómo hacer jaque mate en 2 jugadas?','Solo se puede si el rival mueve mal los peones de f y g y deja abierto su rey. Entonces la reina (dama) entra por la diagonal h4–e1 y el rey no tiene adónde ir.'],
+ ['¿Cómo hacer jaque mate en 3 jugadas?','Con blancas, la misma idea tarda una jugada más: 1. e4 f6 2. d4 g5 3. Dh5#. Funciona solo si las negras abren su rey con f6 y g5.'],
+ ['Jaque mate en 3 jugadas: ¿cómo se llama?','No tiene un nombre propio aparte. Es el mismo patrón del mate del loco, pero jugado por las blancas, que necesitan una jugada más.'],
+ ['¿Y el jaque mate en 4 jugadas?','El más conocido es el mate del pastor: 1. e4 e5 2. Ac4 Cc6 3. Dh5 Cf6 4. Dxf7#.',{note:'Cómo se hace y cómo evitarlo: <a href="/es/jaque-mate-pastor/">jaque mate del pastor</a>.'}],
+ ['¿Cómo evitar el mate del loco?','Al empezar, no muevas a la vez los peones de f y g. Es mejor empezar con los peones del centro (e y d) y sacar los caballos y los alfiles.'],
+ ['¿Sirve buscar mates rápidos?','Contra alguien que ya sabe jugar, casi nunca. Pero conocerlos ayuda a tu hijo o hija a no caer en ellos y a ver por qué el rey necesita protección.'],
+ ['¿Dónde practicar jaque mate?','En CHEZZIES hay {count} problemas de ajedrez para niños con pista y respuesta, también de jaque mate en una jugada.',{note:'Más ejercicios: <a href="/es/jaque-mate-en-una-jugada/">jaque mate en una jugada</a> y <a href="/es/mate-en-2-y-3-jugadas-ejercicios/">mate en 2 y 3 jugadas</a>.'}]
+ ],links:['jaque-mate-pastor','jaque-mate-en-una-jugada','mate-en-2-y-3-jugadas-ejercicios']},
 ];

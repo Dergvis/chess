@@ -40,14 +40,15 @@ CHEZZIES (also written CHEZZIES Chess) is a chess adventure game for young begin
 - [Chess Rules for Kids](https://chezzies.app/chess-rules-for-kids/): All the chess rules a child needs fit in ten short sentences: board, turns, moves, check, checkmate and draws.
 - [Chess for 7 and 8 Year Olds](https://chezzies.app/chess-for-7-8-year-olds/): At 7 or 8, most kids learn every piece in a few weeks and start playing full games.
 - [Benefits of Chess for Students](https://chezzies.app/benefits-of-chess-for-students/): Chess gives students practice in focus, planning and handling a loss, in short, game-sized lessons.
-- [Is Online Chess Good for Kids?](https://chezzies.app/is-online-chess-good-for-kids/): Online chess can be good for kids when there are no ads, no chat and sessions are short.
-- [Is ChessKid Free and Safe for Kids?](https://chezzies.app/is-chesskid-free-and-safe/): ChessKid has a free account and a paid membership; check its current plans and settings on its own site.
+- [Is Online Chess Good for Kids?](https://chezzies.app/is-online-chess-good-for-kids/): Online chess can be good for kids when there are no ads, no chat with other players and sessions are short.
+- [Is ChessKid Free? What Parents Should Check](https://chezzies.app/is-chesskid-free-and-safe/): ChessKid has a free account and a paid membership; check its current plans and settings on its own site.
 - [Chess Puzzles for Beginners](https://chezzies.app/chess-puzzles-for-beginners/): Start with checkmate in one, then forks and pins: one idea per puzzle, with a hint and an answer.
 - [Play Chess Against the Computer for Kids](https://chezzies.app/play-chess-against-computer-for-kids/): Playing the computer lets a child practice any time, with no waiting and no chat with strangers.
 - [How to Learn Chess Step by Step](https://chezzies.app/how-to-learn-chess-step-by-step/): Learn chess in seven steps: board, pieces, captures, check, checkmate, special moves, then full games.
 - [Chess Clubs for Kids](https://chezzies.app/chess-clubs-for-kids/): A good kids chess club plays every session, groups kids by level and keeps games friendly.
 - [Famous Chess Players Who Started Young](https://chezzies.app/famous-chess-players-who-started-young/): Many chess champions learned the game as small children, some at four or five years old.
 - [Chess Openings for Kids](https://chezzies.app/chess-openings-for-kids/): Kids do not need to memorize openings: three rules for the first moves work in almost every game.
+- [Chess for 4 Year Olds](https://chezzies.app/chess-for-4-year-olds/): Yes, a 4 year old can learn chess: 5 to 10 minutes, a few times a week, one piece at a time.
 
 ## Español
 
@@ -72,16 +73,22 @@ CHEZZIES (also written CHEZZIES Chess) is a chess adventure game for young begin
 - [¿Cómo se colocan las piezas de ajedrez?](https://chezzies.app/es/como-colocar-las-piezas-de-ajedrez/): Casilla clara a tu derecha; detrás: torre, caballo, alfil, reina, rey, alfil, caballo, torre; delante, los peones.
 - [¿Cómo se llaman las piezas de ajedrez?](https://chezzies.app/es/piezas-de-ajedrez-nombres/): Son seis: rey, reina (o dama), torre, alfil, caballo y peón. Cada jugador empieza con 16.
 - [Jaque mate en una jugada](https://chezzies.app/es/jaque-mate-en-una-jugada/): Un jaque mate en una jugada es una posición donde un solo movimiento deja al rey atacado y sin salida.
-- [Reglas del ajedrez para niños](https://chezzies.app/es/reglas-del-ajedrez-para-ninos/): Las reglas del ajedrez caben en diez frases: tablero, turnos, movimientos, jaque, jaque mate y tablas.
-- [Ajedrez para niños de 5 años](https://chezzies.app/es/ajedrez-para-ninos-de-5-anos/): A los 5 años un niño puede aprender cómo mueve cada pieza y dar sus primeros jaques mate.
-- [Jaque mate del pastor](https://chezzies.app/es/jaque-mate-pastor/): El mate del pastor es un jaque mate en cuatro jugadas: la reina, con ayuda del alfil, captura en f7.
-- [Ajedrez para niños de 6 años](https://chezzies.app/es/ajedrez-para-ninos-de-6-anos/): A los 6 años muchos niños ya juegan partidas completas con ayuda y resuelven mates sencillos.
-- [Actividades de ajedrez para niños](https://chezzies.app/es/actividades-de-ajedrez-para-ninos/): Diez actividades de ajedrez para casa o clase: juegos con pocas piezas, retos y una partida guiada.
+- [Reglas del ajedrez para niños](https://chezzies.app/es/reglas-del-ajedrez-para-ninos/): Las reglas del ajedrez para niños caben en diez frases: tablero, turnos, movimientos, jaque, jaque mate y tablas.
+- [Ajedrez para niños de 5 años](https://chezzies.app/es/ajedrez-para-ninos-de-5-anos/): El ajedrez para niños de 5 años empieza con una pieza por sesión: en pocas semanas ya entienden el jaque y el jaque mate.
+- [Jaque mate del pastor](https://chezzies.app/es/jaque-mate-pastor/): El jaque mate del pastor: mate en cuatro jugadas con la reina (dama) y el alfil, 1. e4 e5 2. Ac4 Cc6 3. Dh5 Cf6 4. Dxf7#.
+- [Ajedrez para niños de 6 años](https://chezzies.app/es/ajedrez-para-ninos-de-6-anos/): El ajedrez para niños de 6 años ya incluye partidas completas con ayuda y mates sencillos.
+- [Actividades de ajedrez para niños](https://chezzies.app/es/actividades-de-ajedrez-para-ninos/): Diez actividades de ajedrez para niños, en casa o en clase: juegos con pocas piezas, retos y una partida guiada.
 - [Ejercicios de ajedrez para niños](https://chezzies.app/es/ejercicios-de-ajedrez-para-ninos/): Ejercicios de ajedrez por niveles: movimientos, jaque mate, horquilla, clavada y defensa, con pista y respuesta.
 - [Libros de ajedrez para niños](https://chezzies.app/es/libros-de-ajedrez-para-ninos/): Un buen libro de ajedrez para niños tiene dibujos grandes, una idea por página y ejercicios con solución.
 - [Ajedrez para colorear](https://chezzies.app/es/ajedrez-para-colorear/): Colorear piezas y tableros ayuda a los niños pequeños a recordar nombres, formas y colores del ajedrez.
 - [Cuento de ajedrez para niños](https://chezzies.app/es/cuento-de-ajedrez-para-ninos/): Un cuento corto para leer en voz alta: cada pieza del tablero enseña cómo se mueve.
-- [¿Cuál es la mejor app de ajedrez para niños?](https://chezzies.app/es/mejor-app-de-ajedrez-para-ninos/): La mejor app de ajedrez depende de la edad: mira precio, anuncios, chat y cómo enseña.
+- [La mejor app de ajedrez para niños: cómo elegir](https://chezzies.app/es/mejor-app-de-ajedrez-para-ninos/): La mejor app de ajedrez depende de la edad: mira precio, anuncios, chat y cómo enseña.
 - [Clases de ajedrez para niños](https://chezzies.app/es/clases-de-ajedrez-para-ninos/): Una buena clase de ajedrez para niños es corta, juega mucho y enseña una idea cada vez.
 - [Ajedrez para niños de 8 a 12 años](https://chezzies.app/es/ajedrez-para-ninos-de-8-a-12-anos/): Entre los 8 y los 12 años un niño puede aprender las reglas en pocas sesiones y empezar con tácticas.
 - [Ajedrez para niños de 7 años](https://chezzies.app/es/ajedrez-para-ninos-de-7-anos/): A los 7 años muchos niños aprenden todas las piezas en pocas semanas y juegan partidas completas.
+- [Mate en 2 y 3 jugadas: ejercicios para niños](https://chezzies.app/es/mate-en-2-y-3-jugadas-ejercicios/): Cuatro ejercicios de jaque mate en 2 y 3 jugadas para niños, con soluciones; puedes jugar gratis y sin cuenta.
+- [Ejercicios de ajedrez para niños de 4 años](https://chezzies.app/es/ejercicios-de-ajedrez-para-ninos-de-4-anos/): Sí: un niño de 4 años puede hacer ejercicios de ajedrez jugando: 8 juegos cortos, una pieza cada vez.
+- [Reglas básicas del ajedrez](https://chezzies.app/es/reglas-basicas-del-ajedrez/): Las reglas básicas del ajedrez caben en 10 frases: tablero, turnos, movimientos, jaque y jaque mate.
+- [Jugar ajedrez gratis sin registrarse](https://chezzies.app/es/jugar-ajedrez-gratis-sin-registrarse/): Sí: en CHEZZIES juegas ajedrez gratis, en español y sin registrarte; la cuenta solo guarda el progreso.
+- [Aprender ajedrez desde cero](https://chezzies.app/es/aprender-ajedrez-desde-cero/): Para aprender ajedrez desde cero sigue 7 pasos: tablero, piezas, capturas, jaque, jaque mate, reglas especiales y partidas.
+- [Jaque mate en pocas jugadas](https://chezzies.app/es/jaque-mate-en-pocas-jugadas/): El jaque mate más rápido es el mate del loco: las negras ganan en 2 jugadas.
