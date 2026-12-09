@@ -120,9 +120,9 @@ function richContent(L,key){
  // Batch 1 (director 08.12): each new page has its own puzzle from the game + a "keep playing" button; optional static boards.
  const pg=C.pages.find(p=>(p.en||p.slug)===key);
  if(pg?.puzzle){const [set,i]=pg.puzzle,t=L.puzzles.find(x=>x.anchor===set),p=t.puzzles[i];
-  const go=`<a class="cta keep-playing" href="${L.game}">${es?'Seguir jugando en el juego':'Keep playing'}<span aria-hidden="true">↗</span></a>`;
-  return (pg.boards||[]).map(([fen,label,note])=>`<section class="illustrated-guide"><h2>${label}</h2>${posBoard(fen,label)}${note?`<p class="example-note">${note}</p>`:''}</section>`).join('')
-   +`<section class="illustrated-guide" id="try-it"><h2>${es?'Pruébalo ahora: un reto del juego':'Try it now: a challenge from the game'}</h2>${puzzleCard(L,p,i+1).replace(/<\/section>$/,go+'</section>')}</section>`;}
+  const go=`<a class="cta keep-playing" href="${L.game}">${pg.keep||(es?'Seguir jugando en el juego':'Keep playing')}<span aria-hidden="true">↗</span></a>`;
+  return (pg.boardsNote?`<p class="example-note">${pg.boardsNote}</p>`:'')+(pg.boards||[]).map(([fen,label,note])=>`<section class="illustrated-guide"><h2>${label}</h2>${posBoard(fen,label)}${note?`<p class="example-note">${note}</p>`:''}</section>`).join('')
+   +`<section class="illustrated-guide" id="try-it"><h2>${pg.tryTitle||(es?'Pruébalo ahora: un reto del juego':'Try it now: a challenge from the game')}</h2>${puzzleCard(L,p,i+1).replace(set==='checkmate'?'¡Jaque! El rey':'\u0000','¡Jaque mate! El rey').replace(/<\/section>$/,go+'</section>')}</section>`;}
  return '';
 }
 
@@ -159,7 +159,7 @@ function renderLocale(L){
  writePage(dir,html(L,{title:L.t.homeTitle,h1:L.t.homeH1,body:L.homepage(c,factsBlock(L),puzzleCount)}));
  for(const page of C.pages){const p={...page,sections:page.sections.map(([q,a,x])=>[q,a.replaceAll('{count}',String(puzzleCount)),x&&JSON.parse(JSON.stringify(x).replaceAll('{count}',String(puzzleCount)))]),intro:page.intro.replaceAll('{count}',String(puzzleCount)),meta:page.meta&&page.meta.replaceAll('{count}',String(puzzleCount)),title:page.title.replaceAll('{count}',String(puzzleCount))};const key=p.en||p.slug;
   const crumb=L.lang==='es'?p.h1:p.slug.replaceAll('-',' ');
-  const sec=([q,a,x],i)=>`<section id="section-${i}"><h2>${q}</h2><p>${a}</p>${x?.table?table(...x.table):''}${x?.note?`<p class="example-note">${x.note}</p>`:''}</section>`;
+  const sec=([q,a,x],i)=>`<section id="section-${i}"><h2>${q}</h2><p>${a}</p>${x?.ol?`<ol>${x.ol.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}${x?.ul?`<ul>${x.ul.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}${x?.table?table(...x.table):''}${x?.note?`<p class="example-note">${x.note}</p>`:''}</section>`;
   const body=`<article class="topic-page"><section class="article-hero"><picture><source media="(max-width:600px)" srcset="/marketing/world-mobile.webp"><img class="article-hero-image" src="/marketing/world-wide.webp" alt="${L.t.heroAlt}" width="1536" height="1024" fetchpriority="high"></picture><div class="article-hero-shade"></div><div class="article-hero-content"><nav class="breadcrumbs" aria-label="${L.t.breadcrumb}"><a href="${L.root}">CHEZZIES</a><span>/</span><span>${crumb}</span></nav><p class="eyebrow">${L.t.eyebrow}</p><h1>${p.h1}</h1>${p.meta?`<p class="hero-meta">${p.meta}</p>`:''}<p class="lead">${p.intro}</p>${c()}</div></section><div class="article">${(t=>t?`<div class="article-body article-top">${t}</div>`:'')(p.sections.map(sec).filter((h,i)=>p.sections[i][2]?.top).join(''))}${richContent(L,key)}<div class="article-body">${p.sections.map(sec).filter((h,i)=>!p.sections[i][2]?.top).join('')}</div><aside class="related"><h2>${L.t.keep}</h2>${p.links.map(s=>`<a href="${pathOf(L,s)}">${C.pages.find(x=>x.slug===s).h1} ↗</a>`).join('')}${c()}</aside></div></article>`;
   writePage(at(p.slug),html(L,{...p,body,faq:p.sections.filter(([q])=>/[?]$/.test(q))}));}
  writePage(at('play'),html(L,{title:L.t.playTitle,h1:L.lang==='es'?'Jugar a CHEZZIES':'Play CHEZZIES',slug:'play',game:true,intro:L.t.playIntro,body:L.t.playBody}));
