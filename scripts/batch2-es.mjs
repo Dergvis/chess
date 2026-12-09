@@ -5,12 +5,12 @@
 import {ES_WHERE_PLAY as W} from './guides-es.mjs';
 export const mate23=[
  // [fen, jugadas, primera jugada (SAN inglés), solución en español]
- ['6k1/8/8/8/8/8/2R4R/4K3 w - - 0 1',2,'Rc7','1. Tc7 Rf8 2. Th8#. La primera torre cierra la fila 7 y la segunda da mate en la fila 8: es el mate de la escalera.'],
  ['7k/4Q3/8/4K3/8/8/8/8 w - - 0 1',2,'Kf6','1. Rf6 Rg8 2. Dg7#. El rey blanco se acerca para proteger a la reina (dama); el rey negro solo puede ir a g8.'],
+ ['6k1/8/8/8/8/8/2R4R/4K3 w - - 0 1',2,'Rc7','1. Tc7 Rf8 2. Th8#. La primera torre cierra la fila 7 y la segunda da mate en la fila 8: es el mate de la escalera.'],
  ['7k/8/1p6/p1p2K2/8/8/3R4/8 w - - 0 1',2,'Kg6','1. Rg6. Juegue lo que juegue el rival (un peón o Rg8), 2. Td8#. El rey blanco quita las casillas g7 y h7, y la torre da mate en la fila 8.'],
  ['k7/8/8/3K2R1/8/8/8/8 w - - 0 1',3,'Kc6','1. Rc6. Si 1... Rb8, 2. Ta5 Rc8 3. Ta8#. Si 1... Ra7, 2. Tg8 Ra6 3. Ta8#. Primero el rey, después la torre.']
 ];
-const NAMES=['dos torres contra el rey','rey y reina (dama) contra el rey','rey y torre contra peones','rey y torre contra el rey'];
+const NAMES=['rey y reina (dama) contra el rey','dos torres contra el rey','rey y torre contra peones','rey y torre contra el rey'];
 const B=mate23.map(([fen,n],i)=>[fen,`Ejercicio ${i+1}: ${NAMES[i]}`,`Juegan las blancas: jaque mate en ${n} jugadas. Soluciones más abajo.`]);
 export const batch2Es=[
 {slug:'mate-en-2-y-3-jugadas-ejercicios',en:null,title:'Mate en 2 y 3 jugadas: ejercicios para niños | CHEZZIES',h1:'Mate en 2 y 3 jugadas: ejercicios para niños',
