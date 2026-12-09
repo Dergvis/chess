@@ -6,7 +6,7 @@ export const batch1En=[
  intro:'A good chess book for kids has big diagrams, one idea per page and puzzles with answers.',puzzle:['pin',2],
  sections:[
  ['How do you choose a chess book for a child?','Match the book to the child’s age and what they already know.',{table:['What to look for by age',['Age','Look for'],[['3–5','Picture books where the pieces are characters; little text.'],['5–7','One piece per chapter, large diagrams, games to play with an adult.'],['7–9','All the rules, first checkmates and tactics with solved puzzles.'],['9–12','Puzzle books by theme: checkmates, forks, pins, simple endgames.']]]}],
- ['Which classic chess books do families use?','Well-known titles include “Bobby Fischer Teaches Chess” (step-by-step checkmate questions), Murray Chandler’s “Chess for Children” and “How to Beat Your Dad at Chess”, and Susan Polgar’s books for beginners. Check the age range on each one.'],
+ ['Which classic chess books do families use?','Well-known titles include “Bobby Fischer Teaches Chess” (step-by-step checkmate questions), Murray Chandler’s “Chess for Children” and “How to Beat Your Dad at Chess”. Check the age range on each one.'],
  ['What makes a good chess puzzle book?','Clear diagrams, one question per diagram, answers at the back, and puzzles that get harder slowly.'],
  ['Book or screen?','They work together. A book lets a child think without hurry; a game checks every move at once. Many kids read a chapter and then try it on a board.'],
  ['Where can kids practice what they read?',W+' It has {count} chess puzzles for kids with hints and answers.',{note:'By theme: <a href="/chess-puzzles-for-kids/">chess puzzles for kids</a>.'}]
@@ -34,7 +34,7 @@ export const batch1En=[
  ['Where can a 7 or 8 year old play?',W+' The Arena has full games against computer opponents.']
  ],links:['what-age-to-start-chess','chess-for-5-year-olds','chess-puzzles-for-kids']},
 
-{slug:'benefits-of-chess-for-students',title:'Benefits of Chess for Students: What Teachers See | CHEZZIES',h1:'Benefits of Chess for Students',
+{slug:'benefits-of-chess-for-students',title:'Benefits of Chess for Students: What It Practices | CHEZZIES',h1:'Benefits of Chess for Students',
  intro:'Chess gives students practice in focus, planning and handling a loss, in short, game-sized lessons.',puzzle:['double-attack',2],
  sections:[
  ['What can students practice with chess?','',{table:['What chess practices',['Skill','In the game'],[['Focus','Looking at the whole board before moving'],['Planning','Thinking one or two moves ahead'],['Patience','Waiting for your turn, checking a move'],['Handling a loss','Shaking hands, finding what to try next time'],['Following rules','Only legal moves count']]]}],
@@ -45,23 +45,24 @@ export const batch1En=[
  ],links:['benefits-of-chess-for-kids','chess-activities-for-kids','chess-worksheets-for-kids']},
 
 {slug:'is-online-chess-good-for-kids',title:'Is Online Chess Good for Kids? A Parent Checklist | CHEZZIES',h1:'Is Online Chess Good for Kids?',
- intro:'Online chess can be good for kids when there are no ads, no chat and sessions are short.',puzzle:['defense',2],
+ intro:'Online chess can be good for kids when there are no ads, no chat with other players and sessions are short.',puzzle:['defense',2],
  sections:[
  ['What makes online chess good for kids?','Short challenges with one idea, a board that only allows legal moves, hints, and computer opponents at the right level.'],
  ['What should parents check?','',{table:['Online chess checklist for parents',['Question','Why it matters'],[['Are there ads?','Ads distract and lead away from the game'],['Is there chat with strangers?','For young kids, no chat is simpler'],['Are there purchases?','No surprises on the bill'],['What data does it ask for?','The less data about the child, the better'],['Does it teach?','Beginners need hints and short tasks']]]}],
  ['How much screen time for chess?','10 to 20 minutes per session, depending on age, is usually enough.'],
  ['Online or a real board?','Both. A real board is great with a parent; online, the game checks every move and offers new puzzles.'],
- ['How does CHEZZIES fit the checklist?','It is free, has no ads and no chat between players, runs in a browser with no download, and Arena opponents are computer players.',{note:'More for parents: <a href="/parents/">parents page</a>.'}]
+ ['How does CHEZZIES fit the checklist?','It is free, has no ads and no chat with other players, runs in a browser with no download, and Arena opponents are computer players.',{note:'More for parents: <a href="/parents/">parents page</a>.'}]
  ],links:['online-chess-for-kids','parents','chess-games-for-kids']},
 
-{slug:'is-chesskid-free-and-safe',title:'Is ChessKid Free and Safe? What Parents Should Check | CHEZZIES',h1:'Is ChessKid Free and Safe for Kids?',
+{slug:'is-chesskid-free-and-safe',title:'Is ChessKid Free? What Parents Should Check | CHEZZIES',h1:'Is ChessKid Free? What Parents Should Check',
  intro:'ChessKid has a free account and a paid membership; check its current plans and settings on its own site.',puzzle:['checkmate',6],
  sections:[
  ['Is ChessKid free?','ChessKid offers free play and a paid membership with more lessons and features. Plans and prices change, so check the current list on ChessKid’s own website before you sign up.'],
+ ['What should parents check in any kids chess account?','Safety depends on settings, so check them yourself: who can send messages to your child, whether chat can be turned off, who creates the account (a parent or the child), and what the privacy policy says about children’s data. Look in the parent settings and the privacy page of any chess site.'],
  ['How can parents check if a chess site is right for their child?','Use the same questions for any chess site or app.',{table:['Questions for any kids chess site',['Question','Where to look'],[['Is it free, or are there paid plans?','Pricing page'],['Does it show ads?','Play a few minutes and look'],['Can children chat or message others?','Settings and help pages'],['What data does it collect about kids?','Privacy policy'],['Can parents see or control the account?','Parent settings']]]}],
- ['Is there a free alternative without an account?','There are several. CHEZZIES is free, has no ads and no chat between players, and runs in a browser with no download. Its opponents are computer players.',{note:'More for families: <a href="/parents/">parents page</a>.'}],
+ ['Is there a free alternative without an account?','There are several. CHEZZIES is free, has no ads and no chat with other players, and runs in a browser with no download. No account needed to play; sign up only to save progress. Its opponents are computer players.',{note:'More for families: <a href="/parents/">parents page</a>.'}],
  ['Which is better for a young child?','It depends on the child. Some families want live games with other kids; others prefer computer opponents and short puzzles. Try a few sessions and watch what your child enjoys.'],
- ['Where can my child try chess puzzles now?','On this page: solve the puzzle below, or open the game.',{note:'All themes: <a href="/chess-puzzles-for-kids/">chess puzzles for kids</a>.'}]
+ ['Where can my child try chess puzzles now?','On this page: solve the puzzle below, or open the game.',{note:'All themes: <a href="/chess-puzzles-for-kids/">chess puzzles for kids</a>. ChessKid is a trademark of its owner. CHEZZIES is not affiliated with ChessKid or Chess.com. Information about ChessKid here is general; check its site for current terms.'}]
  ],links:['is-online-chess-good-for-kids','online-chess-for-kids','parents']},
 
 {slug:'chess-puzzles-for-beginners',title:'Chess Puzzles for Beginners: Start Here | CHEZZIES',h1:'Chess Puzzles for Beginners',
@@ -107,7 +108,7 @@ export const batch1En=[
 {slug:'famous-chess-players-who-started-young',title:'Famous Chess Players Who Started Young | CHEZZIES',h1:'Famous Chess Players Who Started Young',
  intro:'Many chess champions learned the game as small children, some at four or five years old.',puzzle:['double-attack',3],
  sections:[
- ['Which famous chess players started young?','',{table:['Champions who started young',['Player','Started','Known for'],[['José Raúl Capablanca','About 4, by watching his father play','World Champion 1921–1927'],['Bobby Fischer','6','Grandmaster at 15; World Champion 1972'],['Judit Polgár','About 5','Grandmaster at 15 (1991), strongest woman player for decades'],['Magnus Carlsen','About 5','Grandmaster at 13; World Champion 2013–2023'],['Gukesh Dommaraju','7','World Champion in 2024 at 18']]]}],
+ ['Which famous chess players started young?','',{table:['Champions who started young',['Player','Started','Known for'],[['José Raúl Capablanca','About 4, by watching his father play','World Champion 1921–1927'],['Bobby Fischer','6','Grandmaster at 15; World Champion 1972'],['Judit Polgár','About 5','Grandmaster at 15 (1991), the highest-rated woman in chess history'],['Magnus Carlsen','About 5','Grandmaster at 13; World Champion 2013–2023'],['Gukesh Dommaraju','7','World Champion in 2024 at 18']]]}],
  ['Does starting young matter?','Starting early gives more time to play, but many strong players started later. What helps most is enjoying the game and playing often.'],
  ['How did these players learn?','Mostly by playing a lot: with family, at clubs and by solving puzzles.'],
  ['What age is good to start?','Many kids learn the basics between 4 and 6.',{note:'Age by age: <a href="/what-age-to-start-chess/">what age to start chess</a>.'}],

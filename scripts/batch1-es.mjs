@@ -4,18 +4,18 @@
 import {ES_WHERE_PLAY as W} from './guides-es.mjs';
 export const batch1Es=[
 {slug:'jaque-mate-en-una-jugada',en:null,title:'Jaque mate en una jugada: ejercicios para niños | CHEZZIES',h1:'Jaque mate en una jugada',
- intro:'Un jaque mate en una jugada es una posición donde un solo movimiento deja al rey atacado y sin salida.',puzzle:['checkmate',0],
+ intro:'Un jaque mate en una jugada es una posición donde un solo movimiento deja al rey atacado y sin salida.',puzzle:['checkmate',4],
  sections:[
  ['¿Qué es un jaque mate en una jugada?','Es un ejercicio: ves una posición y buscas la única jugada que da jaque mate al momento. El rey contrario queda atacado, no puede moverse a otra casilla, nadie puede capturar a la pieza que ataca y nada puede ponerse en medio.'],
  ['¿Cómo se busca el mate en una jugada?','Usa siempre el mismo orden. 1) Mira todas las jugadas que dan jaque. 2) Para cada jaque, cuenta adónde puede escapar el rey. 3) Comprueba si alguna pieza puede capturar a la que da jaque o taparlo. Si el rey no tiene ninguna salida, encontraste el mate.'],
- ['Los mates en una jugada más comunes',"Hay unos pocos dibujos que se repiten mucho. Conocerlos ayuda a verlos rápido.",{table:['Mates en una jugada que más se repiten',['Nombre','Cómo es'],[['Mate del pasillo','Una torre o la reina (dama) llega a la última fila y el rey está encerrado por sus propios peones.'],['Mate con la reina pegada al rey','La reina se pone al lado del rey y otra pieza la protege, así el rey no puede capturarla.'],['Mate de la escalera','Dos torres (o torre y reina) empujan al rey fila por fila hasta el borde.'],['Mate del pastor','La reina, apoyada por el alfil, captura el peón de f7 al principio de la partida.']]]}],
+ ['Los mates en una jugada más comunes',"Hay unos pocos dibujos que se repiten mucho. Conocerlos ayuda a verlos rápido.",{table:['Mates en una jugada que más se repiten',['Nombre','Cómo es'],[['Mate del pasillo','Una torre o la reina (dama) llega a la última fila y el rey está encerrado por sus propios peones.'],['Mate con la reina pegada al rey','La reina se pone al lado del rey y otra pieza la protege, así el rey no puede capturarla.'],['Mate de la escalera','Dos torres (o torre y reina) empujan al rey fila por fila hasta el borde.'],['Mate de la torre en el borde','La torre da jaque en la fila del borde y el rey no puede salir porque sus propios peones lo tapan.']]]}],
  ['¿A qué edad puede un niño resolver mates en una jugada?','Muchos niños de 5 o 6 años ya los resuelven cuando conocen cómo se mueven las piezas y qué es el jaque. Empieza con posiciones de pocas piezas y una sola idea.',{note:'Más por edades: <a href="/es/a-que-edad-aprender-ajedrez/">¿a qué edad aprender ajedrez?</a>'}],
  ['Errores típicos al buscar el mate','Dar el primer jaque que aparece sin contar las salidas del rey. Olvidar que el rey puede capturar a una pieza que no está protegida. No ver que otra pieza puede ponerse en medio.'],
  ['¿Dónde hay más ejercicios de mate en una jugada?','En CHEZZIES hay {count} problemas de ajedrez para niños con pista y respuesta; los de jaque mate están en la Fortaleza del Jaque Mate.',{note:'Todos los temas: <a href="/es/problemas-de-ajedrez-para-ninos/">problemas de ajedrez para niños</a>.'}]
  ],links:['problemas-de-ajedrez-para-ninos','jaque-mate-pastor','ejercicios-de-ajedrez-para-ninos']},
 
 {slug:'reglas-del-ajedrez-para-ninos',en:'chess-rules-for-kids',title:'Reglas del ajedrez para niños: explicadas fácil | CHEZZIES',h1:'Reglas del ajedrez para niños',
- intro:'Las reglas del ajedrez caben en diez frases: tablero, turnos, movimientos, jaque, jaque mate y tablas.',puzzle:['checkmate',1],
+ intro:'Las reglas del ajedrez para niños caben en diez frases: tablero, turnos, movimientos, jaque, jaque mate y tablas.',puzzle:['checkmate',1],
  sections:[
  ['¿Cuáles son las reglas básicas del ajedrez?','Estas son las reglas que necesita un niño para su primera partida.',{table:['Las reglas del ajedrez en 10 frases',['#','Regla'],[['1','Se juega en un tablero de 8 × 8 casillas, con la casilla clara en la esquina inferior derecha.'],['2','Cada jugador tiene 16 piezas: rey, reina (dama), 2 torres, 2 alfiles, 2 caballos y 8 peones.'],['3','Empiezan las blancas y luego se juega por turnos, una jugada cada uno.'],['4','Cada pieza tiene su forma de moverse; solo el caballo salta.'],['5','Se captura poniendo tu pieza en la casilla de una pieza contraria.'],['6','Un peón que llega a la última fila se convierte en otra pieza, casi siempre en reina.'],['7','Jaque: el rey está atacado y hay que salir del ataque en la siguiente jugada.'],['8','No se puede hacer una jugada que deje a tu propio rey en jaque.'],['9','Jaque mate: el rey está en jaque y no puede salir. La partida termina.'],['10','Tablas (empate): por ejemplo, cuando un jugador no tiene jugadas legales y su rey no está en jaque (rey ahogado).']]]}],
  ['¿Cómo se mueven las piezas?','Cada pieza tiene su regla: la torre en línea recta, el alfil en diagonal, la reina (dama) en las dos, el caballo en L, el rey una casilla y el peón hacia adelante.',{note:'Cada pieza con su dibujo: <a href="/es/como-se-mueven-las-piezas-de-ajedrez/">cómo se mueven las piezas de ajedrez</a>.'}],
@@ -26,7 +26,7 @@ export const batch1Es=[
  ],links:['como-jugar-ajedrez-para-ninos','como-se-mueven-las-piezas-de-ajedrez','enroque-en-ajedrez']},
 
 {slug:'ajedrez-para-ninos-de-5-anos',en:null,title:'Ajedrez para niños de 5 años: cómo empezar | CHEZZIES',h1:'Ajedrez para niños de 5 años',
- intro:'A los 5 años un niño puede aprender cómo mueve cada pieza y dar sus primeros jaques mate.',puzzle:['checkmate',2],
+ intro:'El ajedrez para niños de 5 años empieza con una pieza por sesión: en pocas semanas ya entienden el jaque y el jaque mate.',puzzle:['checkmate',2],
  sections:[
  ['¿Puede aprender ajedrez un niño de 5 años?','Sí. A esta edad muchos niños aprenden una pieza por sesión y, en unas semanas, entienden el jaque y el jaque mate. Las partidas completas pueden llegar más tarde.'],
  ['¿Qué aprender a los 5 años?','Este orden funciona bien.',{table:['Plan para un niño de 5 años',['Semana','Qué aprender','Juego'],[['1','Tablero y nombres de las piezas','Busca la pieza: el niño la nombra y la coloca.'],['2','Peones','Guerra de peones: gana el primero que llega al otro lado.'],['3','Caballo','El caballo hambriento: captura peones saltando en L.'],['4','Alfil y torre','Torre contra peones.'],['5','Reina (dama) y rey','Atrapa al rey: rey y reina contra rey.'],['6','Jaque y jaque mate','Mates en una jugada con pocas piezas.']]]}],
@@ -37,30 +37,32 @@ export const batch1Es=[
  ],links:['ajedrez-para-preescolar','ajedrez-para-ninos-de-6-anos','a-que-edad-aprender-ajedrez']},
 
 {slug:'jaque-mate-pastor',en:null,title:'Jaque mate del pastor: cómo se hace y cómo evitarlo | CHEZZIES',h1:'Jaque mate del pastor',
- intro:'El mate del pastor es un jaque mate en cuatro jugadas: la reina, con ayuda del alfil, captura en f7.',puzzle:['defense',0],
- boards:[['r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4','El mate del pastor, posición final','La reina blanca en f7, protegida por el alfil de c4. El rey negro no puede capturarla ni escapar.']],
+ intro:'El jaque mate del pastor: mate en cuatro jugadas con la reina (dama) y el alfil, 1. e4 e5 2. Ac4 Cc6 3. Dh5 Cf6 4. Dxf7#.',puzzle:['defense',0],
+ boards:[['r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4','El mate del pastor, posición final','La reina (dama) blanca en f7, protegida por el alfil de c4. El rey negro no puede capturarla ni escapar.']],
  sections:[
  ['¿Qué es el mate del pastor?','Es un jaque mate muy rápido que sorprende a muchos principiantes. Las blancas atacan la casilla f7, que al principio solo defiende el rey negro.'],
  ['¿Cuáles son las jugadas del mate del pastor?','Una forma muy común es esta: 1. e4 e5 2. Ac4 Cc6 3. Dh5 Cf6 4. Dxf7#. La reina (dama) captura el peón de f7 y el alfil la protege.'],
  ['¿Cómo evitar el mate del pastor?','Mira siempre qué atacan las piezas contrarias. Si la reina y el alfil apuntan a f7, defiende esa casilla: por ejemplo, con 3... g6 contra la reina en h5, o con 3... De7. No hace falta asustarse: la reina sale muy pronto y puede ser atacada.'],
+ ['Jaque mate pastor con negras','Las negras pueden usar la misma idea contra el peón de f2, con la reina (dama) y el alfil de c5. Funciona solo si las blancas no defienden f2; si lo defienden, la reina negra sale pronto y pierde tiempo.'],
+ ['¿Por qué se llama mate del pastor?','Es un nombre tradicional: un mate tan sencillo y rápido que lo conoce casi cualquier principiante. En otros idiomas tiene otros nombres, por ejemplo «mate del escolar».'],
  ['¿Es buena idea intentar el mate del pastor?','Contra un rival que lo conoce, no: la reina sale demasiado pronto y pierde tiempo. Es mejor sacar primero los caballos y los alfiles. Pero conocerlo ayuda a no caer en él.'],
  ['¿En qué se diferencia del mate del tonto?','El mate del tonto es todavía más rápido, en dos jugadas, y solo pasa si las blancas mueven mal los peones de f y g. El mate del pastor necesita cuatro jugadas y la ayuda del alfil.'],
  ['¿Dónde practicar la defensa?','En CHEZZIES, la Fortaleza de la Defensa tiene retos de defender al rey.',{note:'Más ejercicios: <a href="/es/jaque-mate-en-una-jugada/">jaque mate en una jugada</a>.'}]
  ],links:['jaque-mate-en-una-jugada','reglas-del-ajedrez-para-ninos','problemas-de-ajedrez-para-ninos']},
 
 {slug:'ajedrez-para-ninos-de-6-anos',en:null,title:'Ajedrez para niños de 6 años: plan y juegos | CHEZZIES',h1:'Ajedrez para niños de 6 años',
- intro:'A los 6 años muchos niños ya juegan partidas completas con ayuda y resuelven mates sencillos.',puzzle:['checkmate',3],
+ intro:'El ajedrez para niños de 6 años ya incluye partidas completas con ayuda y mates sencillos.',puzzle:['checkmate',3],
  sections:[
  ['¿Qué puede hacer un niño de 6 años en ajedrez?','Recordar cómo mueven todas las piezas, entender el jaque y jugar una partida completa con un adulto al lado. Algunos ya ven una captura gratis o un mate en una jugada.'],
  ['¿Cómo enseñar ajedrez a un niño de 6 años?','Repasa una pieza al principio de cada sesión, enseña una idea nueva y termina con una partida corta o un reto. Si ya conoce las piezas, pasa a jaque mate y capturas.',{note:'El orden completo: <a href="/es/aprender-ajedrez-para-ninos/">cómo enseñar ajedrez a niños</a>.'}],
  ['Plan de un mes para un niño de 6 años','',{table:['Un mes de ajedrez a los 6 años',['Semana','Idea','Práctica'],[['1','Repaso de las piezas','Guerra de peones y caballo contra peones.'],['2','Jaque y cómo salir de él','Tres formas: mover el rey, capturar o tapar.'],['3','Jaque mate en una jugada','Un reto al día.'],['4','Primera partida completa','Despacio, hablando en voz alta.']]]}],
  ['¿Cuánto debe durar una sesión?','Entre 15 y 20 minutos suele estar bien a esta edad. Mejor varias sesiones cortas que una larga.'],
- ['¿Qué hacer si quiere ganar siempre?','Juega minijuegos donde el niño puede ganar y, en las partidas, no te dejes ganar: juega más lento y explica tus jugadas. Al final, busquen juntos su mejor jugada.'],
+ ['¿Qué hacer si quiere ganar siempre?','Juega minijuegos donde el niño puede ganar y, en las partidas, no te dejes ganar: juega más lento y explica tus jugadas. Al final, busca con tu peque su mejor jugada.'],
  ['¿Dónde puede jugar un niño de 6 años?',W+' En la Arena puede jugar partidas completas contra rivales de computadora.']
  ],links:['ajedrez-para-ninos-de-5-anos','ajedrez-para-ninos-de-7-anos','jaque-mate-en-una-jugada']},
 
 {slug:'actividades-de-ajedrez-para-ninos',en:null,title:'Actividades de ajedrez para niños: 10 ideas | CHEZZIES',h1:'Actividades de ajedrez para niños',
- intro:'Diez actividades de ajedrez para casa o clase: juegos con pocas piezas, retos y una partida guiada.',puzzle:['fork',0],
+ intro:'Diez actividades de ajedrez para niños, en casa o en clase: juegos con pocas piezas, retos y una partida guiada.',puzzle:['double-attack',0],
  sections:[
  ['¿Qué actividades de ajedrez se pueden hacer con niños?','Estas actividades necesitan solo un tablero y unas piezas, o la pantalla.',{table:['10 actividades de ajedrez para niños',['Actividad','Qué enseña','Edad'],[['Busca la pieza','Nombres de las piezas','3+'],['Ordena la fila','Colocar las piezas','4+'],['Guerra de peones','Cómo avanzan y capturan los peones','5+'],['Caballo hambriento','El salto en L','5+'],['Torre contra peones','Líneas rectas','5+'],['Atrapa al rey','Jaque y jaque mate','6+'],['Mate en una jugada','Buscar el mate','6+'],['Caza de horquillas','Un ataque doble','7+'],['Partida hablada','Explicar cada jugada en voz alta','6+'],['Mini torneo en familia','Jugar por turnos y dar la mano','7+']]]}],
  ['¿Cómo organizar una actividad de ajedrez en clase?','Grupos de dos, una actividad de 10 minutos y una regla nueva por sesión. Al final, cada pareja cuenta una buena jugada que hizo.'],
@@ -83,24 +85,24 @@ export const batch1Es=[
  intro:'Un buen libro de ajedrez para niños tiene dibujos grandes, una idea por página y ejercicios con solución.',puzzle:['pin',0],
  sections:[
  ['¿Cómo elegir un libro de ajedrez para un niño?','Mira la edad y lo que el niño ya sabe.',{table:['Qué libro buscar según la edad',['Edad','Qué buscar'],[['3–5','Cuentos con piezas como personajes, mucho dibujo, poco texto.'],['5–7','Un movimiento por capítulo, diagramas grandes, juegos para hacer con un adulto.'],['7–9','Reglas completas, primeros mates y tácticas con ejercicios resueltos.'],['9–12','Libros de ejercicios por temas: mates, horquillas, clavadas, finales sencillos.']]]}],
- ['¿Qué libros clásicos de ajedrez hay?','Algunos títulos conocidos: «Bobby Fischer enseña ajedrez» (ejercicios de mate paso a paso), los libros de Susan Polgar para principiantes y los de Murray Chandler para niños, como «Chess for Children». Comprueba en tu librería si hay edición en español.'],
+ ['¿Qué libros clásicos de ajedrez hay?','Algunos títulos conocidos: «Bobby Fischer enseña ajedrez» (ejercicios de mate paso a paso), los de Murray Chandler para niños, como «Chess for Children» y «How to Beat Your Dad at Chess». Comprueba en tu librería si hay edición en español.'],
  ['¿Qué tiene que tener un buen libro de ejercicios?','Diagramas claros, una pregunta por diagrama, soluciones al final y dificultad que sube poco a poco.'],
  ['¿Libro o juego en la pantalla?','Se complementan. El libro ayuda a pensar sin prisa; la pantalla comprueba cada jugada al momento. Muchos niños leen un capítulo y luego lo prueban en el tablero.'],
  ['¿Dónde practicar lo que dice el libro?',W+' Hay {count} problemas de ajedrez para niños con pista y respuesta.',{note:'Por temas: <a href="/es/problemas-de-ajedrez-para-ninos/">problemas de ajedrez para niños</a>.'}]
  ],links:['cuento-de-ajedrez-para-ninos','problemas-de-ajedrez-para-ninos','aprender-ajedrez-para-ninos']},
 
 {slug:'ajedrez-para-colorear',en:null,title:'Ajedrez para colorear: ideas para niños | CHEZZIES',h1:'Ajedrez para colorear',
- intro:'Colorear piezas y tableros ayuda a los niños pequeños a recordar nombres, formas y colores del ajedrez.',puzzle:['checkmate',4],
+ intro:'Colorear piezas y tableros ayuda a los niños pequeños a recordar nombres, formas y colores del ajedrez.',puzzle:['checkmate',0],
  sections:[
  ['¿Para qué sirve colorear ajedrez?','Para niños de 3 a 5 años, colorear es una forma tranquila de conocer las piezas antes de jugar: el niño mira la forma de la torre, la cruz del rey o la corona de la reina (dama).'],
- ['Ideas para colorear','',{table:['5 ideas de ajedrez para colorear',['Idea','Qué aprende el niño'],[['Colorear un tablero de 8 × 8 alternando claro y oscuro','Que las casillas cambian de color y la esquina inferior derecha es clara'],['Dibujar y colorear las 6 piezas','Nombres y formas'],['Colorear el camino de la torre','Que la torre va en línea recta'],['Colorear las casillas del alfil','Que el alfil siempre está en su color'],['Colorear las 8 casillas del caballo','El salto en L']]]}],
- ['¿Cómo hacer una lámina en casa?','Dibuja una cuadrícula de 8 × 8 en una hoja, pon una pieza en el centro y pide al niño que coloree las casillas adonde puede ir. Luego comprueben juntos en un tablero.'],
+ ['Ideas para colorear','',{table:['5 ideas de ajedrez para colorear',['Idea','Qué aprende el niño'],[['Colorear un tablero de 8 × 8 alternando claro y oscuro','Que las casillas cambian de color y la esquina inferior derecha es clara'],['Dibujar y colorear las 6 piezas','Nombres y formas'],['Colorear el camino de la torre','Que la torre va en línea recta'],['Colorear las casillas del alfil','Que el alfil siempre está en su color'],['Colorear las casillas adonde puede saltar el caballo (hasta 8)','El salto en L']]]}],
+ ['¿Cómo hacer una lámina en casa?','Dibuja una cuadrícula de 8 × 8 en una hoja, pon una pieza en el centro y pide al niño que coloree las casillas adonde puede ir. Luego comprueba con tu peque en un tablero.'],
  ['¿Qué hacer después de colorear?','Pasar a mover las piezas de verdad, una por sesión.',{note:'Ideas para empezar: <a href="/es/ajedrez-para-preescolar/">ajedrez para preescolar</a> y <a href="/es/piezas-de-ajedrez-nombres/">nombres de las piezas</a>.'}],
  ['¿Dónde pueden ver las piezas en movimiento?',W]
  ],links:['piezas-de-ajedrez-nombres','ajedrez-para-preescolar','actividades-de-ajedrez-para-ninos']},
 
 {slug:'cuento-de-ajedrez-para-ninos',en:null,title:'Cuento de ajedrez para niños: el caballo que saltaba | CHEZZIES',h1:'Cuento de ajedrez para niños',
- intro:'Un cuento corto para leer en voz alta: cada pieza del tablero enseña cómo se mueve.',puzzle:['double-attack',0],
+ intro:'Un cuento corto para leer en voz alta: cada pieza del tablero enseña cómo se mueve.',puzzle:['fork',0],
  sections:[
  ['El caballo que saltaba','En un reino de 64 casillas vivían dos ejércitos, uno blanco y uno negro. La torre caminaba siempre derecho, sin girar. El alfil se deslizaba en diagonal y nunca cambiaba de color. La reina (dama), la más fuerte, iba recto o en diagonal, tan lejos como quería. El rey, en cambio, daba un pasito cada vez.'],
  ['El problema del pequeño caballo','Un día los peones cerraron el camino y nadie podía pasar. «Yo no puedo», dijo la torre. «Yo tampoco», dijo el alfil. Entonces el pequeño caballo dio dos pasos adelante, uno de lado… ¡y saltó por encima de todos! Desde ese día, el caballo es la única pieza que salta.'],
@@ -110,12 +112,12 @@ export const batch1Es=[
  ['¿Hay un juego con una historia?',W+' El niño elige un héroe y recorre un mapa con fortalezas de ajedrez.']
  ],links:['como-se-mueve-el-caballo-en-ajedrez','libros-de-ajedrez-para-ninos','ajedrez-para-preescolar']},
 
-{slug:'mejor-app-de-ajedrez-para-ninos',en:null,title:'Mejor app de ajedrez para niños: cómo elegir | CHEZZIES',h1:'¿Cuál es la mejor app de ajedrez para niños?',
+{slug:'mejor-app-de-ajedrez-para-ninos',en:null,title:'Mejor app de ajedrez para niños: cómo elegir | CHEZZIES',h1:'La mejor app de ajedrez para niños: cómo elegir',
  intro:'La mejor app de ajedrez depende de la edad: mira precio, anuncios, chat y cómo enseña.',puzzle:['defense',1],
  sections:[
  ['¿Qué mirar antes de elegir una app de ajedrez para niños?','Estas preguntas sirven para cualquier app.',{table:['Lista para elegir una app de ajedrez',['Pregunta','Por qué importa'],[['¿Es gratis o tiene compras dentro?','Evita sorpresas en la cuenta'],['¿Tiene anuncios?','Los anuncios distraen y llevan a otras páginas'],['¿Hay chat con desconocidos?','Para niños pequeños, mejor sin chat'],['¿Qué datos pide para empezar?','Cuantos menos datos del niño, mejor'],['¿Enseña o solo deja jugar?','Un principiante necesita retos cortos y pistas'],['¿Funciona en tu aparato?','Celular, tablet o computadora'],['¿Es para su edad?','Dibujos y textos claros para un niño pequeño']]]}],
  ['¿App descargada o juego en el navegador?','Un juego en el navegador no necesita instalar nada y funciona en la computadora (u ordenador) y en el celular (o móvil). Una app descargada puede funcionar sin internet. Las dos opciones sirven; lo importante es lo de la lista.'],
- ['¿Cómo es CHEZZIES según esta lista?','Es gratis, no tiene anuncios ni chat entre jugadores, funciona en el navegador sin descargas y los rivales de la Arena son de computadora. Enseña con retos cortos de una idea y {count} problemas con pista y respuesta.',{note:'Más para familias: <a href="/es/padres/">página para padres</a>.'}],
+ ['¿Cómo es CHEZZIES según esta lista?','Es gratis, no tiene anuncios ni chat con otros jugadores, funciona en el navegador sin descargas y los rivales de la Arena son de computadora. Puedes jugar sin cuenta; la cuenta solo sirve para guardar el progreso. Enseña con retos cortos de una idea y {count} problemas con pista y respuesta.',{note:'Esta lista de criterios es nuestra, y CHEZZIES es nuestro juego. Más para familias: <a href="/es/padres/">página para padres</a>.'}],
  ['¿Qué app es mejor para un niño de 3 o 4 años?','Una con dibujos grandes, sin textos largos y con un adulto al lado. A esta edad basta con conocer las piezas jugando.',{note:'Ideas: <a href="/es/ajedrez-para-preescolar/">ajedrez para preescolar</a>.'}],
  ['¿Cuánto tiempo de pantalla?','Para el ajedrez, sesiones cortas de 10 a 20 minutos según la edad suelen ser suficientes.']
  ],links:['ajedrez-online-para-ninos','padres','juegos-de-ajedrez-para-ninos']},
@@ -145,7 +147,7 @@ export const batch1Es=[
  intro:'A los 7 años muchos niños aprenden todas las piezas en pocas semanas y juegan partidas completas.',puzzle:['fork',2],
  sections:[
  ['¿Qué puede hacer un niño de 7 años en ajedrez?','Aprender cómo mueve cada pieza en unas semanas, jugar partidas completas y empezar a ver tácticas sencillas, como la horquilla.'],
- ['¿Cómo enseñar ajedrez a un niño de 7 años?','Dos piezas por sesión, después jaque y jaque mate, y luego partidas completas. Al final de cada partida, busquen juntos una buena jugada.',{note:'El orden completo: <a href="/es/aprender-ajedrez-para-ninos/">cómo enseñar ajedrez a niños</a>.'}],
+ ['¿Cómo enseñar ajedrez a un niño de 7 años?','Dos piezas por sesión, después jaque y jaque mate, y luego partidas completas. Al final de cada partida, busca con tu peque una buena jugada.',{note:'El orden completo: <a href="/es/aprender-ajedrez-para-ninos/">cómo enseñar ajedrez a niños</a>.'}],
  ['Plan de tres semanas','',{table:['Ajedrez a los 7 años',['Semana','Qué aprender'],[['1','Todas las piezas y cómo capturan'],['2','Jaque, jaque mate y enroque'],['3','Partidas completas y primeras horquillas']]]}],
  ['¿Cuánto debe durar una sesión?','De 15 a 20 minutos suele estar bien a los 7 años.'],
  ['¿Qué hacer si pierde muchas partidas?','Elige rivales de su nivel. Contra la computadora, empieza por los rivales más fáciles.'],
