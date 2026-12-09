@@ -123,5 +123,15 @@ export const batch1En=[
  ['Why not bring the queen out early?','The queen gets chased by smaller pieces, and you lose time. A fast queen attack like the Scholar’s Mate only works against players who do not know it.'],
  ['When should kids learn openings?','After they play full games and know checkmate. Before that, tactics matter more.',{note:'Start with: <a href="/chess-puzzles-for-beginners/">chess puzzles for beginners</a>.'}],
  ['Where can kids practice the first moves?',W+' The Arena has full games against computer opponents.']
- ],links:['how-to-learn-chess-step-by-step','chess-rules-for-kids','how-to-play-chess-for-kids']}
+ ],links:['how-to-learn-chess-step-by-step','chess-rules-for-kids','how-to-play-chess-for-kids']},
+{slug:'chess-for-4-year-olds',title:'Chess for 4 Year Olds: How to Teach a 4 Year Old | CHEZZIES',h1:'Chess for 4 Year Olds',
+ intro:'Yes, a 4 year old can learn chess: about 10 minutes a day, one piece at a time.',puzzle:['checkmate',4],
+ sections:[
+ ['Can a 4 year old learn chess?','Yes, if it feels like play. At 4, most kids can learn the names of the pieces and how one or two pieces move. Full games can wait.'],
+ ['How do I teach my 4 year old to play chess?','Go one small step at a time.',{ol:['Learn the names: king, queen, rook, bishop, knight and pawn.','Set up the board so the light square is in the bottom-right corner.','Play the pawn race: one pawn each, on different files; first to the other side wins.','Add one piece a week: rook, king, bishop, queen, and the knight last.','Stop while your child still wants to play.']}],
+ ['3 chess games without a board','Good for a car ride or a rainy afternoon.',{ul:['Mystery bag: put the pieces in a bag. Your child pulls one out without looking and says its name.','Rook walk: on a tiled floor, your child walks only in straight lines, like a rook.','King steps: the king takes one step at a time, in any direction, to reach a corner you call “home”.']}],
+ ['How long should a 4 year old play chess?','About 10 minutes, a few times a week. Short sessions keep it fun; repeat the game your child likes best.'],
+ ['What if my child is younger, or ready for more?','Younger kids can start with the mystery bag and the board. When your child knows all six pieces, move on to the next step.',{note:'Younger: <a href="/teach-chess-to-toddlers/">teach chess to toddlers</a>. Next step: <a href="/chess-for-5-year-olds/">chess for 5 year olds</a>.'}],
+ ['Where can a 4 year old play chess?',W+' No account needed to play; sign up only to save progress. No chat with other players.']
+ ],links:['teach-chess-to-toddlers','chess-for-5-year-olds','how-do-chess-pieces-move']},
 ];

@@ -26,7 +26,7 @@ export const batch2Es=[
  ['Soluciones','',{table:['Soluciones de los ejercicios',['Ejercicio','Solución'],mate23.map(([,n,,s],i)=>[`${i+1}. Mate en ${n}`,s])]}],
  ['¿Dónde hay más ejercicios de jaque mate?','En CHEZZIES hay {count} problemas de ajedrez para niños con pista y respuesta, también de jaque mate en una jugada.',{note:'Todos los temas: <a href="/es/problemas-de-ajedrez-para-ninos/">problemas de ajedrez para niños</a>. Otro mate rápido: <a href="/es/jaque-mate-pastor/">el mate del pastor</a>.'}]
  ],links:['jaque-mate-en-una-jugada','jaque-mate-pastor','ejercicios-de-ajedrez-para-ninos']},
-{slug:'ejercicios-de-ajedrez-para-ninos-de-4-anos',en:null,title:'Ejercicios de ajedrez para niños de 4 años: 8 juegos cortos | CHEZZIES',h1:'Ejercicios de ajedrez para niños de 4 años',
+{slug:'ejercicios-de-ajedrez-para-ninos-de-4-anos',en:'chess-for-4-year-olds',title:'Ejercicios de ajedrez para niños de 4 años: 8 juegos cortos | CHEZZIES',h1:'Ejercicios de ajedrez para niños de 4 años',
  intro:'Sí: un niño de 4 años puede hacer ejercicios de ajedrez jugando: 8 juegos cortos, una pieza cada vez.',puzzle:['checkmate',0],keep:'Seguir jugando en CHEZZIES',
  sections:[
  ['¿Puede aprender ajedrez un niño de 4 años?','Sí, si aprende jugando. A esta edad funcionan los juegos cortos con una sola pieza y una sola regla. Las partidas completas pueden esperar.'],
@@ -42,5 +42,41 @@ export const batch2Es=[
  ['¿Cuánto tiempo jugar con un niño de 4 años?','De 5 a 10 minutos, dos o tres veces por semana. Termina cuando todavía quiere seguir y repite el ejercicio que más le guste.'],
  ['Ajedrez para niños de 3 y 4 años: ¿por dónde empezar?','A los 3 años basta con los ejercicios 1 y 2: nombres de piezas y tablero, unos 5 minutos. A los 4 años suma el peón, la torre y el rey. El alfil, la reina y el caballo pueden esperar hasta que los anteriores le salgan solos.',{note:'Más ideas: <a href="/es/ajedrez-para-preescolar/">ajedrez para preescolar (3 años)</a>.'}],
  ['¿Dónde puede jugar un niño de 4 años?',W+' Sin chat con otros jugadores. Puedes jugar gratis y sin cuenta; la cuenta solo sirve para guardar el progreso.']
- ],links:['ajedrez-para-preescolar','ajedrez-para-ninos-de-5-anos','actividades-de-ajedrez-para-ninos']}
+ ],links:['ajedrez-para-preescolar','ajedrez-para-ninos-de-5-anos','actividades-de-ajedrez-para-ninos']},
+{slug:'reglas-basicas-del-ajedrez',en:null,title:'Reglas básicas del ajedrez: las 10 que necesitas | CHEZZIES',h1:'Reglas básicas del ajedrez',
+ intro:'Las reglas básicas del ajedrez caben en 10 frases: tablero, turnos, movimientos, jaque, jaque mate y tablas.',puzzle:['checkmate',1],keep:'Seguir jugando en CHEZZIES',
+ sections:[
+ ['¿Cuáles son las 10 reglas básicas del ajedrez?','Con estas reglas ya puedes jugar una partida completa.',{table:['Las 10 reglas básicas del ajedrez',['#','Regla'],[['1','El tablero tiene 8 × 8 casillas; la casilla clara queda abajo a la derecha.'],['2','Cada jugador tiene 16 piezas: rey, reina (dama), 2 torres, 2 alfiles, 2 caballos y 8 peones.'],['3','Empiezan las blancas y se juega por turnos, una jugada cada uno.'],['4','La torre va en línea recta, el alfil en diagonal y la reina (dama) de las dos formas.'],['5','El caballo se mueve en forma de L y es la única pieza que salta.'],['6','El rey se mueve una casilla en cualquier dirección.'],['7','El peón avanza una casilla (dos en su primera jugada) y captura en diagonal.'],['8','Para capturar, ocupas la casilla de la pieza rival.'],['9','Jaque: el rey está atacado y hay que salvarlo en la jugada siguiente.'],['10','Jaque mate: el rey está en jaque y no puede escapar. Gana quien da jaque mate.']]]}],
+ ['¿Y si solo quiero 5 reglas básicas?','Estas cinco bastan para empezar.',{ol:['Empiezan las blancas.','Se juega por turnos.','Cada pieza tiene su forma de moverse.','No puedes dejar a tu rey en jaque.','Gana quien da jaque mate.']}],
+ ['¿Qué reglas especiales hay?','Son tres: el enroque (el rey y una torre se mueven a la vez), la captura al paso (una captura especial de peón) y la coronación (el peón que llega al final se convierte en otra pieza, casi siempre en reina).',{note:'Paso a paso: <a href="/es/enroque-en-ajedrez/">el enroque en ajedrez</a>.'}],
+ ['¿Qué es una jugada ilegal?','Una jugada que las reglas no permiten: mover una pieza como no se mueve, saltar con una pieza que no es el caballo o dejar a tu propio rey en jaque. En el reglamento de la FIDE, la jugada ilegal se corrige; en una partida con reloj, el rival recibe 2 minutos más y la segunda jugada ilegal pierde la partida. Además, pieza tocada, pieza movida: si tocas una pieza tuya a propósito, tienes que moverla.'],
+ ['¿Cómo termina una partida?','Con jaque mate, cuando un jugador abandona o en tablas. Hay tablas por rey ahogado (el rey no está en jaque, pero su bando no tiene ninguna jugada legal), por acuerdo o cuando la misma posición se repite tres veces.'],
+ ['¿Las reglas son distintas para niños?','No, son las mismas. Para niños conviene explicarlas una a una, con juegos cortos.',{note:'Versión para niños: <a href="/es/reglas-del-ajedrez-para-ninos/">reglas del ajedrez para niños</a>.'}],
+ ['¿Dónde practicar las reglas?',W+' El tablero solo acepta jugadas legales: así se aprenden las reglas jugando.']
+ ],links:['reglas-del-ajedrez-para-ninos','como-se-mueven-las-piezas-de-ajedrez','enroque-en-ajedrez']},
+
+{slug:'jugar-ajedrez-gratis-sin-registrarse',en:null,title:'Jugar ajedrez gratis sin registrarse, en español | CHEZZIES',h1:'Jugar ajedrez gratis sin registrarse',
+ intro:'Sí: en CHEZZIES juegas ajedrez gratis, en español y sin registrarte; la cuenta solo guarda el progreso.',puzzle:['checkmate',2],keep:'Seguir jugando en CHEZZIES',
+ sections:[
+ ['¿Se puede jugar ajedrez online sin registrarse?','Sí. Abres el juego en el navegador y empiezas a jugar. Si creas una cuenta, el juego guarda tu progreso; si no, juegas igual.'],
+ ['¿Qué hay en el juego?','Una aventura de ajedrez con historia y personajes, y {count} problemas con pista y respuesta. Cuando una jugada no vale, el juego te explica por qué.'],
+ ['¿Se puede jugar contra la computadora?','Sí. En el juego te enfrentas a personajes que mueve la computadora: siempre están listos para jugar y empiezas por el más fácil.'],
+ ['¿Es para niños?','Sí, está hecho para niños. Sin chat con otros jugadores.'],
+ ['¿Qué necesito para jugar?',W]
+ ],links:['ajedrez-online-para-ninos','juegos-de-ajedrez-para-ninos','problemas-de-ajedrez-para-ninos']},
+
+{slug:'aprender-ajedrez-desde-cero',en:null,title:'Aprender ajedrez desde cero: 7 pasos | CHEZZIES',h1:'Aprender ajedrez desde cero',
+ intro:'Para aprender ajedrez desde cero sigue 7 pasos: tablero, piezas, capturas, jaque, jaque mate, reglas especiales y partidas.',puzzle:['checkmate',3],keep:'Seguir jugando en CHEZZIES',
+ boards:[['rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1','Paso 1: el tablero','Las blancas abajo y la casilla clara en la esquina de abajo a la derecha.'],['4k3/8/8/8/8/8/8/4R1K1 b - - 0 1','Paso 4: jaque','La torre ataca al rey negro: es jaque. El rey se aparta, por ejemplo a d7.'],['R5k1/5ppp/8/8/8/8/8/6K1 b - - 0 1','Paso 5: jaque mate','La torre da jaque en la fila 8 y los peones negros cierran la salida: el rey no puede escapar.']],
+ sections:[
+ ['Paso 1: conoce el tablero','64 casillas en 8 filas y 8 columnas. Colócalo con la casilla clara abajo a la derecha.',{note:'Con dibujos: <a href="/es/como-colocar-las-piezas-de-ajedrez/">cómo colocar las piezas de ajedrez</a>.'}],
+ ['Paso 2: aprende cómo se mueve cada pieza','Una pieza cada vez: torre, alfil, reina (dama), rey, caballo y peón.',{note:'Todas las piezas: <a href="/es/como-se-mueven-las-piezas-de-ajedrez/">cómo se mueven las piezas de ajedrez</a>.'}],
+ ['Paso 3: captura y defiende','Antes de mover, mira qué piezas tuyas están atacadas y cuáles del rival puedes capturar.'],
+ ['Paso 4: el jaque','Jaque es atacar al rey. Para salvarlo, puedes moverlo, capturar la pieza que ataca o poner otra pieza en medio.'],
+ ['Paso 5: el jaque mate','Jaque mate es un jaque del que el rey no puede salir. Practica mates en una jugada hasta encontrarlos rápido.',{note:'Para practicar: <a href="/es/jaque-mate-en-una-jugada/">jaque mate en una jugada</a>.'}],
+ ['Paso 6: las reglas especiales','Enroque, captura al paso y coronación del peón.',{note:'Todas las reglas: <a href="/es/reglas-basicas-del-ajedrez/">reglas básicas del ajedrez</a>.'}],
+ ['Paso 7: juega partidas completas','Tres consejos para la apertura:',{ul:['Ocupa el centro con peones.','Saca pronto los caballos y los alfiles.','Enroca para proteger al rey.']}],
+ ['¿Y si quiero enseñar ajedrez a un niño?','Los pasos son los mismos, pero más cortos y con juegos.',{note:'Para niños: <a href="/es/como-jugar-ajedrez-para-ninos/">cómo jugar ajedrez para niños</a>.'}],
+ ['¿Dónde practicar desde cero?',W+' Puedes jugar sin cuenta; la cuenta solo sirve para guardar el progreso.']
+ ],links:['como-jugar-ajedrez-para-ninos','como-se-mueven-las-piezas-de-ajedrez','reglas-basicas-del-ajedrez']},
 ];
