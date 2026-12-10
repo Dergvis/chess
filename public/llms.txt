@@ -49,6 +49,9 @@ CHEZZIES (also written CHEZZIES Chess) is a chess adventure game for young begin
 - [Famous Chess Players Who Started Young](https://chezzies.app/famous-chess-players-who-started-young/): Many chess champions learned the game as small children, some at four or five years old.
 - [Chess Openings for Kids](https://chezzies.app/chess-openings-for-kids/): Kids do not need to memorize openings: three rules for the first moves work in almost every game.
 - [Chess for 4 Year Olds](https://chezzies.app/chess-for-4-year-olds/): Yes, a 4 year old can learn chess: 5 to 10 minutes, a few times a week, one piece at a time.
+- [Chess Strategy for Kids](https://chezzies.app/chess-strategy-for-kids/): Strategy is a plan for the whole game. Kids need five simple ideas, not memorized moves.
+- [Chess for 6-Year-Olds](https://chezzies.app/chess-for-6-year-olds/): Yes. Six is a good age: with 10-minute lessons, a child can meet every piece in a week.
+- [How to Start Learning Chess as an Adult](https://chezzies.app/how-to-learn-chess-as-an-adult/): Start with the rules, then checkmate patterns and short games: 15 minutes a day for four weeks is a good start.
 
 ## Español
 
