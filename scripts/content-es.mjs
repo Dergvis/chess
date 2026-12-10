@@ -1,4 +1,5 @@
 import {preschoolPages,piezasPages,piezasGuia} from './guides-es.mjs';
+import {esUnique} from './es-unique-20261210.mjs';
 import {batch1Es} from './batch1-es.mjs';
 import {batch2Es} from './batch2-es.mjs';
 export {piezasGuia};
@@ -102,3 +103,5 @@ export const keyFacts=[
 ];
 
 pages.push(...preschoolPages,...piezasPages,...batch1Es,...batch2Es);
+// 10.12.2026: bloques propios para las 10 páginas «rastreadas, no indexadas» — antes del último bloque «¿Dónde…?».
+for(const p of pages){const x=esUnique[p.slug];if(x)p.sections.splice(p.sections.length-1,0,...x);}
