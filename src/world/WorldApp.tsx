@@ -25,6 +25,10 @@ import { restoreWorld } from "./storage";
 import { character } from "./growth";
 import { useEffect, useRef, useState } from "react";
 import { trackScreen, trackGameEvent } from "../analytics";
+import { MorningPanel, MorningGift } from "./MorningCamp";
+import { HubButtons, FairScreen, KingdomScreen, ParentReport } from "./FairKingdom";
+import { holidayPuzzle, holidayWin } from "./fair";
+import { dailyChallenge, dailyBaseId, claim as morningClaim, seen as morningSeen } from "./morning";
 import WorldMap from "./WorldMap";
 import KingdomScene from "./KingdomScene";
 import HeroSelectScreen from "../features/hero/HeroSelectScreen";
@@ -117,6 +121,7 @@ export default function WorldApp({
     [territory, setTerritory] = useState("fork"),
     [rewardFrom, setRewardFrom] = useState(0),
     [puzzle, setPuzzle] = useState<Challenge | null>(null),
+    [morningOpen, setMorningOpen] = useState(false), [morningMode, setMorningMode] = useState(false), [morningGift, setMorningGift] = useState<any>(null), [fairOpen, setFairOpen] = useState(false), [kingdomOpen, setKingdomOpen] = useState(false), [parentOpen, setParentOpen] = useState(false), [holidayMode, setHolidayMode] = useState(false),
     [active, setActive] = useState<GameRecord | null>(loadActive),
     [resultId, setResultId] = useState<string | null>(null),
     [level, setLevel] = useState(1),
@@ -410,9 +415,9 @@ export default function WorldApp({
   },[loaded,isGuest]);
   useEffect(()=>{
     const tab=parent?'account':journal==='hero'||screen==='choose'?'hero':journal?'skills':screen==='map'&&!training?'map':'play';
-    const title=parent?"Child’s progress":journal==='hero'?"My hero":journal?"Skills":training?"Practice":screen==='map'?'CHEZZIES':screen==='arena'||screen==='game'?"Arena":screen==='polygon'?"Training ground":screen==='choose'?"Choose your hero":screen==='activities'?"Play":place?.name||"Adventure";
+    const title=morningMode&&screen==='puzzle'?"Daily puzzle":holidayMode&&screen==='puzzle'?"Winter Fortress":parent?"Child’s progress":journal==='hero'?"My hero":journal?"Skills":training?"Practice":screen==='map'?'CHEZZIES':screen==='arena'||screen==='game'?"Arena":screen==='polygon'?"Training ground":screen==='choose'?"Choose your hero":screen==='activities'?"Play":place?.name||"Adventure";
     publishMobileScreen(tab,title);
-  },[screen,journal,parent,training,loaded,place]);
+  },[screen,journal,parent,training,loaded,place,morningMode,holidayMode]);
   const remaining = forSkill(territory).filter(
     (c) => !save.worldProgress.completedChallenges.includes(c.id)
   );
@@ -505,6 +510,12 @@ export default function WorldApp({
             <button onClick={() => setScreen("game")}>Continue →</button>
           </div>
         )}
+        {!fairOpen && !kingdomOpen && !parentOpen && !morningOpen && !morningGift && <HubButtons save={save} onMorning={() => { setMorningOpen(true); emit("morning_opened"); }} onFair={() => { setFairOpen(true); emit("fair_opened"); }} onKingdom={() => { setKingdomOpen(true); emit("kingdom_opened"); }} onParent={() => setParentOpen(true)} onPolygon={() => arrive("polygon")} />}
+        {parentOpen && <ParentReport save={save} onClose={() => setParentOpen(false)} />}
+        {fairOpen && <FairScreen save={save} commit={commitWith} onClose={() => setFairOpen(false)} onHoliday={() => { const c = holidayPuzzle(saveRef.current); if (!c) { setFairOpen(false); setKingdomOpen(true); return; } setFairOpen(false); setHolidayMode(true); setPuzzle(c); setScreen("puzzle"); }} />}
+        {kingdomOpen && <KingdomScreen save={save} commit={commitWith} onClose={() => setKingdomOpen(false)} onFair={() => { setKingdomOpen(false); setFairOpen(true); }} />}
+        {morningOpen && <MorningPanel save={save} onClose={() => { setMorningOpen(false); const n = structuredClone(saveRef.current); morningSeen(n); commit(n); }}
+          onStart={() => { setMorningOpen(false); setMorningMode(true); setPuzzle(dailyChallenge(saveRef.current)); emit("morning_task_started"); setScreen("puzzle"); }} />}
         <WorldMap
           onParent={()=>{if(ACCOUNTS_ENABLED&&isGuest){onRegister?.();return;}if(premiumGate("parent")){emit("parent_progress_viewed");setParent(true);}}}
           onTraining={topic=>train(topic)}
@@ -569,8 +580,9 @@ export default function WorldApp({
         key={puzzle.id}
         puzzle={puzzle}
         save={save}
-        onComplete={wonChallenge}
-        onBack={(solved) => {
+        backLabel={morningMode ? "Back to the campfire" : holidayMode ? "To the Fair" : undefined}
+        onComplete={holidayMode ? (() => { commitWith((s) => holidayWin(s)); }) : morningMode ? (() => { const n = structuredClone(saveRef.current); const g = morningClaim(n, undefined, dailyBaseId(puzzle)); commit(n); if (g) { setTimeout(() => setMorningGift(g), 1200); emit("morning_task_solved", { week: g.week, chest: g.chest, sticker: g.sticker?.id }); } }) : wonChallenge}
+        onBack={holidayMode ? (() => { setHolidayMode(false); setPuzzle(null); setScreen("map"); setFairOpen(true); }) : morningMode ? (() => { setMorningMode(false); setPuzzle(null); setScreen("map"); }) : (solved) => {
           if (solved && rewardPart) {
             setUpgradeReturn("reward");
             setScreen("upgrade");
@@ -766,6 +778,7 @@ export default function WorldApp({
       {feedback&&screen==="map"&&<FeedbackPrompt hero={hero} heroName={heroArt[hero]?.name||"Chezzies"} heroImage={heroArt[hero]?.image||"/assets/pieces/w-n.png"} games={finishedGames} onClose={()=>setFeedback(false)}/>}
       {chapterNotice&&<div className="world-modal"><section className="activity-shell"><h1>First chapter complete!</h1><p>Five fortresses freed. Beyond the mist, Tactics Pass has opened: new positions and longer continuations.</p><button className="world-button" onClick={()=>setChapterNotice(false)}>See the new path →</button></section></div>}
       {training ? <PersonalTraining key={`${training.topic || "all"}-${!!training.mixed}`} save={save} {...training} onSave={commit} onBack={()=>setTraining(null)} onTrain={topic=>train(topic,false,true)}/> : content}
+      {morningGift && <MorningGift save={save} gift={morningGift} onClose={() => { setMorningGift(null); setMorningMode(false); setPuzzle(null); setScreen("map"); }} />}
       {PAYMENTS_ENABLED&&parentGate&&<ParentGate onBack={()=>setParentGate(false)} onAdult={()=>{setParentGate(false);emit("premium_paywall_viewed",{feature:gateFeature});setPaywall(true);}}/>}
       {PAYMENTS_ENABLED&&paywall&&<PremiumOffer training={gateFeature==="training"} onClose={()=>setPaywall(false)} onOpen={()=>{setPaywall(false);if(isGuest){sessionStorage.setItem("chezzies-premium-intent","1");onRegister?.();}else onPremium?.();}}/>}
       {ACCOUNTS_ENABLED&&savePrompt&&<SavePrompt arena={save.games.length>=2} onSave={()=>{setSavePrompt(false);emit("registration_started");onRegister?.();}} onSkip={()=>{setSavePrompt(false);emit("save_progress_prompt_skipped");}}/>}
