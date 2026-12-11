@@ -1,0 +1,95 @@
+# CHEZZIES
+
+> CHEZZIES is an online chess adventure game for kids. Explore a fantasy world and practice chess through interactive challenges, free in your browser.
+
+CHEZZIES (also written CHEZZIES Chess) is a chess adventure game for young beginners at https://chezzies.app/, available in English and Spanish (https://chezzies.app/es/). Children choose a hero (Laserhorse, Ladiator or Officer Cannon), travel a fantasy world map, solve chess challenges in themed fortresses and play full games against computer opponents in the Arena.
+
+## Key facts
+
+- Price: Free. No subscriptions, purchases or paid content limits.
+- Ads: No ads.
+- Download: None needed. CHEZZIES runs in a web browser.
+- Devices: Phones, tablets and desktop computers.
+- Opponents: Computer opponents in the Arena. No live multiplayer and no player chat.
+- Account: Optional. Guest progress stays in the browser; a free account saves the adventure online across devices.
+- Chess skills: Piece movement, checkmate, forks, pins, double attacks and defense.
+- Language: English.
+
+## Pages
+
+- [Play CHEZZIES](https://chezzies.app/play/): the game itself
+- [Free Online Chess Game for Kids](https://chezzies.app/chess-games-for-kids/): Free chess game for kids and beginners: play in your browser, no download, no account needed to start. Short chess challenges, computer opponents and a fantasy world to explore.
+- [Online Chess for Kids](https://chezzies.app/online-chess-for-kids/): CHEZZIES is a free browser-based chess adventure for kids. Choose a hero, solve short challenges and face computer opponents in the Arena.
+- [Chess Tutorial for Kids: Learn Chess Step by Step](https://chezzies.app/learn-chess-for-kids/): A free chess tutorial for kids in your browser. The goal of chess is checkmate: attack the king so it cannot escape. Learn one piece at a time, then checkmate, then a first full game.
+- [How to Play Chess for Kids](https://chezzies.app/how-to-play-chess-for-kids/): Learn how to play chess for kids: the rules, how a game ends, a simple plan for the first moves and common mistakes. Then practise free in CHEZZIES.
+- [Free Chess Puzzles for Kids](https://chezzies.app/chess-puzzles-for-kids/): 64 free chess puzzles for kids: checkmate in one, forks, pins. One move each, with a hint and the answer.
+- [CHEZZIES for parents](https://chezzies.app/parents/): CHEZZIES is a free browser-based chess adventure for young beginners. Children choose a hero, solve chess challenges, explore a fantasy map and play against computer opponents.
+- [How Do Chess Pieces Move?](https://chezzies.app/how-do-chess-pieces-move/): Rook: straight. Bishop: diagonally. Queen: straight or diagonally. King: one square. Knight: an L jump. Pawn: forward, captures diagonally. Practise free in CHEZZIES.
+- [How to Teach a Child Chess](https://chezzies.app/how-to-teach-a-child-chess/): Start at 4–6 years old in four steps: the board, one piece at a time, checkmate, a first game. Keep lessons to 10–15 minutes. Practise free in CHEZZIES.
+- [What Age to Start Chess?](https://chezzies.app/what-age-to-start-chess/): Most kids can learn the basics at 4–6, in sessions of about 10 minutes. See what a child can do at each age and the signs of readiness, then try it free.
+- [Checkmate in One Move Puzzles](https://chezzies.app/checkmate-in-one-puzzles/): Find the one move that traps the king. 12 free checkmate-in-one puzzles for kids, from easy to harder, each with a hint and the answer.
+- [A Free Chess Adventure for Kids](https://chezzies.app/chess-story-game-for-kids/): CHEZZIES turns learning chess into a story: your child picks a hero, travels a world map and solves chess challenges in fortresses. Free, no download.
+- [Is Chess Good for Kids?](https://chezzies.app/benefits-of-chess-for-kids/): Yes, but no miracles. Chess is a good way for kids to practise thinking before a move, waiting their turn and losing calmly. Here are 9 benefits, what research really shows and how to start.
+- [How Does the Knight Move in Chess?](https://chezzies.app/how-does-the-knight-move/): The knight moves in an L shape: two squares straight, then one to the side. It jumps over pieces and always lands on a square of the other colour. Pictures, counting tricks and FAQ.
+- [Fun Chess Activities for Kids](https://chezzies.app/chess-activities-for-kids/): Ten short chess games to try at home, from age 3. Most need only a board and a few pieces and take 5–15 minutes. For each idea: the age it suits and what to try next in CHEZZIES.
+- [Chess for 5-Year-Olds](https://chezzies.app/chess-for-5-year-olds/): Yes: most 5-year-olds can learn the basics in short 10-minute sessions, one piece at a time. Here are the rules in simple words, a first lesson and games that work.
+- [Can a 3-Year-Old Learn Chess?](https://chezzies.app/teach-chess-to-toddlers/): Yes, many 3-year-olds enjoy chess pieces, but as play with characters, not as rules and full games. Here is how to start with a toddler in 5 minutes.
+- [How to Set Up a Chessboard](https://chezzies.app/how-to-set-up-a-chessboard/): Light square in the bottom-right corner, pawns on the second row, rooks in the corners, queen on her own colour.
+- [Free Printable Chess Worksheets for Kids](https://chezzies.app/chess-worksheets-for-kids/): Five free chess worksheets you can print from this page: squares, knight moves, checkmate in one, forks and pins. Answers are on the last sheet. No download, no sign-up, no email.
+- [Chess Books for Kids](https://chezzies.app/chess-books-for-kids/): A good chess book for kids has big diagrams, one idea per page and puzzles with answers.
+- [Chess Rules for Kids](https://chezzies.app/chess-rules-for-kids/): All the chess rules a child needs fit in ten short sentences: board, turns, moves, check, checkmate and draws.
+- [Chess for 7 and 8 Year Olds](https://chezzies.app/chess-for-7-8-year-olds/): At 7 or 8, most kids learn every piece in a few weeks and start playing full games.
+- [Benefits of Chess for Students](https://chezzies.app/benefits-of-chess-for-students/): Chess gives students practice in focus, planning and handling a loss, in short, game-sized lessons.
+- [Is Online Chess Good for Kids?](https://chezzies.app/is-online-chess-good-for-kids/): Online chess can be good for kids when there are no ads, no chat with other players and sessions are short.
+- [Is ChessKid Free? What Parents Should Check](https://chezzies.app/is-chesskid-free-and-safe/): ChessKid has a free account and a paid membership; check its current plans and settings on its own site.
+- [Chess Puzzles for Beginners](https://chezzies.app/chess-puzzles-for-beginners/): Start with checkmate in one, then forks and pins: one idea per puzzle, with a hint and an answer.
+- [Play Chess Against the Computer for Kids](https://chezzies.app/play-chess-against-computer-for-kids/): Playing the computer lets a child practice any time, with no waiting and no chat with strangers.
+- [How to Learn Chess Step by Step](https://chezzies.app/how-to-learn-chess-step-by-step/): Learn chess in seven steps: board, pieces, captures, check, checkmate, special moves, then full games.
+- [Chess Clubs for Kids](https://chezzies.app/chess-clubs-for-kids/): A good kids chess club plays every session, groups kids by level and keeps games friendly.
+- [Famous Chess Players Who Started Young](https://chezzies.app/famous-chess-players-who-started-young/): Many chess champions learned the game as small children, some at four or five years old.
+- [Chess Openings for Kids](https://chezzies.app/chess-openings-for-kids/): Kids do not need to memorize openings: three rules for the first moves work in almost every game.
+- [Chess for 4 Year Olds](https://chezzies.app/chess-for-4-year-olds/): Yes, a 4 year old can learn chess: 5 to 10 minutes, a few times a week, one piece at a time.
+
+## Español
+
+- [CHEZZIES en español](https://chezzies.app/es/): CHEZZIES es un juego de aventuras de ajedrez para niños. Explora un mundo de fantasía y practica ajedrez con retos interactivos, gratis en tu navegador.
+- [Jugar a CHEZZIES](https://chezzies.app/es/play/): el juego en español
+- [Juegos de ajedrez para niños: fáciles y online](https://chezzies.app/es/juegos-de-ajedrez-para-ninos/): Juegos de ajedrez para niños gratis en el navegador: retos cortos, partidas contra la computadora y un mundo de fantasía. Sin descargas ni suscripciones.
+- [Ajedrez online para niños](https://chezzies.app/es/ajedrez-online-para-ninos/): CHEZZIES es una aventura de ajedrez gratis para niños que se juega en el navegador. Elige un héroe, resuelve retos cortos y enfrenta a rivales de computadora en la Arena.
+- [Cómo enseñar ajedrez a un niño: guía para padres](https://chezzies.app/es/aprender-ajedrez-para-ninos/): Para enseñar ajedrez a un niño, ve paso a paso: el tablero, una pieza por sesión, la captura, el jaque y una minipartida. Sesiones cortas de 10–15 minutos funcionan mejor que una clase larga, y cada paso se puede practicar gratis en CHEZZIES.
+- [Cómo jugar ajedrez para niños](https://chezzies.app/es/como-jugar-ajedrez-para-ninos/): El ajedrez es un juego para dos personas en el que cada bando mueve una pieza por turno. Aprende el tablero, cómo se mueven las piezas y cómo se gana con jaque mate, y luego practica en CHEZZIES.
+- [Problemas de ajedrez para niños principiantes](https://chezzies.app/es/problemas-de-ajedrez-para-ninos/): Nivel 1 para empezar: jaque mate en una jugada. Resuelve 64 problemas de ajedrez gratis del juego CHEZZIES: jaque mate en una jugada, horquillas, clavadas, ataques dobles y defensa. Cada problema pide una jugada y tiene una pista y la solución.
+- [CHEZZIES para madres y padres](https://chezzies.app/es/padres/): CHEZZIES es una aventura de ajedrez gratis en el navegador para principiantes. Los niños eligen un héroe, resuelven retos de ajedrez, exploran un mapa de fantasía y juegan contra rivales de computadora.
+- [Ajedrez para preescolar](https://chezzies.app/es/ajedrez-para-preescolar/): Sí. De 3 a 4 años, juegos con las piezas de 5–10 minutos; de 5 a 6, cómo mueve cada pieza y el jaque mate en 10–15 minutos. Gratis en CHEZZIES.
+- [¿A qué edad aprender ajedrez?](https://chezzies.app/es/a-que-edad-aprender-ajedrez/): La mayoría de los niños aprende lo básico entre los 4 y los 6 años, en sesiones de 10 minutos. Qué puede hacer a cada edad y cómo saber si está listo.
+- [¿Cómo se mueven las piezas de ajedrez?](https://chezzies.app/es/como-se-mueven-las-piezas-de-ajedrez/): Peón: avanza recto y captura en diagonal. Caballo: salta en L. Alfil: en diagonal. Torre: recto. Reina: recto o en diagonal. Rey: una casilla.
+- [¿Cómo se mueve el rey en ajedrez?](https://chezzies.app/es/como-se-mueve-el-rey-en-ajedrez/): El rey se mueve una casilla en cualquier dirección. Captura igual, pero nunca a una casilla atacada.
+- [¿Cómo se mueve el alfil en ajedrez?](https://chezzies.app/es/como-se-mueve-el-alfil-en-ajedrez/): El alfil se mueve en diagonal, todas las casillas que quiera, y captura la primera pieza enemiga.
+- [¿Cómo se mueve el caballo en ajedrez?](https://chezzies.app/es/como-se-mueve-el-caballo-en-ajedrez/): El caballo se mueve en L: dos casillas en línea recta y una de lado, y puede saltar piezas.
+- [¿Cómo se mueve la torre en ajedrez?](https://chezzies.app/es/como-se-mueve-la-torre-en-ajedrez/): La torre se mueve en línea recta, hacia adelante, atrás o a los lados, todas las casillas libres que quiera.
+- [¿Cómo se mueve la reina en ajedrez?](https://chezzies.app/es/como-se-mueve-la-reina-en-ajedrez/): La reina (dama) se mueve en línea recta y en diagonal, todas las casillas libres que quiera.
+- [¿Cómo se mueve el peón en ajedrez?](https://chezzies.app/es/como-se-mueve-el-peon-en-ajedrez/): El peón avanza una casilla hacia adelante, dos en su primera jugada, y captura en diagonal.
+- [¿Qué es el enroque en ajedrez?](https://chezzies.app/es/enroque-en-ajedrez/): En el enroque, el rey va dos casillas hacia una torre y la torre salta al otro lado.
+- [¿Cómo se colocan las piezas de ajedrez?](https://chezzies.app/es/como-colocar-las-piezas-de-ajedrez/): Casilla clara a tu derecha; detrás: torre, caballo, alfil, reina, rey, alfil, caballo, torre; delante, los peones.
+- [¿Cómo se llaman las piezas de ajedrez?](https://chezzies.app/es/piezas-de-ajedrez-nombres/): Son seis: rey, reina (o dama), torre, alfil, caballo y peón. Cada jugador empieza con 16.
+- [Jaque mate en una jugada](https://chezzies.app/es/jaque-mate-en-una-jugada/): Un jaque mate en una jugada es una posición donde un solo movimiento deja al rey atacado y sin salida.
+- [Reglas del ajedrez para niños](https://chezzies.app/es/reglas-del-ajedrez-para-ninos/): Las reglas del ajedrez para niños caben en diez frases: tablero, turnos, movimientos, jaque, jaque mate y tablas.
+- [Ajedrez para niños de 5 años](https://chezzies.app/es/ajedrez-para-ninos-de-5-anos/): El ajedrez para niños de 5 años empieza con una pieza por sesión: en pocas semanas ya entienden el jaque y el jaque mate.
+- [Jaque mate del pastor](https://chezzies.app/es/jaque-mate-pastor/): El jaque mate del pastor: mate en cuatro jugadas con la reina (dama) y el alfil, 1. e4 e5 2. Ac4 Cc6 3. Dh5 Cf6 4. Dxf7#.
+- [Ajedrez para niños de 6 años](https://chezzies.app/es/ajedrez-para-ninos-de-6-anos/): El ajedrez para niños de 6 años ya incluye partidas completas con ayuda y mates sencillos.
+- [Actividades de ajedrez para niños](https://chezzies.app/es/actividades-de-ajedrez-para-ninos/): Diez actividades de ajedrez para niños, en casa o en clase: juegos con pocas piezas, retos y una partida guiada.
+- [Ejercicios de ajedrez para niños](https://chezzies.app/es/ejercicios-de-ajedrez-para-ninos/): Ejercicios de ajedrez por niveles: movimientos, jaque mate, horquilla, clavada y defensa, con pista y respuesta.
+- [Libros de ajedrez para niños](https://chezzies.app/es/libros-de-ajedrez-para-ninos/): Un buen libro de ajedrez para niños tiene dibujos grandes, una idea por página y ejercicios con solución.
+- [Ajedrez para colorear](https://chezzies.app/es/ajedrez-para-colorear/): Colorear piezas y tableros ayuda a los niños pequeños a recordar nombres, formas y colores del ajedrez.
+- [Cuento de ajedrez para niños](https://chezzies.app/es/cuento-de-ajedrez-para-ninos/): Un cuento corto para leer en voz alta: cada pieza del tablero enseña cómo se mueve.
+- [La mejor app de ajedrez para niños: cómo elegir](https://chezzies.app/es/mejor-app-de-ajedrez-para-ninos/): La mejor app de ajedrez depende de la edad: mira precio, anuncios, chat y cómo enseña.
+- [Clases de ajedrez para niños](https://chezzies.app/es/clases-de-ajedrez-para-ninos/): Una buena clase de ajedrez para niños es corta, juega mucho y enseña una idea cada vez.
+- [Ajedrez para niños de 8 a 12 años](https://chezzies.app/es/ajedrez-para-ninos-de-8-a-12-anos/): Entre los 8 y los 12 años un niño puede aprender las reglas en pocas sesiones y empezar con tácticas.
+- [Ajedrez para niños de 7 años](https://chezzies.app/es/ajedrez-para-ninos-de-7-anos/): A los 7 años muchos niños aprenden todas las piezas en pocas semanas y juegan partidas completas.
+- [Mate en 2 y 3 jugadas: ejercicios para niños](https://chezzies.app/es/mate-en-2-y-3-jugadas-ejercicios/): Cuatro ejercicios de jaque mate en 2 y 3 jugadas para niños, con soluciones; puedes jugar gratis y sin cuenta.
+- [Ejercicios de ajedrez para niños de 4 años](https://chezzies.app/es/ejercicios-de-ajedrez-para-ninos-de-4-anos/): Sí: un niño de 4 años puede hacer ejercicios de ajedrez jugando: 8 juegos cortos, una pieza cada vez.
+- [Reglas básicas del ajedrez](https://chezzies.app/es/reglas-basicas-del-ajedrez/): Las reglas básicas del ajedrez caben en 10 frases: tablero, turnos, movimientos, jaque y jaque mate.
+- [Jugar ajedrez gratis sin registrarse](https://chezzies.app/es/jugar-ajedrez-gratis-sin-registrarse/): Sí: en CHEZZIES juegas ajedrez gratis, en español y sin registrarte; la cuenta solo guarda el progreso.
+- [Aprender ajedrez desde cero](https://chezzies.app/es/aprender-ajedrez-desde-cero/): Para aprender ajedrez desde cero sigue 7 pasos: tablero, piezas, capturas, jaque, jaque mate, reglas especiales y partidas.
+- [Jaque mate en pocas jugadas](https://chezzies.app/es/jaque-mate-en-pocas-jugadas/): El jaque mate más rápido es el del loco: las negras ganan en 2 jugadas.
+- [Ajedrez educativo](https://chezzies.app/es/ajedrez-educativo/): El ajedrez educativo usa partidas y retos cortos para que los niños practiquen atención, reglas y paciencia.
