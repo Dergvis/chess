@@ -1,5 +1,16 @@
 import { archiveGame } from "./gameRecord";
-import { Chess, type Move, type Square } from "chess.js";
+import { Chess, type Square } from "chess.js";
+import {
+  FastBoard,
+  F_CAPTURE,
+  F_EP,
+  PIECE_VALUE,
+  moveFlags,
+  moveFrom,
+  movePromo,
+  moveTo,
+  moveUci,
+} from "./fastBoard";
 import type { Analysis, GameRecord, Review, Skill } from "./types";
 export const values: Record<string, number> = {
   p: 100,
@@ -40,26 +51,40 @@ export function evaluate(chess: Chess): number {
       }
   return score * (chess.turn() === "w" ? 1 : -1);
 }
-const ordered = (chess: Chess) =>
-  chess.moves({ verbose: true }).sort((a, b) => priority(b) - priority(a));
-const priority = (m: Move) =>
-  (m.san.includes("#") ? 1e6 : 0) +
-  (m.captured ? 10 * values[m.captured] - values[m.piece] : 0) +
-  (m.promotion ? values[m.promotion] : 0) +
-  (m.san.includes("+") ? 40 : 0);
+// Move ordering only affects speed: every root move is searched with a full window,
+// so the published scores are exact for the completed depth whatever the order.
+function ordered(board: FastBoard, moves: number[]): number[] {
+  const priority = moves.map((m) => {
+    const captured = moveFlags(m) & F_EP ? 1 : board.pieceAt(moveTo(m)),
+      promo = movePromo(m);
+    return (
+      (captured ? 10 * PIECE_VALUE[captured] - PIECE_VALUE[board.pieceAt(moveFrom(m))] : 0) +
+      (promo ? PIECE_VALUE[promo] : 0)
+    );
+  });
+  const index = moves.map((_, i) => i);
+  index.sort((a, b) => priority[b] - priority[a] || a - b);
+  return index.map((i) => moves[i]);
+}
+const isTactical = (m: number) => !!(moveFlags(m) & (F_CAPTURE | F_EP)) || movePromo(m) > 0;
 export interface SearchOptions {
   depth: number;
   timeMs: number;
 }
+/**
+ * Iterative-deepening negamax with quiescence. Every root move gets an exact score for
+ * the deepest completed iteration; an iteration cut by the deadline is discarded.
+ * Runs on FastBoard (same rules and evaluation as chess.js + evaluate()).
+ */
 export function search(fen: string, options: SearchOptions) {
-  const chess = new Chess(fen),
+  const board = FastBoard.fromFen(fen),
     deadline = Date.now() + options.timeMs;
   let nodes = 0,
     completedDepth = 0;
   const timeout = Symbol("timeout");
   const tick = () => {
     nodes++;
-    if (completedDepth > 0 && (nodes & 31) === 0 && Date.now() > deadline)
+    if (completedDepth > 0 && (nodes & 255) === 0 && Date.now() > deadline)
       throw timeout;
   };
   function negamax(
@@ -70,60 +95,80 @@ export function search(fen: string, options: SearchOptions) {
     qdepth = 0
   ): number {
     tick();
-    if (chess.isCheckmate()) return -100000 + ply;
-    if (chess.isDraw()) return 0;
-    const inCheck = chess.inCheck();
-    if (depth <= 0) {
-      const stand = evaluate(chess);
-      if (qdepth >= 4) return stand;
-      if (!inCheck) {
-        if (stand >= beta) return beta;
-        alpha = Math.max(alpha, stand);
+    const inCheck = board.inCheck();
+    if (depth > 0 || inCheck) {
+      // Every legal move is searched here, so test legality up front.
+      const moves = board.legalMoves();
+      if (!moves.length) return inCheck ? -100000 + ply : 0;
+      if (board.isDrawExceptStalemate()) return 0;
+      if (depth <= 0) {
+        // Quiescence in check: all evasions, no stand-pat.
+        if (qdepth >= 4) return board.evaluate();
+        for (const m of ordered(board, moves)) {
+          board.make(m);
+          let score;
+          try {
+            score = -negamax(0, -beta, -alpha, ply + 1, qdepth + 1);
+          } finally {
+            board.unmake();
+          }
+          if (score >= beta) return beta;
+          alpha = Math.max(alpha, score);
+        }
+        return alpha;
       }
-      const tactical = ordered(chess).filter(
-        (m) => inCheck || m.captured || m.promotion
-      );
-      for (const m of tactical) {
-        chess.move(m);
+      for (const m of ordered(board, moves)) {
+        board.make(m);
         let score;
         try {
-          score = -negamax(0, -beta, -alpha, ply + 1, qdepth + 1);
+          score = -negamax(depth - 1, -beta, -alpha, ply + 1);
         } finally {
-          chess.undo();
+          board.unmake();
         }
         if (score >= beta) return beta;
         alpha = Math.max(alpha, score);
       }
       return alpha;
     }
-    for (const m of ordered(chess)) {
-      chess.move(m);
+    // Quiescence, not in check: stalemate needs only one legal move to rule out;
+    // captures and promotions are checked for legality when they are tried.
+    const pseudo: number[] = [];
+    board.pseudoMoves(pseudo);
+    if (!pseudo.some((m) => board.isLegal(m))) return 0;
+    if (board.isDrawExceptStalemate()) return 0;
+    const stand = board.evaluate();
+    if (qdepth >= 4) return stand;
+    if (stand >= beta) return beta;
+    alpha = Math.max(alpha, stand);
+    for (const m of ordered(board, pseudo.filter(isTactical))) {
+      if (!board.isLegal(m)) continue;
+      board.make(m);
       let score;
       try {
-        score = -negamax(depth - 1, -beta, -alpha, ply + 1);
+        score = -negamax(0, -beta, -alpha, ply + 1, qdepth + 1);
       } finally {
-        chess.undo();
+        board.unmake();
       }
       if (score >= beta) return beta;
       alpha = Math.max(alpha, score);
     }
     return alpha;
   }
-  let ranked = ordered(chess).map((m) => ({ move: uci(m), score: 0 }));
+  let ranked = ordered(board, board.legalMoves()).map((m) => ({ m, move: moveUci(m), score: 0 }));
   // Only publish complete iterations: a deadline cannot bias play to early candidates.
   for (let depth = 1; depth <= options.depth; depth++) {
     try {
       // The first iteration is a cheap complete one-ply baseline. Quiescence then
       // improves deeper iterations without starving analysis of busy positions.
-      const next = ranked.map(({ move }) => {
-        applyUci(chess, move);
+      const next = ranked.map(({ m, move }) => {
+        board.make(m);
         let score;
         try {
           score = -negamax(depth - 1, -1e7, 1e7, 1, depth === 1 ? 4 : 0);
         } finally {
-          chess.undo();
+          board.unmake();
         }
-        return { move, score };
+        return { m, move, score };
       });
       ranked = next.sort((a, b) => b.score - a.score);
       completedDepth = depth;
@@ -133,7 +178,7 @@ export function search(fen: string, options: SearchOptions) {
       break;
     }
   }
-  return { ranked, depth: completedDepth, nodes };
+  return { ranked: ranked.map(({ move, score }) => ({ move, score })), depth: completedDepth, nodes };
 }
 export function botConfig(level: number, strength = 35) {
   const fixed = [
@@ -150,14 +195,43 @@ export function botConfig(level: number, strength = 35) {
     random: Math.max(0, (45 - strength) / 250),
   };
 }
+export interface BotConfig extends SearchOptions {
+  tolerance: number;
+  random: number;
+}
+// Classic /match opponents (level_1..level_10). Each level is no weaker than the
+// previous one: deeper search, less randomness, narrower choice among good moves.
+const classicLevels: BotConfig[] = [
+  { depth: 1, timeMs: 150, tolerance: 750, random: 0.65 },
+  { depth: 1, timeMs: 200, tolerance: 450, random: 0.45 },
+  { depth: 2, timeMs: 400, tolerance: 260, random: 0.25 },
+  { depth: 2, timeMs: 500, tolerance: 180, random: 0.15 },
+  { depth: 2, timeMs: 700, tolerance: 110, random: 0.08 },
+  { depth: 3, timeMs: 900, tolerance: 70, random: 0.04 },
+  { depth: 3, timeMs: 1100, tolerance: 45, random: 0.02 },
+  { depth: 4, timeMs: 1500, tolerance: 25, random: 0.01 },
+  { depth: 4, timeMs: 2000, tolerance: 12, random: 0 },
+  // The strongest opponent may look one move deeper when the device is fast enough;
+  // otherwise it keeps the last complete depth (4), like every other level.
+  { depth: 5, timeMs: 2500, tolerance: 0, random: 0 },
+];
+export function classicBotConfig(level: number): BotConfig {
+  const index = Math.min(10, Math.max(1, Math.round(level) || 1)) - 1;
+  return classicLevels[index];
+}
+export function chooseClassicMove(fen: string, level: number, rng = Math.random) {
+  return chooseMoveWithConfig(fen, classicBotConfig(level), rng);
+}
 export function chooseBotMove(
   fen: string,
   level: number,
   strength: number,
   rng = Math.random
 ) {
-  const cfg = botConfig(level, strength),
-    result = search(fen, cfg);
+  return chooseMoveWithConfig(fen, botConfig(level, strength), rng);
+}
+function chooseMoveWithConfig(fen: string, cfg: BotConfig, rng = Math.random) {
+  const result = search(fen, cfg);
   if (!result.ranked.length) return null;
   if (rng() < cfg.random)
     return result.ranked[Math.floor(rng() * result.ranked.length)].move;
