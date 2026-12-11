@@ -26,7 +26,10 @@ import { character } from "./growth";
 import { useEffect, useRef, useState } from "react";
 import { trackScreen, trackGameEvent } from "../analytics";
 import { MorningPanel, MorningGift } from "./MorningCamp";
-import { HubButtons, FairScreen, KingdomScreen, ParentReport } from "./FairKingdom";
+import { HubButtons, FairScreen, ParentReport } from "./FairKingdom";
+import { VisualGarage as GarageScreen } from "./codex-race/VisualGarage";
+import { RaceCodexScreen as RaceScreen } from "./codex-race/RaceCodexScreen";
+import { sync as garageSync } from "./garage";
 import { holidayPuzzle, holidayWin } from "./fair";
 import { dailyChallenge, dailyBaseId, claim as morningClaim, seen as morningSeen } from "./morning";
 import WorldMap from "./WorldMap";
@@ -121,7 +124,7 @@ export default function WorldApp({
     [territory, setTerritory] = useState("fork"),
     [rewardFrom, setRewardFrom] = useState(0),
     [puzzle, setPuzzle] = useState<Challenge | null>(null),
-    [morningOpen, setMorningOpen] = useState(false), [morningMode, setMorningMode] = useState(false), [morningGift, setMorningGift] = useState<any>(null), [fairOpen, setFairOpen] = useState(false), [kingdomOpen, setKingdomOpen] = useState(false), [parentOpen, setParentOpen] = useState(false), [holidayMode, setHolidayMode] = useState(false),
+    [morningOpen, setMorningOpen] = useState(false), [morningMode, setMorningMode] = useState(false), [morningGift, setMorningGift] = useState<any>(null), [fairOpen, setFairOpen] = useState(false), [race, setRace] = useState<null | { who: "me" | "dad"; n: number }>(null), [garageToast, setGarageToast] = useState<null | { parts: number; fuel: number }>(null), [kingdomOpen, setKingdomOpen] = useState(false), [parentOpen, setParentOpen] = useState(false), [holidayMode, setHolidayMode] = useState(false),
     [active, setActive] = useState<GameRecord | null>(loadActive),
     [resultId, setResultId] = useState<string | null>(null),
     [level, setLevel] = useState(1),
@@ -186,6 +189,7 @@ export default function WorldApp({
     setScreen("learning");
   }
   function commitWith<T>(f: (s: WorldSave) => T): T { const n = structuredClone(saveRef.current); const r = f(n); commit(n); return r; }
+  useEffect(() => { if (!loaded || screen !== "map") return; const r = commitWith((s) => garageSync(s)); if (r.parts > 0) { setGarageToast(r); const id = setTimeout(() => setGarageToast(null), 6000); return () => clearTimeout(id); } }, [loaded, screen]);
   function commit(next: WorldSave) {
     saveRef.current = next;
     setSave(next);
@@ -510,10 +514,12 @@ export default function WorldApp({
             <button onClick={() => setScreen("game")}>Continue →</button>
           </div>
         )}
-        {!fairOpen && !kingdomOpen && !parentOpen && !morningOpen && !morningGift && <HubButtons save={save} onMorning={() => { setMorningOpen(true); emit("morning_opened"); }} onFair={() => { setFairOpen(true); emit("fair_opened"); }} onKingdom={() => { setKingdomOpen(true); emit("kingdom_opened"); }} onParent={() => setParentOpen(true)} onPolygon={() => arrive("polygon")} />}
+        {!race && !fairOpen && !kingdomOpen && !parentOpen && !morningOpen && !morningGift && <HubButtons save={save} onMorning={() => { setMorningOpen(true); emit("morning_opened"); }} onFair={() => { setFairOpen(true); emit("fair_opened"); }} onKingdom={() => { setKingdomOpen(true); emit("garage_opened"); }} onParent={() => setParentOpen(true)} onPolygon={() => arrive("polygon")} />}
         {parentOpen && <ParentReport save={save} onClose={() => setParentOpen(false)} />}
         {fairOpen && <FairScreen save={save} commit={commitWith} onClose={() => setFairOpen(false)} onHoliday={() => { const c = holidayPuzzle(saveRef.current); if (!c) { setFairOpen(false); setKingdomOpen(true); return; } setFairOpen(false); setHolidayMode(true); setPuzzle(c); setScreen("puzzle"); }} />}
-        {kingdomOpen && <KingdomScreen save={save} commit={commitWith} onClose={() => setKingdomOpen(false)} onFair={() => { setKingdomOpen(false); setFairOpen(true); }} />}
+        {kingdomOpen && !race && <GarageScreen save={save} commit={commitWith} onClose={() => setKingdomOpen(false)} onRace={(w) => { setRace({ who: w, n: Date.now() }); emit("race_started", { who: w }); }} onFortress={() => setKingdomOpen(false)} />}
+        {race && <RaceScreen key={race.n} save={save} commit={commitWith} who={race.who} onExit={(again) => { if (again) setRace({ ...race, n: Date.now() }); else setRace(null); }} />}
+        {garageToast && !kingdomOpen && <div className="gr-toast" onClick={() => { setGarageToast(null); setKingdomOpen(true); }}>🏎️ For chess: +{garageToast.parts} 🔧{garageToast.fuel ? ` and +${garageToast.fuel} ⛽` : ""}<br /><small>Tap to open the garage</small></div>}
         {morningOpen && <MorningPanel save={save} onClose={() => { setMorningOpen(false); const n = structuredClone(saveRef.current); morningSeen(n); commit(n); }}
           onStart={() => { setMorningOpen(false); setMorningMode(true); setPuzzle(dailyChallenge(saveRef.current)); emit("morning_task_started"); setScreen("puzzle"); }} />}
         <WorldMap

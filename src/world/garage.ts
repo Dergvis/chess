@@ -27,7 +27,7 @@ export const RATE = { puzzle: [3, 1], game: [5, 2], win: [5, 0] } as const; // [
 export const PARTS: { id: Part; icon: string; name: string; what: string[] }[] = [
   { id: "motor", icon: "🔥", name: "Engine", what: ["normal", "faster", "even faster", "rocket", "jet"] },
   { id: "wheels", icon: "🛞", name: "Wheels", what: ["simple", "sharper turns", "big", "racing", "monster wheels"] },
-  { id: "armor", icon: "🛡️", name: "Armour", what: ["a hit slows you a lot", "slows you less", "even less", "hardly slows you", "like a tank"] },
+  { id: "armor", icon: "🛡️", name: "Armor", what: ["a hit slows you a lot", "slows you less", "even less", "hardly slows you", "like a tank"] },
   { id: "gun", icon: "🎯", name: "Weapon", what: [] },
   { id: "ram", icon: "⚒️", name: "Ram", what: ["pawns slow you down", "knocks pawns away", "knocks them away at speed", "smashes towers", "smashes everything"] },
 ];
