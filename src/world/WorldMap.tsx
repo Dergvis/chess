@@ -333,13 +333,9 @@ export default function WorldMap({
           />
           <small>
             {next.remaining
-              ? `Another ${next.remaining} ${
-                  next.remaining === 1
-                    ? "task"
-                    : next.remaining < 5
-                    ? "tasks"
-                    : "tasks"
-                } — and your hero earns a new improvement!`
+              ? next.remaining === 1
+                ? "Another 1 task — and your hero earns a new improvement!"
+                : `Another ${next.remaining} tasks — and your hero earns a new improvement!`
               : "Every improvement collected!"}
           </small>
           <button onClick={() => onHero("hero")} disabled={phase !== "idle"}>

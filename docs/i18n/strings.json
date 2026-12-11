@@ -1260,6 +1260,186 @@
   "file": "src/features/billing/SubscribeScreen.tsx"
  },
  {
+  "en": "¡Hola! Soy",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "¡Muchas gracias!",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "¿Algo no funcionó o fue difícil?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "¿Cuántos años tiene quien juega?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "¿Desde cuándo juegas al ajedrez?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "¿Qué no te gusta?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "¿Qué nos falta para que tus amigos también quieran jugar?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "¿Qué te gusta?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "¿Qué te gustaría añadir?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "A few months",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "About a year",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Acabo de empezar",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Ahora no",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Could not send. Please try again later.",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Cuéntanos qué te parece Chezzies, si quieres junto con un adulto. Queremos que el juego sea lo más cómodo y divertido para ti.",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Did something not work or feel hard?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Enviar",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Hi! It's me,",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "How long have you played chess?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "How old is the player?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "I'm a grown-up",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Just started",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Keep playing",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Leeremos cada respuesta. ¡Nos ayudas a mejorar Chezzies!",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Longer",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Más de un año",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "No se pudo enviar. Inténtalo más tarde.",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Not now",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "on",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Please answer at least one question.",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Please don't write names, school or contact details.",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Por favor, no escribas nombres, colegio ni datos de contacto.",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Responde al menos una pregunta.",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Seguir jugando",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Send",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Soy un adulto",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Tell us what you think of Chezzies — together with a grown-up if you like. We want the game to be as easy and fun for you as possible.",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Thank you so much!",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Un año",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "Unos meses",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "We read every answer. You are helping us make Chezzies better!",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "What do you like?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "What don't you like?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "What is missing so your friends would want to play too?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
+  "en": "What would you like us to add?",
+  "file": "src/features/feedback/FeedbackPrompt.tsx"
+ },
+ {
   "en": "Black",
   "file": "src/features/game/CheckmateAnimation.tsx"
  },
@@ -2004,6 +2184,10 @@
   "file": "src/marketing.ts"
  },
  {
+  "en": "Seguir jugando en el juego",
+  "file": "src/marketing.ts"
+ },
+ {
   "en": "Tap a black piece to start.",
   "file": "src/marketing.ts"
  },
@@ -2193,10 +2377,6 @@
  },
  {
   "en": "Grows with you",
-  "file": "src/world/ArenaGame.tsx"
- },
- {
-  "en": "Keep playing",
   "file": "src/world/ArenaGame.tsx"
  },
  {
@@ -3520,10 +3700,6 @@
   "file": "src/world/challenges/presentation.ts"
  },
  {
-  "en": "on",
-  "file": "src/world/challenges/presentation.ts"
- },
- {
   "en": "Opponent’s reply · after your move",
   "file": "src/world/challenges/presentation.ts"
  },
@@ -3964,6 +4140,358 @@
   "file": "src/world/challenges/TacticDemo.tsx"
  },
  {
+  "en": "Buggy",
+  "file": "src/world/codex-race/body.ts"
+ },
+ {
+  "en": "Jeep",
+  "file": "src/world/codex-race/body.ts"
+ },
+ {
+  "en": "Little truck",
+  "file": "src/world/codex-race/body.ts"
+ },
+ {
+  "en": "Sports car",
+  "file": "src/world/codex-race/body.ts"
+ },
+ {
+  "en": "Hero car",
+  "file": "src/world/codex-race/CodexCarPreview.tsx"
+ },
+ {
+  "en": "bold 25px Georgia",
+  "file": "src/world/codex-race/draw.ts"
+ },
+ {
+  "en": "Ghost ·",
+  "file": "src/world/codex-race/draw.ts"
+ },
+ {
+  "en": "A rival fell off the bridge!",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Armor saved you!",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Back on the track!",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Bam! Crash",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Big breakfast",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Boom! Keep going!",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Boom! Pass the hammer on the other side",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Caught in the net!",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Chess start",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Fell off! Back to the bridge",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Hit!",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Jump!",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Narrow bridge! Stay in the middle",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Piece knocked down!",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Play table",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Ram — bam!",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Rook castle",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Ruler bridge",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Speed boost!",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Workshop",
+  "file": "src/world/codex-race/engine.ts"
+ },
+ {
+  "en": "Shader compile",
+  "file": "src/world/codex-race/gl.ts"
+ },
+ {
+  "en": "Shader link",
+  "file": "src/world/codex-race/gl.ts"
+ },
+ {
+  "en": "Shadow framebuffer",
+  "file": "src/world/codex-race/gl.ts"
+ },
+ {
+  "en": "WebGL2 unavailable",
+  "file": "src/world/codex-race/gl.ts"
+ },
+ {
+  "en": "· level",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "· Oil:",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "· Pushed off:",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "↑ / W — go · ↓ / S — brake and reverse",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Brake and reverse",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Braking",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Chess race track",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Dodge the pieces · collect stars",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "FINISH ·",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Fire",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Go",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Hero race",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "HERO RACE",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Hits",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Hold “Go” · arrows steer",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Hold “Go” to start!",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Jumps:",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Keep driving",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Knocked",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Oil! Spinning!",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Pause",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Paused",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "place!",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Race again ·",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Reverse",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Solve a chess puzzle to get more fuel",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Solve chess puzzles to earn parts for your car.",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Space",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Stars",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Steer left",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Steer right",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "TAKE A BREATHER",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "To the garage",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "TRACK OF THE WEEK",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": "Unlocked:",
+  "file": "src/world/codex-race/RaceCodexScreen.tsx"
+ },
+ {
+  "en": ", level",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": ", max",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": ", upgrade for",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "(you have",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Already max",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Car color",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Castle",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Chess gives you",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Color",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "fuel.",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Get fuel",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Grown-up",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Me",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "More",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "more parts — that is",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Needs",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Next car",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "parts and",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Previous car",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Rivals",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Table",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
+  "en": "Track",
+  "file": "src/world/codex-race/VisualGarage.tsx"
+ },
+ {
   "en": "Find a defense against check.",
   "file": "src/world/engine.ts"
  },
@@ -4022,6 +4550,398 @@
  {
   "en": "Could not start the chess engine.",
   "file": "src/world/engineClient.ts"
+ },
+ {
+  "en": "Battering Rook",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Battering Rook and Wandering King",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Chess school",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Diagonal Bishop",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Dragon egg",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Flying Sparky",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Forge",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Garden",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Great Dragon Spark",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Hi! I am so happy you came!",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "home of Laserhorse",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Hopping Knight",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Knock, knock! Solve a puzzle and I will hatch.",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Lantern",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Let's fly and build the kingdom!",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Lighthouse",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Little Sparky",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Look, I learned to jump like a knight!",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Mage tower",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Market",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Mill",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Nimble Sparky",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "of 5:",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "reward of the Winter Fortress",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Snowman",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Stable",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Stargazer Queen",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Stargazer Queen and Diagonal Bishop",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "The bishop moves diagonally. Stars are only on its colour!",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "The king moves one square in any direction.",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "The knight moves in an L shape. Collect all the stars!",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "The queen moves any distance in a straight line. Collect the stars in few moves!",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "The rook moves straight: up, down or sideways.",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Together we are unbeatable!",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Wandering King",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "Winter tree",
+  "file": "src/world/fair.ts"
+ },
+ {
+  "en": "— coins ×2 there. Change hero to get ×2 in other games.",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": ", daily puzzles:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": ", wins:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "; home of the",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": ": level",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "· hero +1 point · parts for your car",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "· lv.",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "· record:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "· stars left:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "(hero strength ×2)",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "(they teach how the pieces move)",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "All stars collected in",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Appears when you light 5 lanterns in the Winter Fortress at the Fair",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Back to the Fair",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Build",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "buildings,",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Came for the daily puzzle:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Child:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "coins",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Daily puzzle",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Earn coins at the Fair",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Fair mini-games:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "For parents: this week",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Games for 1–2 minutes. Each one grows your hero and gives coins for the kingdom.",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Games played:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Garage",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "got bigger! New townsfolk arrived.",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Hero activities",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "is built! A",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "It's a draw!",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Kingdom:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Light 5 lanterns with puzzles ·",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "more",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "moves — can you be faster?",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "moves · parent:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Moves:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "moves!",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "My kingdom · level",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "New board",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "New record!",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Not played yet",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Now the parent — on the same board",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "of 7 days",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Parent's turn!",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Parents",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Play again",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Play together: at the Fair, after a game tap “Now the parent — on the same board” and see who collects the stars faster.",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Puzzles solved in total:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Record:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Same board. Your child did it in",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Solved ✓",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "stickers",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "The child wins!",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "The parent was faster — rematch?",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "The tree is lit! It is already in your kingdom",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "This report is kept only in this browser on this device.",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "to become “",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Townsfolk:",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Training",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Upgrade",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Winter Fortress",
+  "file": "src/world/FairKingdom.tsx"
+ },
+ {
+  "en": "Your hero's strength:",
+  "file": "src/world/FairKingdom.tsx"
  },
  {
   "en": "CHEZZIES · Arena",
@@ -4142,6 +5062,86 @@
  {
   "en": "WORLD",
   "file": "src/world/GameResult.tsx"
+ },
+ {
+  "en": "Armor",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Basic cannon",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Boosted charge · + net",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Cannon car",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Chain lightning · two rivals",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Conductors · + net",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Double beam · two rivals",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Energy core · + net",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Engine",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Focusing lenses · faster",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Laser gaze",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Lightning crystal · faster",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Lightning kart",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Optical sight · faster",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Ram",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Ram kart",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Sceptre",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Super shot · two rivals",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Weapon",
+  "file": "src/world/garage.ts"
+ },
+ {
+  "en": "Wheels",
+  "file": "src/world/garage.ts"
  },
  {
   "en": "— opens",
@@ -4272,10 +5272,6 @@
   "file": "src/world/heroConfig.ts"
  },
  {
-  "en": "Basic cannon",
-  "file": "src/world/heroConfig.ts"
- },
- {
   "en": "Beam amplifier",
   "file": "src/world/heroConfig.ts"
  },
@@ -4316,10 +5312,6 @@
   "file": "src/world/heroConfig.ts"
  },
  {
-  "en": "Laser gaze",
-  "file": "src/world/heroConfig.ts"
- },
- {
   "en": "Lightning crystal",
   "file": "src/world/heroConfig.ts"
  },
@@ -4349,10 +5341,6 @@
  },
  {
   "en": "Precision shot",
-  "file": "src/world/heroConfig.ts"
- },
- {
-  "en": "Sceptre",
   "file": "src/world/heroConfig.ts"
  },
  {
@@ -4820,6 +5808,154 @@
   "file": "src/world/mobile/MobilePieceGuide.tsx"
  },
  {
+  "en": ": look",
+  "file": "src/world/morning.ts"
+ },
+ {
+  "en": "Hero looks",
+  "file": "src/world/morning.ts"
+ },
+ {
+  "en": "Opponents",
+  "file": "src/world/morning.ts"
+ },
+ {
+  "en": "— page complete!",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "” sticker",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "✓ Daily puzzle solved!",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "✓ Today's puzzle is solved",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "25 coins!",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "3 stars — hero chest",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "60 coins!",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "7 stars — golden chest",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "A gift from your hero: the “",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "A new puzzle and a new sticker come tomorrow. For now you can play at the Fair or in the fortresses.",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Close",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Every day there is one new puzzle by the campfire. Solve it and your hero gives you a sticker and lights the star of the day.",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Fri",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Golden chest: +5 points for every hero and",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Good morning, hero!",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "grayscale(1) brightness(.55)",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Great day!",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Hero chest: +2 points for every hero and",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Hero's morning",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Hooray! To the map",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Mon",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "of 7 · +1 point for every hero ·",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Sat",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Solve the daily puzzle",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Sticker album ·",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Sun",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "That's all for today. A new puzzle comes tomorrow.",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "The star of the day is lit:",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Thu",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Today's star is already shining. Come back tomorrow for a new puzzle.",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Tue",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Wed",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Welcome back!",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
+  "en": "Your hero waited for you by the campfire. Today there is a new puzzle and a new gift.",
+  "file": "src/world/MorningCamp.tsx"
+ },
+ {
   "en": "Find the best move.",
   "file": "src/world/personalLearning.ts"
  },
@@ -5012,15 +6148,7 @@
   "file": "src/world/ProductPanels.tsx"
  },
  {
-  "en": "Games played:",
-  "file": "src/world/ProductPanels.tsx"
- },
- {
   "en": "Go back",
-  "file": "src/world/ProductPanels.tsx"
- },
- {
-  "en": "Not now",
   "file": "src/world/ProductPanels.tsx"
  },
  {
@@ -5212,10 +6340,6 @@
   "file": "src/world/range/energyModel.ts"
  },
  {
-  "en": "Hit!",
-  "file": "src/world/range/energyModel.ts"
- },
- {
   "en": "Miss!",
   "file": "src/world/range/energyModel.ts"
  },
@@ -5324,14 +6448,6 @@
   "file": "src/world/range/HeroPolygon.tsx"
  },
  {
-  "en": "Pause",
-  "file": "src/world/range/HeroPolygon.tsx"
- },
- {
-  "en": "Record:",
-  "file": "src/world/range/HeroPolygon.tsx"
- },
- {
   "en": "Return to the training ground",
   "file": "src/world/range/HeroPolygon.tsx"
  },
@@ -5408,14 +6524,6 @@
   "file": "src/world/range/Polygon.tsx"
  },
  {
-  "en": "🏆 New record!",
-  "file": "src/world/range/Polygon.tsx"
- },
- {
-  "en": "💥 BEST BLAST",
-  "file": "src/world/range/Polygon.tsx"
- },
- {
   "en": "🥇 Golden volley",
   "file": "src/world/range/Polygon.tsx"
  },
@@ -5461,6 +6569,10 @@
  },
  {
   "en": "Back to chess for your next power-up",
+  "file": "src/world/range/Polygon.tsx"
+ },
+ {
+  "en": "BEST BLAST",
   "file": "src/world/range/Polygon.tsx"
  },
  {
@@ -6160,6 +7272,10 @@
   "file": "src/world/WorldApp.tsx"
  },
  {
+  "en": "🏎️ For chess: +",
+  "file": "src/world/WorldApp.tsx"
+ },
+ {
   "en": "5 puzzles · about 3 minutes",
   "file": "src/world/WorldApp.tsx"
  },
@@ -6172,7 +7288,15 @@
   "file": "src/world/WorldApp.tsx"
  },
  {
+  "en": "and +",
+  "file": "src/world/WorldApp.tsx"
+ },
+ {
   "en": "Arena",
+  "file": "src/world/WorldApp.tsx"
+ },
+ {
+  "en": "Back to the campfire",
   "file": "src/world/WorldApp.tsx"
  },
  {
@@ -6280,11 +7404,19 @@
   "file": "src/world/WorldApp.tsx"
  },
  {
+  "en": "Tap to open the garage",
+  "file": "src/world/WorldApp.tsx"
+ },
+ {
   "en": "Test your weapon and new improvements. Set a record in 60 seconds.",
   "file": "src/world/WorldApp.tsx"
  },
  {
   "en": "The review did not finish. You can try again.",
+  "file": "src/world/WorldApp.tsx"
+ },
+ {
+  "en": "To the Fair",
   "file": "src/world/WorldApp.tsx"
  },
  {
