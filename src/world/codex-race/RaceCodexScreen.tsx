@@ -41,8 +41,8 @@ export function RaceCodexScreen({ save, commit, who, onExit }: Props) {
     try { renderer = new Renderer3D(canvas3d.current!, cv, r, paint, actor, best[ghostWho], ghostName); } catch { fallback(); }
     const contextLost = (e: Event) => { e.preventDefault(); fallback(); };
     const glCanvas = canvas3d.current!; glCanvas.addEventListener('webglcontextlost', contextLost);
-    let width = 0, height = 0, raf = 0, previous = performance.now(), accumulator = 0, hudClock = 0;
-    const resize = () => { const box = cv.getBoundingClientRect(); width = box.width; height = box.height; const dpr = Math.min(2.5, devicePixelRatio || 1); cv.width = Math.round(width * dpr); cv.height = Math.round(height * dpr); glCanvas.width = cv.width; glCanvas.height = cv.height; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    let width = 0, height = 0, raf = 0, previous = performance.now(), hudClock = 0;
+    const resize = () => { const box = cv.getBoundingClientRect(); width = box.width; height = box.height; const dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(width * dpr); cv.height = Math.round(height * dpr); glCanvas.width = cv.width; glCanvas.height = cv.height; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
     const observer = new ResizeObserver(resize); observer.observe(cv); resize();
     const blur = () => { resetInput(); pauseRef.current = true; setPaused(true); };
     const visibility = () => { if (document.hidden) blur(); };
@@ -60,9 +60,11 @@ export function RaceCodexScreen({ save, commit, who, onExit }: Props) {
     const frame = (now: number) => {
       const elapsed = Math.min(.1, Math.max(0, (now - previous) / 1000)); previous = now;
       if (!pauseRef.current) {
-        accumulator += elapsed;
-        while (accumulator >= 1 / 120) { r.step(1 / 120, inputs.current.steer, inputs.current.pedal); accumulator -= 1 / 120; }
-      } else accumulator = 0;
+        // Smooth motion: split the real frame time into equal sub-steps (<= 1/120 s) instead of a fixed
+        // 1/120 grid without interpolation — that grid gave 1-2-3 steps per frame and a jerky track.
+        const steps = Math.ceil(elapsed * 120 - 1e-6);
+        for (let i = 0; i < steps; i++) r.step(elapsed / steps, inputs.current.steer, inputs.current.pedal);
+      }
       const before = performance.now(); renderer.draw(width, height, elapsed);
       debug.frames++; debug.frameMs += (elapsed * 1000 - debug.frameMs) / Math.min(debug.frames, 120); debug.renderMs += (performance.now() - before - debug.renderMs) / Math.min(debug.frames, 120); debug.playerY = renderer instanceof Renderer3D ? renderer.playerY : height - 235; debug.graphics = renderer instanceof Renderer3D ? '3D' : '2D';
       hudClock += elapsed;

@@ -200,10 +200,14 @@ export class Renderer3D {
     if(!this.preview)for(let attempt=0;attempt<35;attempt++){
       let fits=true;
       for(let d=-100;d<=1000;d+=50)for(const side of [-1,1]){const y=r.y+d,p=project(this.camera,r.center(y)+side*(r.width(y)+28),20,-d,w,h);if(p.x<18||p.x>w-18)fits=false;}
-      if(fits)break;needed*=1.04;setup(needed);
+      if(fits)break;needed*=1.01;setup(needed);
     }
-    this.zoom=needed>this.zoom?needed:this.zoom+(needed-this.zoom)*Math.min(1,dt*1.8);setup(this.zoom);
+    // Ease the zoom both ways: an instant zoom-out step made the whole track jump on curves.
+    this.zoom+=(needed-this.zoom)*Math.min(1,dt*(needed>this.zoom?7:1.8));setup(this.zoom);
     const light=multiply(ortho(680),lookAt([this.cameraX-500,1000,350],[this.cameraX,0,-280]));
+    // Stable shadows: lock the light grid to the table (scene z of table origin = r.y) so shadow edges
+    // do not crawl and flicker while the track scrolls.
+    {const texel=2/2048,lx=light[8]*r.y+light[12],ly=light[9]*r.y+light[13];light[12]+=Math.round(lx/texel)*texel-lx;light[13]+=Math.round(ly/texel)*texel-ly;}
     this.part(this.cube,0,-380,-300,5000,30,3500,rgb('#607b85'));
     for(const [lo,hi] of [[-2000,BRIDGE_START],[BRIDGE_END,FINISH+2000]]) {
       const a=Math.max(lo,r.y-800),b=Math.min(hi,r.y+1800); if(a>=b)continue;
