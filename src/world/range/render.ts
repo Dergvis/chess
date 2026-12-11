@@ -341,7 +341,7 @@ export function drawRange(
     if ((b.kills || 0) >= 2) {
       c.font = `900 ${Math.max(29, 40 * m.scale)}px sans-serif`;
       c.fillStyle = "#fff5ce";
-      c.fillText("💥 ×" + b.kills, b.x, b.y - 25 - b.age * 24);
+      c.fillText("×" + b.kills, b.x, b.y - 25 - b.age * 24);
     } else if (b.score) {
       c.font = "bold 21px sans-serif";
       c.fillStyle = "#fff0be";

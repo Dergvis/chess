@@ -1,3 +1,4 @@
+import { Ico } from "../Ico";
 import {canAccess,accessConfig} from "../access";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import HeroActor from "../HeroActor";
@@ -308,14 +309,14 @@ export default function Polygon({
           <div className="range-hud" aria-live="off">
             <span>
               <strong className={hud.time <= 10 ? "range-urgent" : ""}>
-                ⏱ {hud.time} sec
+                <Ico n="timer"/> {hud.time} sec
               </strong>
             </span>
             <span>
-              <strong>🎯 {hud.hits} / 15</strong>
+              <strong><Ico n="target"/> {hud.hits} / 15</strong>
             </span>
             <span>
-              <strong>⭐ {hud.score.toLocaleString("ru")}</strong>
+              <strong><Ico n="star"/> {hud.score.toLocaleString("en")}</strong>
             </span>
           </div>
           <div
@@ -399,7 +400,7 @@ export default function Polygon({
                 </h1>
                 <div className="range-power">
                   <strong>
-                    💥{" "}
+                    <Ico n="boom"/>{" "}
                     {
                       [
                         "Precision shot",
@@ -428,17 +429,17 @@ export default function Polygon({
                 </span>
                 <h1>
                   {run?.completed && run.score > prior.current
-                    ? "🏆 New record!"
+                    ? <><Ico n="cup"/> New record!</>
                     : (run?.targetsHit || 0) >= 15
                     ? "A precise volley!"
                     : "Good practice!"}
                 </h1>
                 <div className="range-result-stats">
-                  <strong>🎯 {run?.targetsHit} / 15</strong>
-                  <strong>⭐ {run?.score.toLocaleString("ru")}</strong>
+                  <strong><Ico n="target"/> {run?.targetsHit} / 15</strong>
+                  <strong><Ico n="star"/> {run?.score.toLocaleString("en")}</strong>
                 </div>
                 <div className="range-best-blast">
-                  <span>💥 BEST BLAST</span>
+                  <span><Ico n="boom"/> BEST BLAST</span>
                   <strong>
                     {run?.bestMultiHit || 0}{" "}
                     {run?.bestMultiHit === 1
@@ -451,7 +452,7 @@ export default function Polygon({
                 </div>
                 {run?.completed && run.upgradeTest && (
                   <p className="range-tested">
-                    ☀{" "}
+                    <Ico n="star"/>{" "}
                     {level === 5
                       ? "Solar launcher tested!"
                       : "New weapon tested!"}
@@ -460,7 +461,7 @@ export default function Polygon({
                 {prior.current > 0 && (
                   <small>
                     Previous record for this launcher:{" "}
-                    {prior.current.toLocaleString("ru")}
+                    {prior.current.toLocaleString("en")}
                   </small>
                 )}
                 {run?.completed && run.targetsHit >= 8 && (
