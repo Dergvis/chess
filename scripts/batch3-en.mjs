@@ -68,7 +68,7 @@ export const batch3En=[
   ['How long does it take an adult to learn chess?','The rules take a day or two. Playing full games without big blunders usually takes a few weeks of daily practice. Getting really good takes years, and that is part of the fun.'],
   ['Is it too late to learn chess as an adult?','No. Many players start as adults. Short daily practice matters more than age.'],
   ['What free resources help adult beginners?','Free puzzle collections for beginners, library chess books with big diagrams, and free browser games against the computer. Pick one puzzle source and one place to play, and stay with them for the month.',{note:'Step-by-step path: <a href="/how-to-learn-chess-step-by-step/">how to learn chess step by step</a>; easy puzzles: <a href="/chess-puzzles-for-beginners/">chess puzzles for beginners</a>.'}],
-  ['Can an adult use CHEZZIES?',W+' It is made for kids, so it suits parents who learn next to their child; in the Arena, the game’s play mode, you play full games against computer opponents.'],
+  ['Can an adult use CHEZZIES?',W+' It is made for kids, so it suits parents who learn next to their child; in the Arena, the game’s play mode, you play full games against computer opponents. No account needed to play; sign up only to save progress.'],
  ],
  links:['how-to-learn-chess-step-by-step','how-to-teach-a-child-chess','chess-puzzles-for-beginners']},
 ];
