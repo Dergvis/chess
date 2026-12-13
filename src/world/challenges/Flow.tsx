@@ -266,7 +266,7 @@ export default function LearningFlow({
         <h1>Have you played chess before?</h1>
         {([["new", "🌱 Just starting"], ["some", "♟ I know a little"], ["confident", "🔥 I play confidently"]] as const).map(([id, title]) => (
           <button className="world-button" key={id} onClick={() => {
-            update((s) => { const st = ensureLearning(s); seedExperience(st, id); st.calibrated = true;
+            update((s) => { const st = ensureLearning(s); seedExperience(st, id); st.calibrated = true; if (s.journey) s.journey.tourAfterWin = true;
               st.globalSkillScore = id === "new" ? 20 : id === "some" ? 40 : 80;
               Object.values(st.skills).forEach((m) => (m.difficulty = id === "new" ? 1 : id === "some" ? 2 : 4)); });
             emit("experience_selected", { experience: id, after: "first_reward" });

@@ -1,7 +1,7 @@
 export type WorldEvent = "difficulty_assigned" | "difficulty_increased" | "difficulty_decreased" | "topic_mastery_updated" | "global_skill_updated" | "mastery_challenge_unlocked" | "mastery_challenge_started" | "new_region_unlocked" | "misty_difficulty_changed" | "misty_run_started" | "misty_run_ended" | "intro_video_completed" | "intro_video_skipped" | "capture_video_skipped"
   | "morning_opened" | "morning_task_started" | "morning_task_solved"
   | "fair_opened" | "kingdom_opened" | "garage_opened" | "race_started" | "race_finished" | "play_free_clicked" | "guest_session_started" | "save_progress_prompt_shown" | "save_progress_prompt_skipped" | "registration_started" | "registration_completed" | "premium_paywall_viewed" | "premium_started" | "premium_source" | "mastery_updated" | "weak_topic_detected" | "training_recommended" | "training_started" | "training_completed" | "misty_puzzle_started" | "misty_puzzle_solved" | "parent_progress_viewed"
-  | "hero_selected" | "experience_selected" | "first_reward" | "first_steps_done" | "world_first_view" | "location_opened"
+  | "hero_selected" | "experience_selected" | "first_reward" | "first_steps_done" | "tour_after_first_win" | "world_first_view" | "location_opened"
   | "stage_started" | "puzzle_started" | "puzzle_solved" | "puzzle_failed" | "hint_used"
   | "stage_completed" | "guardian_started" | "guardian_defeated" | "upgrade_received"
   | "upgrade_demo_completed" | "world_location_unlocked" | "training_ground_opened" | "misty_lands_opened" | "misty_lands_unlocked"

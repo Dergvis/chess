@@ -93,6 +93,8 @@ export interface WorldSave {
     worldSeen?: boolean;
     mistyRevealed?: boolean;
     onboardingSeen?: boolean;
+    /** 13.12: map tour waits for the first win (set after the experience survey). */
+    tourAfterWin?: boolean;
   };
   restartedAt?: number;
   miniGames?: import("./range/model").MiniGameSave;

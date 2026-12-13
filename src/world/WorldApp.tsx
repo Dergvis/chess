@@ -159,6 +159,17 @@ export default function WorldApp({
       emit("world_first_view");
     }
   }, [loaded, screen, learning.experience, learning.calibrated]);
+  // 13.12 (owner): the map tour comes after the first win, on the first return to the map.
+  useEffect(() => {
+    if (!loaded || screen !== "map" || morningOpen || !save.journey?.tourAfterWin) return;
+    const n = structuredClone(saveRef.current);
+    ensureLearning(n);
+    n.journey!.tourAfterWin = false;
+    commit(n);
+    emit("tour_after_first_win");
+    // no cleanup: committing the flag re-runs this effect and must not cancel the tour
+    setTimeout(() => window.dispatchEvent(new Event("chezzies-show-tour")), 400);
+  }, [loaded, screen, morningOpen, save.journey?.tourAfterWin]);
   useEffect(() => {
     if (
       loaded &&
