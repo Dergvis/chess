@@ -293,7 +293,7 @@ export default function WorldMap({
           <span>Your adventure</span>
         </div>
         <nav>
-          <button onClick={() => setTour(true)} disabled={phase !== "idle"}>
+          <button onClick={() => { setTourShort(false); setTour(true); }} disabled={phase !== "idle"}>
             How to play
           </button>
           <SoundToggle />
