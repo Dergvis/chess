@@ -86,9 +86,9 @@ export function trackGameEvent(name:string,metadata?:unknown){
 }
 /** Game funnel steps (owner 13.12, applaw 3623): once per visit, only the step name; language, time and
  * source come from the existing envelope. No new ids, no free text, never to Google or other services. */
-export type Step='open'|'intro_passed'|'board_seen'|'first_move'|'first_solved'|'game_started';
+export type Step='open'|'intro_passed'|'board_seen'|'first_move'|'first_solved'|'game_started'|'bridge';
 const stepsSent=new Set<Step>();
-export function trackStep(step:Step){if(stepsSent.has(step))return;stepsSent.add(step);send('event','step:'+step);}
+export function trackStep(step:Step,label?:string){if(stepsSent.has(step))return;stepsSent.add(step);send('event','step:'+step,undefined,label?{label}:undefined);}
 /** Board trail (moves, rejected taps, drag attempts): first-party only, not sent to Google. Limits live in createBoardTrail. */
 export function trackBoardEvent(name:TrailEvent,params:Params){if(name==='move_made')trackStep('first_move');send('event','game:'+name,undefined,{params});}
 /** The anonymous device id, so a Help question can be linked to what this player did (empty if storage is off). */

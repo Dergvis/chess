@@ -3528,3 +3528,25 @@
 @media(max-width:400px){.gosha-world .original-puzzle .board-wrapper,.gosha-world .original-puzzle .board-container{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}.gosha-world .original-puzzle{padding-left:0!important;padding-right:0!important}.gosha-world .game-screen{padding:4px 0!important}.gosha-world .game-container,.gosha-world .original-puzzle .game-container{padding:6px 0!important;--board-safe-size:calc(100vw - 16px)!important}.gosha-world .game-sidebar,.gosha-world .lesson-panel{padding-left:10px!important;padding-right:10px!important;box-sizing:border-box}}
 /* 13.12: 6 dock icons at 360 px — labels must not overlap (es "Problema del día" / "Fortaleza de Invierno"). */
 @media(max-width:420px){.map-dock .dock-item{min-width:0;flex:1 1 0;overflow:hidden}.map-dock .dock-label{display:block;max-width:100%;font-size:10px;line-height:1.1;white-space:normal;text-align:center;overflow-wrap:anywhere;hyphens:auto}}
+
+/* Pack 3 (owner 13.12): silent celebration (<1 s) and the hero's voice button. */
+.joy-burst{position:fixed;left:50%;top:42%;width:0;height:0;z-index:60;pointer-events:none}
+.joy-bit{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:2px;background:var(--c);opacity:0;animation:joy-fly .9s ease-out forwards;transform:rotate(var(--a)) translateY(0)}
+.joy-star{background:none;color:var(--c);font-size:22px;line-height:10px;width:auto;height:auto}
+@keyframes joy-fly{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(1)}}
+@media (prefers-reduced-motion:reduce){.joy-bit{animation:none;display:none}.joy-bit.joy-star:first-child{display:block;opacity:1;font-size:40px;left:-14px;top:-20px}}
+.hero-line .speak-btn{flex:0 0 auto;min-width:48px;min-height:48px;margin-left:6px;border:0;border-radius:50%;background:#fff3c4;font-size:22px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.home-card{background:#fff8e1;border-radius:14px;padding:10px 12px;margin:6px 0 10px;color:#2a2a2a}
+.home-card-today{margin:0 0 6px;font-size:16px}
+.home-card-add{min-height:48px;width:100%;border:0;border-radius:12px;background:#ffcf33;font-weight:700;font-size:16px;cursor:pointer}
+.home-card-ios{display:flex;flex-direction:column;gap:4px;font-size:15px}
+.home-card-ios span{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.bot-invite{text-align:center;position:relative}
+.bot-invite-pic{width:96px;height:96px;object-fit:contain;display:block;margin:4px auto}
+.bot-invite h2{font-size:22px;margin:6px 0 12px}
+.bot-invite-go{min-height:56px;min-width:200px;font-size:20px}
+/* Pack 3: in a game on a phone every button is at least 48 px (Resign, Meet the pieces). */
+@media (max-width:400px){.world-arena .btn,.world-arena .mobile-piece-trigger{min-height:48px}}
+
+/* 13.12: while the lit fortress window is open, one button only — hide "Your game is waiting" */
+body:has(.world-tour) .resume-ribbon{display:none}

@@ -57,7 +57,9 @@ import {
   upgradeName,
 } from "./progress";
 import { engineRequest } from "./engineClient";
-import { emit } from "./events";
+import { emit, connectAnalytics } from "./events";
+import { Celebrate } from "./Joy";
+import { BRIDGE, bridgePuzzle, clearBridge } from "./bridge";
 import type {
   Analysis,
   Challenge,
@@ -141,6 +143,7 @@ export default function WorldApp({
   const learning = ensureLearning(save);
   const [chapterNotice,setChapterNotice]=useState(false);
   const [feedback,setFeedback]=useState(false);
+  const [bridgeMode,setBridgeMode]=useState(false),[botInvite,setBotInvite]=useState(false),[simpleGame,setSimpleGame]=useState(false);
   const finishedGames=save.games.filter(g=>g.reason!=='in-progress').length;
   useEffect(()=>{if(!loaded||screen!=="map"||feedback||chapterNotice||savePrompt||paywall||parentGate||parent||training||!feedbackDue(finishedGames))return;const t=setTimeout(()=>{setFeedback(true);trackGameEvent("feedback_shown");},1200);return()=>clearTimeout(t);},[loaded,screen,finishedGames,feedback,chapterNotice,savePrompt,paywall,parentGate,parent,training]);
   useEffect(()=>{trackScreen(screen);},[screen]);
@@ -160,9 +163,23 @@ export default function WorldApp({
     }
   }, [loaded, screen, learning.experience, learning.calibrated]);
   const tourNowRef = useRef(false);
+  // Pack 3 (owner 13.12): right after the first checkmate — one window "Play a game with <weakest bot>" ▶.
+  // Kept in memory, not in the save: the learning screen writes its own copy of the save afterwards.
+  const [botFlag, setBotFlag] = useState(false);
+  useEffect(() => connectAnalytics((e) => { if (e.eventName === "puzzle_solved" && e.metadata?.id === "first-mate-1" && !saveRef.current.journey?.botDone) setBotFlag(true); }), []);
+  useEffect(() => { if (loaded && screen === "map" && !morningOpen && botFlag && !botInvite && !saveRef.current.journey?.botDone) { setBotInvite(true); setGarageToast(null); emit("bot_invite_shown"); } }, [loaded, screen, morningOpen, botFlag]);
+  function startFirstBot(go: boolean) {
+    setBotInvite(false); setBotFlag(false);
+    commitWith((s) => { s.journey!.botDone = true; });
+    if (!go) return;
+    const g: GameRecord = { id: `game-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, result: "quit", characterId: hero, reason: "in-progress", opponent: opponentIds[0], level: 1, playerColor: "w", duration: 0, moves: [] };
+    setSimpleGame(true); setLevel(1); setColor("w"); setActive(g);
+    emit("game_started", { id: g.id, level: 1, opponent: g.opponent, first: true });
+    setScreen("game");
+  }
   // 13.12 (owner): the map tour comes after the first win, on the first return to the map.
   useEffect(() => {
-    if (!loaded || screen !== "map" || morningOpen || !save.journey?.tourAfterWin) return;
+    if (!loaded || screen !== "map" || morningOpen || !save.journey?.tourAfterWin || botFlag || botInvite) return;
     const n = structuredClone(saveRef.current);
     ensureLearning(n);
     n.journey!.tourAfterWin = false;
@@ -171,7 +188,7 @@ export default function WorldApp({
     tourNowRef.current = true; setGarageToast(null); // one message at a time: the tour, not the garage toast
     // no cleanup: committing the flag re-runs this effect and must not cancel the tour
     setTimeout(() => window.dispatchEvent(new Event("chezzies-show-tour-short")), 400);
-  }, [loaded, screen, morningOpen, save.journey?.tourAfterWin]);
+  }, [loaded, screen, morningOpen, save.journey?.tourAfterWin, botFlag, botInvite]);
   useEffect(() => {
     if (
       loaded &&
@@ -204,7 +221,7 @@ export default function WorldApp({
     setScreen("learning");
   }
   function commitWith<T>(f: (s: WorldSave) => T): T { const n = structuredClone(saveRef.current); const r = f(n); commit(n); return r; }
-  useEffect(() => { if (!loaded || screen !== "map") return; const r = commitWith((s) => garageSync(s)); if (r.parts > 0 && !tourNowRef.current) { setGarageToast(r); const id = setTimeout(() => setGarageToast(null), 6000); return () => clearTimeout(id); } }, [loaded, screen]);
+  useEffect(() => { if (!loaded || screen !== "map") return; const r = commitWith((s) => garageSync(s)); if (r.parts > 0 && !tourNowRef.current && !botFlag) { setGarageToast(r); const id = setTimeout(() => setGarageToast(null), 6000); return () => clearTimeout(id); } }, [loaded, screen]);
   function commit(next: WorldSave) {
     saveRef.current = next;
     setSave(next);
@@ -398,7 +415,22 @@ export default function WorldApp({
         initialChoose || !s.player.selectedCharacter ? "choose" : "map"
       );
       // 13.12 (№512): a returning hero opens straight onto today's puzzle by the campfire.
-      if (!initialChoose && s.player.selectedCharacter && s.journey?.worldSeen && !morningStatus(s).doneToday) setMorningOpen(true);
+      if (!initialChoose && s.player.selectedCharacter && s.journey?.worldSeen && !morningStatus(s).doneToday && !BRIDGE.p && !BRIDGE.hero) setMorningOpen(true);
+      // Pack 3 (owner 13.12): ?p=<id> opens that puzzle at once, ?hero= picks the hero; no opening screen, no hero picker.
+      if (BRIDGE.p || BRIDGE.hero) {
+        const fresh = !s.player.selectedCharacter;
+        if (fresh || (BRIDGE.hero && s.player.selectedCharacter !== BRIDGE.hero)) {
+          s = selectCharacter(s, (BRIDGE.hero || s.player.selectedCharacter || "inventor") as HeroId);
+          if (fresh) { const l = ensureLearning(s); seedExperience(l, "new"); l.calibrated = true; s.journey!.onboardingSeen = true; s.journey!.worldSeen = true; }
+          persistWorld(s); saveRef.current = s; setSave(s);
+          onSelectHero?.(s.player.selectedCharacter as HeroId);
+        }
+        const c = bridgePuzzle(BRIDGE.p);
+        emit("bridge_opened", { puzzle: c ? c.id : BRIDGE.p ? "unknown" : "-", known: !!c, hero: BRIDGE.hero || "-" }); // law 13.12: only known ids are recorded
+        if (c) { setBridgeMode(true); setPuzzle(c); emit("challenge_started", { challenge: c.id, skill: c.skill }); setScreen("puzzle"); }
+        else { setScreen("map"); const loc = nextLocation(s), l = ensureLearning(s); if (loc && (fresh || (l.firstSteps ?? 0) < 11)) setTimeout(() => arrive(loc), 0); }
+        clearBridge();
+      }
       setLoaded(true);
     });
     return () => {
@@ -594,9 +626,11 @@ export default function WorldApp({
       <ArenaGame
         isGuest={isGuest}
         game={active}
-        strength={save.adaptiveOpponent.currentStrength}
-        onFinish={finishGame}
+        strength={simpleGame ? 0 : save.adaptiveOpponent.currentStrength}
+        simple={simpleGame}
+        onFinish={(g) => { setSimpleGame(false); finishGame(g); }}
         onPause={() => {
+          setSimpleGame(false);
           setActive(loadActive());
           back();
         }}
@@ -610,8 +644,8 @@ export default function WorldApp({
         puzzle={puzzle}
         save={save}
         backLabel={morningMode ? "Back to the campfire" : holidayMode ? "To the Fair" : undefined}
-        onComplete={holidayMode ? (() => { commitWith((s) => holidayWin(s)); }) : morningMode ? (() => { const n = structuredClone(saveRef.current); const g = morningClaim(n, undefined, dailyBaseId(puzzle)); commit(n); if (g) { setTimeout(() => setMorningGift(g), 1200); emit("morning_task_solved", { week: g.week, chest: g.chest, sticker: g.sticker?.id }); } }) : wonChallenge}
-        onBack={holidayMode ? (() => { setHolidayMode(false); setPuzzle(null); setScreen("map"); setFairOpen(true); }) : morningMode ? (() => { setMorningMode(false); setPuzzle(null); setScreen("map"); }) : (solved) => {
+        onComplete={bridgeMode ? (() => { emit("bridge_solved", { challenge: puzzle.id }); }) : holidayMode ? (() => { commitWith((s) => holidayWin(s)); }) : morningMode ? (() => { const n = structuredClone(saveRef.current); const g = morningClaim(n, undefined, dailyBaseId(puzzle)); commit(n); if (g) { setTimeout(() => setMorningGift(g), 1200); emit("morning_task_solved", { week: g.week, chest: g.chest, sticker: g.sticker?.id }); } }) : wonChallenge}
+        onBack={bridgeMode ? (() => { setBridgeMode(false); setPuzzle(null); setScreen("map"); const s = saveRef.current, loc = nextLocation(s); if (loc && ensureLearning(s).firstSteps === undefined && !s.learning?.attempts.some((a) => a.mode === "path")) setTimeout(() => arrive(loc), 0); }) : holidayMode ? (() => { setHolidayMode(false); setPuzzle(null); setScreen("map"); setFairOpen(true); }) : morningMode ? (() => { setMorningMode(false); setPuzzle(null); setScreen("map"); }) : (solved) => {
           if (solved && rewardPart) {
             setUpgradeReturn("reward");
             setScreen("upgrade");
@@ -793,6 +827,13 @@ export default function WorldApp({
     );
   return (
     <div className="gosha-world">
+      <Celebrate />
+      {botInvite && <div className="modal-scrim"><div className="world-dialog bot-invite">
+        <button className="mc-x" aria-label="Close" onClick={() => startFirstBot(false)}>×</button>
+        <img src={getCharacter(opponentIds[0])?.avatar || ""} alt="" className="bot-invite-pic" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+        <h2>Play with {getCharacter(opponentIds[0])?.name || "Pawnie"}!</h2>
+        <button className="world-button bot-invite-go" onClick={() => startFirstBot(true)}>▶ Let's play!</button>
+      </div></div>}
       {storageError && (
         <div className="storage-warning" role="alert">
           Your browser could not save progress. Free up space to keep your discoveries.

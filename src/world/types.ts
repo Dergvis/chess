@@ -95,6 +95,8 @@ export interface WorldSave {
     onboardingSeen?: boolean;
     /** 13.12: map tour waits for the first win (set after the experience survey). */
     tourAfterWin?: boolean;
+    botPending?: boolean; // pack 3: first easy game offered after the first checkmate
+    botDone?: boolean;
   };
   restartedAt?: number;
   miniGames?: import("./range/model").MiniGameSave;

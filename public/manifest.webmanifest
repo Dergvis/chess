@@ -1,0 +1,29 @@
+{
+ "name": "CHEZZIES",
+ "short_name": "CHEZZIES",
+ "description": "Chess adventure for kids",
+ "lang": "en",
+ "start_url": "/play/",
+ "scope": "/play/",
+ "display": "standalone",
+ "background_color": "#0c2029",
+ "theme_color": "#0c2029",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
