@@ -33,3 +33,8 @@
 /* #218 setup steps */.setup-steps{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}.setup-steps h3{font-size:17px;margin:0 0 4px}.setup-steps li p{margin:0}.setup-steps .setup-board{max-width:100%;margin:0 0 8px}.setup-board .new{box-shadow:inset 0 0 0 3px #f2b53a}.setup-steps li p{font-size:15px;line-height:1.4}@media(min-width:900px){.setup-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 .keep-playing{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:12px 0 4px;text-align:center;box-sizing:border-box}
+
+/* Audit 13.12: first-screen button + trust line (only on pages without a running measurement), move dots on page boards */
+.hero-go{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.cta-trust{margin:0;font-size:15px;font-weight:700;letter-spacing:.01em;color:var(--gold)}
+@media(max-width:600px){.hero-go{align-items:stretch}.hero-go .cta{min-height:56px;font-size:18px;justify-content:center;width:100%}.cta-trust{text-align:center;font-size:14px}}
+.example-square{position:relative}.example-square.dot::after{content:'';position:absolute;left:36%;top:36%;width:28%;height:28%;border-radius:50%;background:rgba(18,92,60,.55);box-shadow:0 0 0 2px rgba(255,255,255,.7);pointer-events:none}.example-square.dot:has(img)::after{left:8%;top:8%;width:84%;height:84%;background:none;box-shadow:inset 0 0 0 4px rgba(18,92,60,.75)}

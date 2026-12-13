@@ -2,7 +2,7 @@ import {Chess, type Square} from 'chess.js';
 import {track,recordVisit} from './analytics';
 import exercises from './quick-challenge.json';
 recordVisit();track(location.pathname==='/'?'homepage_view':'landing_view');
-document.querySelectorAll<HTMLAnchorElement>('a[href="/play/"]').forEach(a=>a.addEventListener('click',()=>track('play_click')));
+document.querySelectorAll<HTMLAnchorElement>('a[href^="/play/"],a[href^="/es/play/"]').forEach(a=>a.addEventListener('click',()=>track('play_click')));
 
 const boardElement=document.querySelector<HTMLDivElement>('#quick-board');
 if(boardElement){
@@ -33,13 +33,15 @@ document.querySelectorAll<HTMLElement>('.example-card[data-fen]').forEach(card=>
  const pieceNames:Record<string,string>={k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'};
  const sideName=position.turn()==='w'?'White':'Black';
  let selected:Square|null=null,solved=false,started=false;
+ // Audit 13.12: dots on the squares the selected piece can go to (a child sees where to tap).
+ const showDots=(from:Square)=>{for(const m of position.moves({square:from,verbose:true}))card.querySelector(`[data-square="${m.to}"]`)?.classList.add('dot');};
  squares.forEach(square=>square.addEventListener('click',()=>{
   if(solved)return;
   if(!started){track('puzzle_start');started=true;}
   const target=square.dataset.square as Square,piece=position.get(target);
-  if(!selected||piece?.color===position.turn()){if(piece?.color!==position.turn()){status!.textContent=sideName==='White'?'Tap a white piece to start.':'Tap a black piece to start.';return;}squares.forEach(item=>item.setAttribute('aria-pressed','false'));selected=target;square.setAttribute('aria-pressed','true');status!.textContent='Piece selected. Now tap the square where it should go.';return;}
+  if(!selected||piece?.color===position.turn()){if(piece?.color!==position.turn()){status!.textContent=sideName==='White'?'Tap a white piece to start.':'Tap a black piece to start.';return;}squares.forEach(item=>{item.setAttribute('aria-pressed','false');item.classList.remove('dot');});selected=target;square.setAttribute('aria-pressed','true');showDots(target);status!.textContent='Piece selected. Now tap the square where it should go.';return;}
   const from=selected;selected=null;
-  squares.forEach(item=>item.setAttribute('aria-pressed','false'));
+  squares.forEach(item=>{item.setAttribute('aria-pressed','false');item.classList.remove('dot');});
   let move;try{move=position.move({from,to:target,promotion:'q'});}catch{/* An illegal move remains on the initial board. */}
   if(!move){status!.textContent='That move is not allowed. Try a different square, or open the hint.';return;}
   if(from+target!==solution){position.undo();status!.textContent='That move is allowed, but it does not solve this challenge. Try again or open the hint.';return;}
@@ -48,7 +50,8 @@ document.querySelectorAll<HTMLElement>('.example-card[data-fen]').forEach(card=>
   if(image)square.replaceChildren(image);
   card.classList.add('solved');
   // Owner 07.12 (appux run 3093): after the child's own correct move, one button into the game (es only; not after «Ver la solución»).
-  if(document.documentElement.lang==='es'&&!card.querySelector('.keep-playing')){const go=document.createElement('a');go.className='cta keep-playing';go.href='/es/play/';go.textContent='Seguir jugando en el juego';go.onclick=()=>track('puzzle_keep_playing');status!.after(go);}
+  // Audit 13.12 (appcopy 3616 p.5, #510): both languages; ?puzzle= lets the game open the same task once branch 227 supports it (unknown params are ignored).
+  if(!card.querySelector('.keep-playing')){const es=document.documentElement.lang==='es',go=document.createElement('a');go.className='cta keep-playing';go.href=(es?'/es/play/':'/play/')+'?from=page&puzzle='+encodeURIComponent(card.dataset.puzzleId||'');go.textContent=es?'Jugar gratis: más retos':'Play free: more puzzles';go.onclick=()=>track('puzzle_keep_playing');status!.after(go);}
   track('puzzle_complete');
  }));
 });
