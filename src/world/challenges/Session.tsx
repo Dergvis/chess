@@ -499,7 +499,7 @@ export default function ChallengeSession({
     <p className="task-instruction">{status==='correct'?view.success:message||view.instruction}</p>
     {view.step&&status==='playing'&&<p className="task-step" role="status">{view.step}</p>}
     <div className="task-tools"><div className={'turn-banner turn-'+board.turn}>{chess.isCheckmate()?"Position finished · checkmate":(board.turn==='b'?"⚫ Black to move":"⚪ White to move")+(targetMode?" · just choose an answer":'')}</div>
-    {!(c.type==='MIXED'&&status!=='correct')&&<TacticDemo key={c.id+'-'+status} kind={view.demo} expanded={(c.chapter===1||status==='correct')&&!window.matchMedia('(max-width:767px), (max-width:960px) and (max-height:500px)').matches} resultFen={status==='correct'?board.fen:undefined}/>}</div>
+    {c.family!=='first-steps'&&!(c.type==='MIXED'&&status!=='correct')&&<TacticDemo key={c.id+'-'+status} kind={view.demo} expanded={(c.chapter===1||status==='correct')&&!window.matchMedia('(max-width:767px), (max-width:960px) and (max-height:500px)').matches} resultFen={status==='correct'?board.fen:undefined}/>}</div>
   </div>);
   const reveal = c.hidden && status === "correct";
   const panel = (
@@ -632,7 +632,7 @@ export default function ChallengeSession({
           </button>
         )}
         <PieceGuide initialOpen={false}/>
-        {!done.current && (
+        {!done.current && c.family!=='first-steps' && (
           <button
             className="lesson-back"
             disabled={videoBusy}

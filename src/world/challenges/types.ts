@@ -127,6 +127,8 @@ export interface LearningState {
   calibrated: boolean;
   experience?: "new" | "some" | "confident";
   calibrationIndex: number;
+  /** First steps ladder position (undefined = not started / not a newcomer). */
+  firstSteps?: number;
   globalSkillScore: number;
   recognitionScore: number;
   calculationDepth: number;

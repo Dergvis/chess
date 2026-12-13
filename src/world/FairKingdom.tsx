@@ -10,7 +10,7 @@ import { garage, affordable } from "./garage";
 
 const GLYPH: Record<string, string> = { N: "♞", Q: "♛", R: "♜", B: "♝", K: "♚" };
 
-export function HubButtons({ save, onMorning, onFair, onKingdom, onParent, onPolygon }: { save: WorldSave; onMorning: () => void; onFair: () => void; onKingdom: () => void; onParent: () => void; onPolygon: () => void }) {
+export function HubButtons({ save, onMorning, onFair, onKingdom, onParent, onPolygon, onHoliday }: { save: WorldSave; onHoliday?: () => void; onMorning: () => void; onFair: () => void; onKingdom: () => void; onParent: () => void; onPolygon: () => void }) {
   const gp = garage(save).parts, canBuy = affordable(save);
   const p = pet(save);
   const done = mstatus(save).doneToday;
@@ -24,6 +24,7 @@ export function HubButtons({ save, onMorning, onFair, onKingdom, onParent, onPol
   return (
     <nav className="map-dock" aria-label="Hero activities">
       <Item icon="task" label={done ? "Solved ✓" : "Daily puzzle"} onClick={onMorning} cls={done ? "is-done" : "is-hot"} badge={!done && <i className="dock-dot" />} />
+      {onHoliday && <Item icon="fair" label="Winter Fortress" onClick={onHoliday} cls="is-winter" badge={<i className="dock-snow">❄</i>} />}
       <Item icon="fair" label="Games" onClick={onFair} />
       <Item icon="polygon" label="Training" onClick={onPolygon} />
       <Item icon="garage" label="Garage" onClick={onKingdom} cls={canBuy ? "is-hot" : ""} badge={<i className="dock-coins"><Ico n="part" size="1.15em" />{gp}</i>} />

@@ -15,3 +15,10 @@ function InternationalGame(){
 createRoot(document.getElementById('root')!).render(<InternationalGame/>);
 
 if ('serviceWorker' in navigator) void navigator.serviceWorker.getRegistration('/').then(r=>r?.update()).catch(()=>{});
+
+// Pieces first (owner 13.12): board pieces load before the big world pictures.
+if (typeof window !== "undefined") {
+  for (const c of ["w", "b"]) for (const t of ["k", "q", "r", "b", "n", "p"]) {
+    const img = new Image(); (img as any).fetchPriority = "high"; img.src = `/assets/pieces/${c}-${t}.png`;
+  }
+}

@@ -523,7 +523,7 @@ export default function WorldApp({
             <button onClick={() => setScreen("game")}>Continue →</button>
           </div>
         )}
-        {!race && !fairOpen && !kingdomOpen && !parentOpen && !morningOpen && !morningGift && <HubButtons save={save} onMorning={() => { setMorningOpen(true); emit("morning_opened"); }} onFair={() => { setFairOpen(true); emit("fair_opened"); }} onKingdom={() => { setKingdomOpen(true); emit("garage_opened"); }} onParent={() => setParentOpen(true)} onPolygon={() => arrive("polygon")} />}
+        {!race && !fairOpen && !kingdomOpen && !parentOpen && !morningOpen && !morningGift && <HubButtons save={save} onHoliday={() => { const c = holidayPuzzle(saveRef.current); if (!c) { setFairOpen(true); return; } emit("fair_opened"); setHolidayMode(true); setPuzzle(c); setScreen("puzzle"); }} onMorning={() => { setMorningOpen(true); emit("morning_opened"); }} onFair={() => { setFairOpen(true); emit("fair_opened"); }} onKingdom={() => { setKingdomOpen(true); emit("garage_opened"); }} onParent={() => setParentOpen(true)} onPolygon={() => arrive("polygon")} />}
         {parentOpen && <ParentReport save={save} onClose={() => setParentOpen(false)} />}
         {fairOpen && <FairScreen save={save} commit={commitWith} onClose={() => setFairOpen(false)} onHoliday={() => { const c = holidayPuzzle(saveRef.current); if (!c) { setFairOpen(false); setKingdomOpen(true); return; } setFairOpen(false); setHolidayMode(true); setPuzzle(c); setScreen("puzzle"); }} />}
         {kingdomOpen && !race && <GarageScreen save={save} commit={commitWith} onClose={() => setKingdomOpen(false)} onRace={(w) => { setRace({ who: w, n: Date.now() }); emit("race_started", { who: w }); }} onFortress={() => setKingdomOpen(false)} />}

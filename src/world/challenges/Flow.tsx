@@ -5,7 +5,9 @@ import type { WorldSave } from "../types";
 import type { Attempt, Exercise } from "./types";
 import { ensureLearning, stageNames, stagePlaces } from "./model";
 import { selectExercise as adaptiveExercise } from "./selector";
-import { calibrationExercise, exercisePool } from "./catalog";
+import { calibrationExercise, exercisePool, firstStepsExercise, FIRST_STEPS_COUNT } from "./catalog";
+import { earn } from "../fair";
+import { Ico } from "../Ico";
 import { recordAttempt } from "./progress";
 import ChallengeSession from "./Session";
 import TeachingExample from "./Example";
@@ -134,7 +136,12 @@ export default function LearningFlow({
         : state;
     return adaptiveExercise(training, topic, kind);
   }
-  const [gateIntro,setGateIntro]=useState(mode==='path');
+  const fsStart = ensureLearning(save).firstSteps ?? (ensureLearning(save).experience === "new" && !ensureLearning(save).attempts.some((a) => a.mode === "path") ? 0 : FIRST_STEPS_COUNT);
+  const [fsIndex, setFsIndex] = useState(mode === "path" ? fsStart : FIRST_STEPS_COUNT);
+  const inFirstSteps = fsIndex < FIRST_STEPS_COUNT;
+  const [fsIntro, setFsIntro] = useState(inFirstSteps && fsIndex === 0);
+  const [fsReward, setFsReward] = useState(false);
+  const [gateIntro,setGateIntro]=useState(mode==='path' && !inFirstSteps);
   useEffect(()=>{if(!gateIntro)return;const timer=setTimeout(()=>setGateIntro(false),1500);return()=>clearTimeout(timer);},[gateIntro]);
   const [guardianEntered, setGuardianEntered] = useState(false);
   const stageEvent = useRef(false);
@@ -147,12 +154,14 @@ export default function LearningFlow({
   const [run, setRun] = useState(0),
     [context, setContext] = useState<Attempt["mode"]>(mode);
   const [example, setExample] = useState(
-    mode === "path" &&
+    mode === "path" && !inFirstSteps &&
       l.paths[skill]?.chapter === 1 &&
       !l.attempts.some((a) => a.mode === "path" && a.skill === skill)
   );
   const [active, setActive] = useState<Exercise | null>(() =>
-    mode === "calibration"
+    inFirstSteps
+      ? firstStepsExercise(fsIndex)
+      : mode === "calibration"
       ? calibrationExercise(l)
       : mode === "mixed" && !mistyUnlocked(save)
       ? null
@@ -229,6 +238,23 @@ export default function LearningFlow({
         ))}
       </main>
     );
+  if (fsIntro)
+    return (
+      <main className="activity-shell first-steps-intro">
+        <div className="fs-rook" aria-hidden="true">♜</div>
+        <h1>Catch the rook!</h1>
+        <button className="world-button fs-go" onClick={() => setFsIntro(false)}>▶ Let's go!</button>
+      </main>
+    );
+  if (fsReward)
+    return (
+      <main className="activity-shell first-steps-reward">
+        <div className="pet-icon"><Ico n="pet-1" size={120} /></div>
+        <h1>Your dragon hatched!</h1>
+        <p>Tomorrow there is a new puzzle by the campfire.</p>
+        <button className="world-button fs-go" onClick={() => setFsReward(false)}>▶ Let's go!</button>
+      </main>
+    );
   if(gateIntro)return <main className="activity-shell gate-brief"><h1>Fortress gates: {gateDurability(save,skill)}%</h1><p>Solve the challenges to prepare your strike.</p><progress max={100} value={gateDurability(save,skill)}/></main>;
   if (example && context === "path")
     return (
@@ -262,6 +288,22 @@ export default function LearningFlow({
     onSave(next);
   }
   function next() {
+    if (c.family === "first-steps") {
+      const n = fsIndex + (result?.correct ? 1 : 0);
+      const s = update((s) => {
+        const st = ensureLearning(s);
+        st.firstSteps = n;
+        // Reward after the 3rd solved step: the dragon hatches (3 points), no timers, nothing taken away.
+        if (n === 3 && fsIndex === 2) earn(s, 0, 3);
+      });
+      if (n === 3 && fsIndex === 2) { setFsReward(true); emit("first_reward", { step: n }); }
+      setFsIndex(n);
+      setActive(n < FIRST_STEPS_COUNT ? firstStepsExercise(n) : selectExercise(ensureLearning(s), skill, "path"));
+      if (n >= FIRST_STEPS_COUNT) emit("first_steps_done", {});
+      setResult(null);
+      setRun((k) => k + 1);
+      return;
+    }
     if (c.type === "BOSS" && result && !result.correct) {
       setResult(null);
       setRun((n) => n + 1);

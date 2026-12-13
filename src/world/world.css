@@ -3509,3 +3509,15 @@
 .hero-line img{width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;background:#ffe9b0;flex:none;border:2px solid #ffd23f}
 .hero-line b{background:#fff;color:#18303d;border-radius:18px;padding:9px 14px;font-size:20px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (prefers-reduced-motion:reduce){.square-container.lesson-hinted,.square-container.lesson-candidate{animation:none}}
+
+/* First 60 seconds, part 2 (owner 13.12) */
+.first-steps-intro,.first-steps-reward{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:70vh;text-align:center}
+.first-steps-intro .fs-rook{font-size:120px;line-height:1;animation:fsBob 1.4s ease-in-out infinite}
+.first-steps-intro h1,.first-steps-reward h1{font-size:34px;margin:0}
+.first-steps-reward p{font-size:20px;max-width:320px;margin:0}
+.fs-go{min-width:220px;min-height:64px;font-size:24px;border-radius:32px}
+@keyframes fsBob{50%{transform:translateY(-8px)}}
+/* "My turn to try" always on screen on phones (360/390 px) */
+@media (max-width:600px){.teaching-example .lesson-panel>.world-button{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:50;min-height:56px;font-size:20px}.teaching-example{padding-bottom:90px}}
+.map-dock .dock-snow{position:absolute;top:-4px;right:-4px;font-style:normal;font-size:18px;background:#e8f4ff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+@media (max-width:420px){.map-dock .dock-label{font-size:10px}}

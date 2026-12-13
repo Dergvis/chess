@@ -1737,5 +1737,17 @@
  "Catch the rook!": "¡Atrapa la torre!",
  "Catch the black rook!": "¡Atrapa la torre negra!",
  "Let's go!": "¡Vamos!",
- "Tomorrow there is a new puzzle by the campfire.": "Mañana hay un reto nuevo junto a la fogata."
+ "Tomorrow there is a new puzzle by the campfire.": "Mañana hay un reto nuevo junto a la fogata.",
+ "The rook goes straight. Catch the knight!": "La torre va recta. ¡Atrapa el caballo!",
+ "The bishop goes on a slant. Catch the pawn!": "El alfil va en diagonal. ¡Atrapa el peón!",
+ "The queen goes far. Catch the rook!": "La dama llega lejos. ¡Atrapa la torre!",
+ "The knight jumps like an L. Catch the bishop!": "El caballo salta en L. ¡Atrapa el alfil!",
+ "The pawn takes on a slant. Catch the knight!": "El peón captura en diagonal. ¡Atrapa el caballo!",
+ "The king steps one square. Catch the knight!": "El rey da un paso. ¡Atrapa el caballo!",
+ "Catch the queen with the rook!": "¡Atrapa la dama con la torre!",
+ "Catch the rook with the bishop!": "¡Atrapa la torre con el alfil!",
+ "Catch the queen with the knight!": "¡Atrapa la dama con el caballo!",
+ "Catch the bishop with the queen!": "¡Atrapa el alfil con la dama!",
+ "Your dragon hatched!": "¡Tu dragón salió del huevo!",
+ "▶ Let's go!": "▶ ¡Vamos!"
 }
