@@ -5,7 +5,8 @@ import type { WorldSave } from "../types";
 import type { Attempt, Exercise } from "./types";
 import { ensureLearning, stageNames, stagePlaces } from "./model";
 import { selectExercise as adaptiveExercise } from "./selector";
-import { calibrationExercise, exercisePool, firstStepsExercise, FIRST_STEPS_COUNT } from "./catalog";
+import { calibrationExercise, exercisePool, firstStepsExercise, firstMateExercise, FIRST_STEPS_COUNT } from "./catalog";
+import { morning, stickers } from "../morning";
 import { earn } from "../fair";
 import { Ico } from "../Ico";
 import { recordAttempt } from "./progress";
@@ -141,6 +142,7 @@ export default function LearningFlow({
   const inFirstSteps = fsIndex < FIRST_STEPS_COUNT;
   const [fsIntro, setFsIntro] = useState(inFirstSteps && fsIndex === 0);
   const [fsReward, setFsReward] = useState(false);
+  const [fsSticker, setFsSticker] = useState<{ img: string; name: string } | null>(null);
   const [gateIntro,setGateIntro]=useState(mode==='path' && !inFirstSteps);
   useEffect(()=>{if(!gateIntro)return;const timer=setTimeout(()=>setGateIntro(false),1500);return()=>clearTimeout(timer);},[gateIntro]);
   const [guardianEntered, setGuardianEntered] = useState(false);
@@ -249,7 +251,8 @@ export default function LearningFlow({
   if (fsReward)
     return (
       <main className="activity-shell first-steps-reward">
-        <div className="pet-icon"><Ico n="pet-1" size={120} /></div>
+        <div className="fs-gifts"><div className="pet-icon"><Ico n="pet-1" size={120} /></div>{fsSticker && <img className="fs-sticker" src={fsSticker.img} alt={fsSticker.name} width={96} height={96} />}</div>
+        {fsSticker && <p className="fs-sticker-name">New sticker: {fsSticker.name}</p>}
         <h1>Your dragon hatched!</h1>
         <p>Tomorrow there is a new puzzle by the campfire.</p>
         <button className="world-button fs-go" onClick={() => setFsReward(false)}>▶ Let's go!</button>
@@ -294,11 +297,17 @@ export default function LearningFlow({
         const st = ensureLearning(s);
         st.firstSteps = n;
         // Reward after the 3rd solved step: the dragon hatches (3 points), no timers, nothing taken away.
-        if (n === 3 && fsIndex === 2) earn(s, 0, 3);
+        if (n === 3 && fsIndex === 2) {
+          earn(s, 0, 3);
+          const m = morning(s), st = stickers.find((x) => !m.stickers.includes(x.id));
+          if (st) { m.stickers.push(st.id); setFsSticker(st); }
+        }
       });
       if (n === 3 && fsIndex === 2) { setFsReward(true); emit("first_reward", { step: n }); }
       setFsIndex(n);
-      setActive(n < FIRST_STEPS_COUNT ? firstStepsExercise(n) : selectExercise(ensureLearning(s), skill, "path"));
+      // After first steps: a plain mate-in-1 move (no "is it already mate?" question), owner plan 13.12.
+      const mate1 = skill === "mate" ? firstMateExercise() : undefined;
+      setActive(n < FIRST_STEPS_COUNT ? firstStepsExercise(n) : mate1 || selectExercise(ensureLearning(s), skill, "path"));
       if (n >= FIRST_STEPS_COUNT) emit("first_steps_done", {});
       setResult(null);
       setRun((k) => k + 1);

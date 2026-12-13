@@ -3521,3 +3521,4 @@
 @media (max-width:600px){.teaching-example .lesson-panel>.world-button{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:50;min-height:56px;font-size:20px}.teaching-example{padding-bottom:90px}}
 .map-dock .dock-snow{position:absolute;top:-4px;right:-4px;font-style:normal;font-size:18px;background:#e8f4ff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
 @media (max-width:420px){.map-dock .dock-label{font-size:10px}}
+.fs-gifts{display:flex;align-items:center;gap:16px}.fs-sticker{width:96px;height:96px;object-fit:contain;transform:rotate(-8deg);filter:drop-shadow(0 4px 8px #0006)}.fs-sticker-name{font-size:16px!important;opacity:.85}

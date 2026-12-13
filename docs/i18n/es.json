@@ -1749,5 +1749,9 @@
  "Catch the queen with the knight!": "¡Atrapa la dama con el caballo!",
  "Catch the bishop with the queen!": "¡Atrapa el alfil con la dama!",
  "Your dragon hatched!": "¡Tu dragón salió del huevo!",
- "▶ Let's go!": "▶ ¡Vamos!"
+ "▶ Let's go!": "▶ ¡Vamos!",
+ "Checkmate in one move!": "¡Jaque mate en una jugada!",
+ "The king has no safe square. Checkmate!": "El rey no tiene casilla segura. ¡Jaque mate!",
+ "New sticker: ": "Nueva pegatina: ",
+ "New sticker:": "Nueva pegatina:"
 }

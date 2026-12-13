@@ -144,3 +144,10 @@ export function firstStepsExercise(i: number): Exercise {
     tags: ["free-capture"],
   };
 }
+// First mate after first steps (owner 13.12): white rook a1-a8, kings g6/g8. chess.js: a1a8 is the only mate.
+export function firstMateExercise(): Exercise {
+  return { id: "first-mate-1", family: "first-mate", skill: "mate", type: "MOVE", difficulty: 1, chapter: 1,
+    fen: "6k1/8/6K1/8/8/8/8/R7 w - - 0 1", player: "w", solutions: ["a1a8"],
+    prompt: "Checkmate in one move!", explanation: "The king has no safe square. Checkmate!",
+    goal: { kind: "move" }, tags: ["mate-in-1"] };
+}
