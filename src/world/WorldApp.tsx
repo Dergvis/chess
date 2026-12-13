@@ -548,6 +548,7 @@ export default function WorldApp({
           onParent={()=>{if(ACCOUNTS_ENABLED&&isGuest){onRegister?.();return;}if(premiumGate("parent")){emit("parent_progress_viewed");setParent(true);}}}
           onTraining={topic=>train(topic)}
           onTourDone={() => {
+            tourNowRef.current = false;
             const n = structuredClone(saveRef.current);
             ensureLearning(n);
             n.journey!.onboardingSeen = true;
