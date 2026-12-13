@@ -52,6 +52,7 @@ CHEZZIES (also written CHEZZIES Chess) is a chess adventure game for young begin
 - [Chess Strategy for Kids](https://chezzies.app/chess-strategy-for-kids/): Strategy is a plan for the whole game. Kids need five simple ideas, not memorized moves.
 - [Chess for 6-Year-Olds](https://chezzies.app/chess-for-6-year-olds/): Yes. Six is a good age: with 10-minute lessons, a child can meet every piece in a week.
 - [How to Start Learning Chess as an Adult](https://chezzies.app/how-to-learn-chess-as-an-adult/): Start with the rules, then checkmate patterns and short games: 15 minutes a day for four weeks is a good start.
+- [A 20-minute chess lesson for your class or club](https://chezzies.app/for-teachers/): Print one page and teach checkmate in 20 minutes, with no preparation: a chess lesson for kids. Tablets are optional.
 
 ## Español
 
@@ -96,3 +97,4 @@ CHEZZIES (also written CHEZZIES Chess) is a chess adventure game for young begin
 - [Aprender ajedrez desde cero](https://chezzies.app/es/aprender-ajedrez-desde-cero/): Para aprender ajedrez desde cero sigue 7 pasos: tablero, piezas, capturas, jaque, jaque mate, reglas especiales y partidas.
 - [Jaque mate en pocas jugadas](https://chezzies.app/es/jaque-mate-en-pocas-jugadas/): El jaque mate más rápido es el del loco: las negras ganan en 2 jugadas.
 - [Ajedrez educativo](https://chezzies.app/es/ajedrez-educativo/): El ajedrez educativo usa partidas y retos cortos para que los niños practiquen atención, reglas y paciencia.
+- [Una clase de ajedrez de 20 minutos para tu grupo o club](https://chezzies.app/es/para-profesores/): Imprime una hoja y enseña el jaque mate en 20 minutos: una clase de ajedrez para niños. Las tabletas son opcionales.

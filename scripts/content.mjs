@@ -66,7 +66,7 @@ export const pages=[
 ],links:['learn-chess-for-kids','online-chess-for-kids']}
 ];
 
-pages.push(...guidePages,...batch1En,...batch3En,...(process.env.TEACHERS?teachersEn:[]));  // #518 held until reader_test + applaw pass
+pages.push(...guidePages,...batch1En,...batch3En,...teachersEn);  // #518 live 13.12 (reader+applaw 3665)
 
 // IDs refer to reviewed, playable positions in the production challenge catalogue.
 export const puzzleExamples=[

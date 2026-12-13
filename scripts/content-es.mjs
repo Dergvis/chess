@@ -103,6 +103,6 @@ export const keyFacts=[
   ['Idioma','Español (también disponible en inglés).']
 ];
 
-pages.push(...preschoolPages,...piezasPages,...batch1Es,...batch2Es,...(process.env.TEACHERS?teachersEs:[]));
+pages.push(...preschoolPages,...piezasPages,...batch1Es,...batch2Es,...teachersEs);
 // 10.12.2026: bloques propios para las 10 páginas «rastreadas, no indexadas» — antes del último bloque «¿Dónde…?».
 for(const p of pages){const x=esUnique[p.slug];if(x)p.sections.splice(p.sections.length-1,0,...x);}
