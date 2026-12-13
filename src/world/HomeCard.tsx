@@ -12,7 +12,15 @@ export function todaySummary(save: WorldSave, now = new Date()) {
   const today = all.filter((a) => a.at >= start);
   const before = new Set(all.filter((a) => a.at < start).map(ruleOf));
   const fresh = today.map(ruleOf).filter((r, i, x) => !before.has(r) && x.indexOf(r) === i);
-  return { solved: today.length, rule: fresh[fresh.length - 1] || "" };
+  // Puzzles outside the learning path (bridge, daily, map challenges) are counted from the local event log.
+  const ids = new Set(today.map((a) => a.challengeId));
+  try {
+    for (const e of JSON.parse(localStorage.getItem("gosha-world-events-v1") || "[]")) {
+      if (!["puzzle_solved", "challenge_completed", "morning_task_solved", "bridge_solved"].includes(e?.eventName) || Date.parse(e.timestamp) < start) continue;
+      const m = e.metadata || {}; ids.add(String(m.id || m.challenge || m.challengeId || e.id).replace(/^daily-\d{4}-\d{2}-\d{2}-/, ""));
+    }
+  } catch { /* storage off */ }
+  return { solved: Math.max(today.length, ids.size), rule: fresh[fresh.length - 1] || "" };
 }
 
 let deferred: any = null;
