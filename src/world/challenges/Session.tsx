@@ -1,3 +1,4 @@
+import { SpeakButton } from "../Joy";
 import {taskPresentation} from './presentation';
 import TacticDemo from './TacticDemo';
 import './taskUX.css';
@@ -495,7 +496,7 @@ export default function ChallengeSession({
   const header=(<div className="training-task-header lesson-panel">
     <span className="lesson-number">{caption||"CHESS CHALLENGE"}</span>
     <h1>{status==='correct'?(chess.isCheckmate()?"Checkmate!":"You did it!"):status==='retry'&&!autoRetry.current?"Nearly! "+view.title:view.title}</h1>
-    {(status==='correct'||heroLine)&&<div className="hero-line" role="status">{portrait&&<img src={portrait} alt="" />}<b>{status==='correct'?(chess.isCheckmate()?"You did it! Checkmate!":"You did it!"):heroLine}</b></div>}
+    {(status==='correct'||heroLine)&&<div className="hero-line" role="status">{portrait&&<img src={portrait} alt="" />}<b>{status==='correct'?(chess.isCheckmate()?"You did it! Checkmate!":"You did it!"):heroLine}</b><SpeakButton line={status==='correct'?(chess.isCheckmate()?"You did it! Checkmate!":"You did it!"):heroLine} auto={status!=='correct'&&errors.current.filter((e) => /^[a-h][1-8][a-h][1-8]/.test(e)).length>=2}/></div>}
     <p className="task-instruction">{status==='correct'?view.success:message||view.instruction}</p>
     {view.step&&status==='playing'&&<p className="task-step" role="status">{view.step}</p>}
     <div className="task-tools"><div className={'turn-banner turn-'+board.turn}>{chess.isCheckmate()?"Position finished · checkmate":(board.turn==='b'?"⚫ Black to move":"⚪ White to move")+(targetMode?" · just choose an answer":'')}</div>

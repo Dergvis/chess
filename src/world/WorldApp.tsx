@@ -58,6 +58,7 @@ import {
 } from "./progress";
 import { engineRequest } from "./engineClient";
 import { emit } from "./events";
+import { Celebrate } from "./Joy";
 import { BRIDGE, bridgePuzzle, clearBridge } from "./bridge";
 import type {
   Analysis,
@@ -810,6 +811,7 @@ export default function WorldApp({
     );
   return (
     <div className="gosha-world">
+      <Celebrate />
       {storageError && (
         <div className="storage-warning" role="alert">
           Your browser could not save progress. Free up space to keep your discoveries.
