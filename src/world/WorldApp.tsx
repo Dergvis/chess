@@ -58,6 +58,7 @@ import {
 } from "./progress";
 import { engineRequest } from "./engineClient";
 import { emit } from "./events";
+import { BRIDGE, bridgePuzzle, clearBridge } from "./bridge";
 import type {
   Analysis,
   Challenge,
@@ -141,6 +142,7 @@ export default function WorldApp({
   const learning = ensureLearning(save);
   const [chapterNotice,setChapterNotice]=useState(false);
   const [feedback,setFeedback]=useState(false);
+  const [bridgeMode,setBridgeMode]=useState(false);
   const finishedGames=save.games.filter(g=>g.reason!=='in-progress').length;
   useEffect(()=>{if(!loaded||screen!=="map"||feedback||chapterNotice||savePrompt||paywall||parentGate||parent||training||!feedbackDue(finishedGames))return;const t=setTimeout(()=>{setFeedback(true);trackGameEvent("feedback_shown");},1200);return()=>clearTimeout(t);},[loaded,screen,finishedGames,feedback,chapterNotice,savePrompt,paywall,parentGate,parent,training]);
   useEffect(()=>{trackScreen(screen);},[screen]);
@@ -398,7 +400,22 @@ export default function WorldApp({
         initialChoose || !s.player.selectedCharacter ? "choose" : "map"
       );
       // 13.12 (№512): a returning hero opens straight onto today's puzzle by the campfire.
-      if (!initialChoose && s.player.selectedCharacter && s.journey?.worldSeen && !morningStatus(s).doneToday) setMorningOpen(true);
+      if (!initialChoose && s.player.selectedCharacter && s.journey?.worldSeen && !morningStatus(s).doneToday && !BRIDGE.p && !BRIDGE.hero) setMorningOpen(true);
+      // Pack 3 (owner 13.12): ?p=<id> opens that puzzle at once, ?hero= picks the hero; no opening screen, no hero picker.
+      if (BRIDGE.p || BRIDGE.hero) {
+        const fresh = !s.player.selectedCharacter;
+        if (fresh || (BRIDGE.hero && s.player.selectedCharacter !== BRIDGE.hero)) {
+          s = selectCharacter(s, (BRIDGE.hero || s.player.selectedCharacter || "inventor") as HeroId);
+          if (fresh) { const l = ensureLearning(s); seedExperience(l, "new"); l.calibrated = true; s.journey!.onboardingSeen = true; s.journey!.worldSeen = true; }
+          persistWorld(s); saveRef.current = s; setSave(s);
+          onSelectHero?.(s.player.selectedCharacter as HeroId);
+        }
+        const c = bridgePuzzle(BRIDGE.p);
+        emit("bridge_opened", { puzzle: BRIDGE.p || "-", known: !!c, hero: BRIDGE.hero || "-" });
+        if (c) { setBridgeMode(true); setPuzzle(c); emit("challenge_started", { challenge: c.id, skill: c.skill }); setScreen("puzzle"); }
+        else { setScreen("map"); const loc = nextLocation(s); if (fresh && loc) setTimeout(() => arrive(loc), 0); }
+        clearBridge();
+      }
       setLoaded(true);
     });
     return () => {
@@ -610,8 +627,8 @@ export default function WorldApp({
         puzzle={puzzle}
         save={save}
         backLabel={morningMode ? "Back to the campfire" : holidayMode ? "To the Fair" : undefined}
-        onComplete={holidayMode ? (() => { commitWith((s) => holidayWin(s)); }) : morningMode ? (() => { const n = structuredClone(saveRef.current); const g = morningClaim(n, undefined, dailyBaseId(puzzle)); commit(n); if (g) { setTimeout(() => setMorningGift(g), 1200); emit("morning_task_solved", { week: g.week, chest: g.chest, sticker: g.sticker?.id }); } }) : wonChallenge}
-        onBack={holidayMode ? (() => { setHolidayMode(false); setPuzzle(null); setScreen("map"); setFairOpen(true); }) : morningMode ? (() => { setMorningMode(false); setPuzzle(null); setScreen("map"); }) : (solved) => {
+        onComplete={bridgeMode ? (() => { emit("bridge_solved", { challenge: puzzle.id }); }) : holidayMode ? (() => { commitWith((s) => holidayWin(s)); }) : morningMode ? (() => { const n = structuredClone(saveRef.current); const g = morningClaim(n, undefined, dailyBaseId(puzzle)); commit(n); if (g) { setTimeout(() => setMorningGift(g), 1200); emit("morning_task_solved", { week: g.week, chest: g.chest, sticker: g.sticker?.id }); } }) : wonChallenge}
+        onBack={bridgeMode ? (() => { setBridgeMode(false); setPuzzle(null); setScreen("map"); const s = saveRef.current, loc = nextLocation(s); if (loc && ensureLearning(s).firstSteps === undefined && !s.learning?.attempts.some((a) => a.mode === "path")) setTimeout(() => arrive(loc), 0); }) : holidayMode ? (() => { setHolidayMode(false); setPuzzle(null); setScreen("map"); setFairOpen(true); }) : morningMode ? (() => { setMorningMode(false); setPuzzle(null); setScreen("map"); }) : (solved) => {
           if (solved && rewardPart) {
             setUpgradeReturn("reward");
             setScreen("upgrade");
