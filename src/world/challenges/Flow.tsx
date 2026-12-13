@@ -142,6 +142,7 @@ export default function LearningFlow({
   const inFirstSteps = fsIndex < FIRST_STEPS_COUNT;
   const [fsIntro, setFsIntro] = useState(inFirstSteps && fsIndex === 0);
   const [fsReward, setFsReward] = useState(false);
+  const [fsSurvey, setFsSurvey] = useState(false);
   const [fsSticker, setFsSticker] = useState<{ img: string; name: string } | null>(null);
   const [gateIntro,setGateIntro]=useState(mode==='path' && !inFirstSteps);
   useEffect(()=>{if(!gateIntro)return;const timer=setTimeout(()=>setGateIntro(false),1500);return()=>clearTimeout(timer);},[gateIntro]);
@@ -255,7 +256,23 @@ export default function LearningFlow({
         {fsSticker && <p className="fs-sticker-name">New sticker: {fsSticker.name}</p>}
         <h1>Your dragon hatched!</h1>
         <p>Tomorrow there is a new puzzle by the campfire.</p>
-        <button className="world-button fs-go" onClick={() => setFsReward(false)}>▶ Let's go!</button>
+        <button className="world-button fs-go" onClick={() => { setFsReward(false); setFsSurvey(true); }}>▶ Let's go!</button>
+      </main>
+    );
+  // Survey after the first wins, not before (owner 13.12).
+  if (fsSurvey)
+    return (
+      <main className="activity-shell calibration-intro first-steps-survey">
+        <h1>Have you played chess before?</h1>
+        {([["new", "🌱 Just starting"], ["some", "♟ I know a little"], ["confident", "🔥 I play confidently"]] as const).map(([id, title]) => (
+          <button className="world-button" key={id} onClick={() => {
+            update((s) => { const st = ensureLearning(s); seedExperience(st, id); st.calibrated = true;
+              st.globalSkillScore = id === "new" ? 20 : id === "some" ? 40 : 80;
+              Object.values(st.skills).forEach((m) => (m.difficulty = id === "new" ? 1 : id === "some" ? 2 : 4)); });
+            emit("experience_selected", { experience: id, after: "first_reward" });
+            setFsSurvey(false);
+          }}>{title}</button>
+        ))}
       </main>
     );
   if(gateIntro)return <main className="activity-shell gate-brief"><h1>Fortress gates: {gateDurability(save,skill)}%</h1><p>Solve the challenges to prepare your strike.</p><progress max={100} value={gateDurability(save,skill)}/></main>;
