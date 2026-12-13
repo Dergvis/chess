@@ -13,7 +13,7 @@ const preview=process.env.VERCEL_ENV==='preview';
 // Per-language settings. English keeps its original URLs; Spanish lives under /es/.
 const LOCALES={
  en:{lang:'en',root:'/',game:'/play/',content:EN,homepage:homeEn,puzzles:puzzleSets,
-  t:{start:'START ADVENTURE',trust:'Ages 3+ · Free · No sign-up · No ads',homeAria:'CHEZZIES home',nav:[['Play','/play/'],['World','/#world'],['Parents','/parents/'],['About','/#about']],navLabel:'Main navigation',
+  t:{start:'START ADVENTURE',trust:'Ages 3+ · Free · No sign-up to play · No ads',homeAria:'CHEZZIES home',nav:[['Play','/play/'],['World','/#world'],['Parents','/parents/'],['About','/#about']],navLabel:'Main navigation',
    tagline:'A little courage. A clever move. A whole new world.',exploreLabel:'Explore CHEZZIES',footerSmall:'Free to play in your browser.',
    facts:'CHEZZIES at a glance',skip:'Skip to content',eyebrow:'EXPLORE THE CHEZZIES WORLD',keep:'Keep exploring',breadcrumb:'Breadcrumb',
    heroAlt:'CHEZZIES chess adventure world with castles, bridges and waterfalls',switchLabel:'Español',switchHint:'Ver esta página en español',
@@ -21,7 +21,7 @@ const LOCALES={
    playTitle:'Play CHEZZIES — Free Online Chess Game for Kids',playIntro:'Play CHEZZIES, a free online chess adventure for kids. Explore a fantasy map, practise chess challenges and play against computer opponents in your browser.',
    playBody:'<div id="root"><h1>Play CHEZZIES</h1><p>A free online chess adventure for kids is loading. Explore the map, solve challenges and play against computer opponents.</p></div><noscript>Enable JavaScript to play CHEZZIES. <a href="/how-to-play-chess-for-kids/">Read the beginner guide</a>.</noscript>'}},
  es:{lang:'es',root:'/es/',game:'/es/play/',content:ES,homepage:homeEs,puzzles:puzzleSetsEs,
-  t:{start:'EMPIEZA LA AVENTURA',trust:'Desde 3 años · Gratis · Sin registro · Sin anuncios',homeAria:'Inicio de CHEZZIES',nav:[['Jugar','/es/play/'],['Mundo','/es/#world'],['Familias','/es/padres/'],['Acerca de','/es/#about']],navLabel:'Navegación principal',
+  t:{start:'EMPIEZA LA AVENTURA',trust:'Desde 3 años · Gratis · Juega sin registro · Sin anuncios',homeAria:'Inicio de CHEZZIES',nav:[['Jugar','/es/play/'],['Mundo','/es/#world'],['Familias','/es/padres/'],['Acerca de','/es/#about']],navLabel:'Navegación principal',
    tagline:'Un poco de valor. Una jugada ingeniosa. Un mundo nuevo.',exploreLabel:'Explora CHEZZIES',footerSmall:'Gratis en tu navegador.',
    facts:'CHEZZIES en resumen',skip:'Ir al contenido',eyebrow:'EXPLORA EL MUNDO DE CHEZZIES',keep:'Sigue explorando',breadcrumb:'Ruta de navegación',
    heroAlt:'El mundo de aventuras de ajedrez de CHEZZIES con castillos, puentes y cascadas',switchLabel:'English',switchHint:'View this page in English',
