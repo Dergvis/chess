@@ -38,3 +38,12 @@
 .hero-go{display:flex;flex-direction:column;align-items:flex-start;gap:10px}.cta-trust{margin:0;font-size:15px;font-weight:700;letter-spacing:.01em;color:var(--gold)}
 @media(max-width:600px){.hero-go{align-items:stretch}.hero-go .cta{min-height:56px;font-size:18px;justify-content:center;width:100%}.cta-trust{text-align:center;font-size:14px}}
 .example-square{position:relative}.example-square.dot::after{content:'';position:absolute;left:36%;top:36%;width:28%;height:28%;border-radius:50%;background:rgba(18,92,60,.55);box-shadow:0 0 0 2px rgba(255,255,255,.7);pointer-events:none}.example-square.dot:has(img)::after{left:8%;top:8%;width:84%;height:84%;background:none;box-shadow:inset 0 0 0 4px rgba(18,92,60,.75)}
+
+/* pack3 13.12: hero buttons on homepage + parent promise */
+.hero-play{display:inline-flex;align-items:center;gap:.4em;min-height:48px;margin-top:.6rem;padding:.6rem 1.1rem;border-radius:999px;background:#ffcf4a;color:#1b1430;font-weight:800;text-decoration:none}
+.hero-play-row{display:flex;flex-wrap:wrap;gap:.5rem}
+.hero-promise{display:block;margin-top:.35rem;font-size:.95rem;opacity:.95}
+.ws-steps{margin:0 0 12px;padding-left:20px}.ws-steps li{margin:4px 0}.ws-ans{font-size:13px!important;margin-top:10px}
+@media print{.ws-lesson .ws-grid4{grid-template-columns:repeat(4,1fr);gap:3mm}.ws-lesson .ws-board{max-width:42mm}.ws-lesson{break-after:auto}}
+.ws-print{margin:0 0 12px;border:0;cursor:pointer;font:inherit}@media print{.ws-print{display:none!important}}
+.hero-promise{text-shadow:0 1px 3px #000,0 0 8px #000}

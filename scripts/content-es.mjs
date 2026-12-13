@@ -2,6 +2,7 @@ import {preschoolPages,piezasPages,piezasGuia} from './guides-es.mjs';
 import {esUnique} from './es-unique-20261210.mjs';
 import {batch1Es} from './batch1-es.mjs';
 import {batch2Es} from './batch2-es.mjs';
+import {teachersEs} from './teachers.mjs';
 export {piezasGuia};
 export {preschoolTable} from './guides-es.mjs';
 // Spanish (neutral Latin American, "tú") site content. Each page names its English twin for hreflang.
@@ -16,7 +17,7 @@ export const pages=[
 ['¿CHEZZIES es gratis?','Sí. La versión internacional es gratis. No hay suscripciones ni compras dentro del juego. Algunas zonas se abren a medida que avanzas en la aventura, no pagando.'],
 ['¿Retos cortos o partidas completas: qué conviene primero?','Primero, los retos cortos. Un reto pide una sola idea, como dar jaque mate en una jugada o salvar una pieza, y se resuelve en uno o dos minutos. Así el niño gana confianza y aprende a mirar todo el tablero. Las partidas completas son largas y piden recordar muchas cosas a la vez. Cuando tu hijo ya resuelve retos sin ayuda, prueba una partida en la Arena contra el rival más fácil.']
 ],links:['ajedrez-online-para-ninos','problemas-de-ajedrez-para-ninos']},
-{slug:'ajedrez-online-para-ninos',en:'online-chess-for-kids',title:'Ajedrez online para niños gratis | CHEZZIES',h1:'Ajedrez online para niños',intro:'CHEZZIES es una aventura de ajedrez gratis para niños que se juega en el navegador. Elige un héroe, resuelve retos cortos y enfrenta a rivales de computadora en la Arena.',sections:[
+{slug:'ajedrez-online-para-ninos',en:'online-chess-for-kids',miniPuzzle:['checkmate',0],tryTitle:'Pruébalo ahora: jaque mate en una jugada',keep:'Jugar gratis: más retos',title:'Ajedrez online para niños gratis | CHEZZIES',h1:'Ajedrez online para niños',intro:'CHEZZIES es una aventura de ajedrez gratis para niños que se juega en el navegador. Elige un héroe, resuelve retos cortos y enfrenta a rivales de computadora en la Arena.',sections:[
 ['¿Es gratis CHEZZIES?','Sí. La versión internacional no tiene pagos, suscripciones ni límites pagados. Las zonas bloqueadas dependen del progreso en la aventura o de contenido que aún no está disponible, no de una compra. No hace falta descargar nada: funciona en el navegador.'],
 ['¿Hay anuncios o chat con desconocidos?','No hay anuncios. Los rivales de la Arena son de computadora (ordenador). Esta versión no tiene chat entre jugadores ni partidas contra otras personas.'],
 ['¿Cómo empiezan a jugar los niños?','Toca Empieza la aventura, elige un héroe y cuéntale al juego cuánto sabes de ajedrez. Explora el mapa o abre la guía de piezas. Para empezar no necesitas cuenta ni pago.'],
@@ -58,7 +59,7 @@ export const pages=[
 ['¿Cómo se practica la defensa?','Primero encuentra la amenaza. Puedes mover la pieza atacada, capturar a la pieza atacante, bloquear una línea o añadir protección. Si tu rey está en jaque, tu jugada tiene que quitar el jaque.'],
 ['¿Los problemas de ajedrez sirven para principiantes?','Una posición enfocada permite estudiar una sola idea sin manejar una partida entera. Usa las pistas cuando haga falta y después explica por qué funciona la jugada. CHEZZIES combina estas posiciones con partidas completas.']
 ],links:['aprender-ajedrez-para-ninos','como-jugar-ajedrez-para-ninos']},
-{slug:'padres',en:'parents',title:'CHEZZIES para madres y padres: ajedrez gratis jugando',h1:'Vienen a jugar. Descubren el ajedrez.',intro:'CHEZZIES es una aventura de ajedrez gratis en el navegador para principiantes. Los niños eligen un héroe, resuelven retos de ajedrez, exploran un mapa de fantasía y juegan contra rivales de computadora.',sections:[
+{slug:'padres',en:'parents',title:'Juego de ajedrez para niños gratis y sin anuncios | CHEZZIES',h1:'Juego de ajedrez para niños gratis, sin anuncios y sin chat entre jugadores',intro:'CHEZZIES es un juego de ajedrez para niños gratis: sin anuncios, sin chat entre jugadores y sin descargas, en el navegador. Los niños eligen un héroe, resuelven retos de ajedrez, exploran un mapa de fantasía y juegan contra rivales de computadora.',sections:[
 ['¿Para quién es CHEZZIES?','CHEZZIES es para niños desde 3 años que empiezan en el ajedrez. Si tu hijo o hija todavía está aprendiendo a leer, juega junto a una persona adulta.',{note:'¿Es pequeño todavía? Mira <a href="/es/a-que-edad-aprender-ajedrez/">a qué edad aprender ajedrez</a> y las ideas de <a href="/es/ajedrez-para-preescolar/">ajedrez para preescolar</a>. Para repasar las reglas: <a href="/es/como-se-mueven-las-piezas-de-ajedrez/">cómo se mueven las piezas</a>.'}],
 ['¿Hay otros jugadores o chat?','Los rivales de la Arena son de computadora. Esta versión no tiene chat entre jugadores ni partidas contra otras personas. Tampoco ofrece control de tiempo de juego ni una cuenta separada para madres y padres.'],
 ['¿Qué hará mi hijo o hija?','Practicará el jaque mate, la horquilla, la clavada, el ataque doble y la defensa. Avanzará por las etapas de las fortalezas, hará crecer a su héroe y podrá jugar partidas más largas en la Arena. El campo de entrenamiento ofrece una actividad corta tipo arcade con los mismos héroes.'],
@@ -102,6 +103,6 @@ export const keyFacts=[
   ['Idioma','Español (también disponible en inglés).']
 ];
 
-pages.push(...preschoolPages,...piezasPages,...batch1Es,...batch2Es);
+pages.push(...preschoolPages,...piezasPages,...batch1Es,...batch2Es,...(process.env.TEACHERS?teachersEs:[]));
 // 10.12.2026: bloques propios para las 10 páginas «rastreadas, no indexadas» — antes del último bloque «¿Dónde…?».
 for(const p of pages){const x=esUnique[p.slug];if(x)p.sections.splice(p.sections.length-1,0,...x);}

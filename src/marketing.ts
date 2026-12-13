@@ -2,6 +2,7 @@ import {Chess, type Square} from 'chess.js';
 import {track,recordVisit} from './analytics';
 import exercises from './quick-challenge.json';
 recordVisit();track(location.pathname==='/'?'homepage_view':'landing_view');
+document.querySelector('.ws-print')?.addEventListener('click',()=>window.print());
 document.querySelectorAll<HTMLAnchorElement>('a[href^="/play/"],a[href^="/es/play/"]').forEach(a=>a.addEventListener('click',()=>track('play_click')));
 
 const boardElement=document.querySelector<HTMLDivElement>('#quick-board');
@@ -51,7 +52,7 @@ document.querySelectorAll<HTMLElement>('.example-card[data-fen]').forEach(card=>
   card.classList.add('solved');
   // Owner 07.12 (appux run 3093): after the child's own correct move, one button into the game (es only; not after «Ver la solución»).
   // Audit 13.12 (appcopy 3616 p.5, #510): both languages; ?puzzle= lets the game open the same task once branch 227 supports it (unknown params are ignored).
-  if(!card.querySelector('.keep-playing')){const es=document.documentElement.lang==='es',go=document.createElement('a');go.className='cta keep-playing';go.href=(es?'/es/play/':'/play/')+'?from=page&puzzle='+encodeURIComponent(card.dataset.puzzleId||'');go.textContent=es?'Jugar gratis: más retos':'Play free: more puzzles';go.onclick=()=>track('puzzle_keep_playing');status!.after(go);}
+  if(!card.querySelector('.keep-playing')){const es=document.documentElement.lang==='es',go=document.createElement('a');go.className='cta keep-playing';go.href=(es?'/es/play/':'/play/')+'?p='+encodeURIComponent(card.dataset.puzzleId||'');go.textContent=es?'Jugar gratis: más retos':'Play free: more puzzles';go.onclick=()=>track('puzzle_keep_playing');status!.after(go);}
   track('puzzle_complete');
  }));
 });

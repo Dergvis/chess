@@ -53,7 +53,7 @@ export const batch3En=[
  ],
  links:['chess-for-5-year-olds','chess-for-7-8-year-olds','checkmate-in-one-puzzles']},
 
- {slug:'how-to-learn-chess-as-an-adult',title:'How to Start Learning Chess as an Adult: A 4-Week Plan | CHEZZIES',h1:'How to Start Learning Chess as an Adult',
+ {slug:'how-to-learn-chess-as-an-adult',trust:'Free · No sign-up to play · No ads',title:'How to Start Learning Chess as an Adult: A 4-Week Plan | CHEZZIES',h1:'How to Start Learning Chess as an Adult',
  meta:'By the CHEZZIES team · Updated December 2026',metaDesc:'How to start learning chess as an adult beginner: a free 4-week plan, 15–20 minutes a day, what to skip, and how to learn together with your child.',
  intro:'Start with the rules, then checkmate patterns and short games: 15 minutes a day for four weeks is a good start.',puzzle:['fork',1],
  sections:[

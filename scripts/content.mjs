@@ -1,6 +1,7 @@
 import {guidePages} from './guides-en.mjs';
 import {batch1En} from './batch1-en.mjs';
 import {batch3En} from './batch3-en.mjs';
+import {teachersEn} from './teachers.mjs';
 export {pieceGuide,teachSteps,sessionPlan} from './guides-en.mjs';
 export const origin='https://chezzies.app';
 export const description='CHEZZIES is an online chess adventure game for kids. Explore a fantasy world and practice chess through interactive challenges, free in your browser.';
@@ -54,7 +55,7 @@ export const pages=[
 ['How do you practice defense?','First find the threat. Then move the attacked piece, capture the attacker, block the line or protect the piece. If your king is in check, your move must end the check.'],
 ['Are chess puzzles useful for kids who are beginners?','One position lets a beginner focus on one idea. Use the hint when stuck, then say why the move works.']
 ],links:['learn-chess-for-kids','how-to-play-chess-for-kids']},
-{slug:'parents',title:'CHEZZIES for Parents — Free Chess Through Play',h1:'They come to play. They discover chess.',intro:'CHEZZIES is a free browser-based chess adventure for young beginners. Children choose a hero, solve chess challenges, explore a fantasy map and play against computer opponents.',sections:[
+{slug:'parents',title:'Free Chess Game for Kids, No Ads, No Player Chat | CHEZZIES for Parents',h1:'A free chess game for kids — no ads, no player chat',intro:'CHEZZIES is a free chess game for kids: no ads, no chat with other players and no download, in the browser. Children choose a hero, solve chess challenges, explore a fantasy map and play against computer opponents.',sections:[
 ['Who is CHEZZIES for?','CHEZZIES is for children from 3 years old who are new to chess. A child who is still learning to read plays with an adult alongside them.'],
 ['Are there other players or chat?','The Arena opponents are computer-controlled. This international release has no player chat or multiplayer matchmaking. It does not offer parental time controls or a separate parent account.'],
 ['What will my child do?','Children practise checkmate, forks, pins, double attacks and defense. They progress through fortress stages, develop their chosen hero and can play longer games in the Arena. The training ground offers a short arcade activity with the same heroes.'],
@@ -65,7 +66,7 @@ export const pages=[
 ],links:['learn-chess-for-kids','online-chess-for-kids']}
 ];
 
-pages.push(...guidePages,...batch1En,...batch3En);
+pages.push(...guidePages,...batch1En,...batch3En,...(process.env.TEACHERS?teachersEn:[]));  // #518 held until reader_test + applaw pass
 
 // IDs refer to reviewed, playable positions in the production challenge catalogue.
 export const puzzleExamples=[
