@@ -22,6 +22,25 @@ const fullSteps = [
 // 13.12 (owner, audit appgameux p.4): after the first win a 3-5 year old sees ONE window:
 // the next fortress is lit up, one short line, one ▶ button. The full tour stays behind "?".
 const shortSteps = [[".recommended-location", "Your next fortress is here!"]];
+/** Box around everything of the lit place: its name scroll and the "⚑ This way" flag stick out
+ *  of the button box, so every child box counts too (owner 13.12: the light cut the name in half). */
+export function litRect(selector: string) {
+  const els = Array.from(document.querySelectorAll(selector));
+  const rs = els
+    .flatMap((e) => [e, ...Array.from(e.querySelectorAll("*"))])
+    .map((e) => e.getBoundingClientRect())
+    .filter((r) => r.width > 0 && r.height > 0);
+  if (!rs.length) return null;
+  const flag = els.some((e) => e.classList.contains("recommended-location")) ? 26 : 0;
+  const l = Math.min(...rs.map((r) => r.left)),
+    t = Math.min(...rs.map((r) => r.top));
+  return {
+    left: l - 10,
+    top: t - 10 - flag,
+    width: Math.max(...rs.map((r) => r.right)) - l + 20,
+    height: Math.max(...rs.map((r) => r.bottom)) - t + 20 + flag,
+  };
+}
 export default function WorldTour({
   onClose,
   onGo,
@@ -36,26 +55,8 @@ export default function WorldTour({
     [rect, setRect] = useState({ left: 0, top: 0, width: 0, height: 0 });
   useLayoutEffect(() => {
     const update = () => {
-      // 13.12 (owner): the light must hold the whole fortress — its name scroll and
-      // the "⚑ This way" flag stick out of the button box, so take every child box too.
-      const els = Array.from(document.querySelectorAll(steps[step][0]));
-      const rs = els
-        .flatMap((e) => [e, ...Array.from(e.querySelectorAll("*"))])
-        .map((e) => e.getBoundingClientRect())
-        .filter((r) => r.width > 0 && r.height > 0);
-      const flag = els.some((e) => e.classList.contains("recommended-location"))
-        ? 26
-        : 0;
-      if (rs.length) {
-        const l = Math.min(...rs.map((r) => r.left)),
-          t = Math.min(...rs.map((r) => r.top));
-        setRect({
-          left: l - 10,
-          top: t - 10 - flag,
-          width: Math.max(...rs.map((r) => r.right)) - l + 20,
-          height: Math.max(...rs.map((r) => r.bottom)) - t + 20 + flag,
-        });
-      }
+      const r = litRect(steps[step][0]);
+      if (r) setRect(r);
     };
     update();
     window.addEventListener("resize", update);

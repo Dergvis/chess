@@ -187,7 +187,12 @@ export default function WorldApp({
     emit("tour_after_first_win");
     tourNowRef.current = true; setGarageToast(null); // one message at a time: the tour, not the garage toast
     // no cleanup: committing the flag re-runs this effect and must not cancel the tour
-    setTimeout(() => window.dispatchEvent(new Event("chezzies-show-tour-short")), 400);
+    // 13.12 (owner): «мостик-сказка» instead of the window; if the map did not pick it up — the window stays the fallback
+    setTimeout(() => {
+      (window as any).__chzTale = 0;
+      window.dispatchEvent(new Event("chezzies-bridge-tale"));
+      setTimeout(() => { if (!(window as any).__chzTale) window.dispatchEvent(new Event("chezzies-show-tour-short")); }, 1200);
+    }, 400);
   }, [loaded, screen, morningOpen, save.journey?.tourAfterWin, botFlag, botInvite]);
   useEffect(() => {
     if (

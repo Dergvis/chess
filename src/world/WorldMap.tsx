@@ -1,7 +1,10 @@
 import {worldRegions} from './regions';
 import {topicMastery} from './personalLearning';
 import {accessConfig} from './access';
-import WorldTour from "./WorldTour";
+import WorldTour, { litRect } from "./WorldTour";
+import BridgeTale, { type TaleRect } from "./BridgeTale";
+import { pet as petOf } from "./fair";
+import { trackStep } from "../analytics";
 import { character, nextUpgrade, partThresholds } from "./growth";
 import SoundToggle from "./SoundToggle";
 import type { JournalTab } from "./HeroJournal";
@@ -189,6 +192,109 @@ export default function WorldMap({
     lock = useRef(false);
   const [tourShort,setTourShort]=useState(false);
   useEffect(()=>{const show=()=>{setTourShort(false);setTour(true);};const showShort=()=>{setTourShort(true);setTour(true);};window.addEventListener('chezzies-show-tour',show);window.addEventListener('chezzies-show-tour-short',showShort);return()=>{window.removeEventListener('chezzies-show-tour',show);window.removeEventListener('chezzies-show-tour-short',showShort);};},[]);
+  // 13.12 «мостик-сказка» (owner, scenario appnarr): hero + little dragon walk ~2 s to the lit fortress,
+  // then "Tap the fortress to enter!". Any failure → the old one-window tour as the fallback.
+  const [tale, setTale] = useState<null | "walk" | "gate">(null);
+  const [taleRect, setTaleRect] = useState<TaleRect | null>(null);
+  const [zoom, setZoom] = useState(false);
+  const taleRef = useRef<{ id: string; gate: { x: number; y: number } } | null>(null);
+  const liveRef = useRef({ save, point, phase });
+  liveRef.current = { save, point, phase };
+  const lightNow = () => {
+    const r = litRect(".recommended-location, .castle-recommended"); // the castle art + its name scroll: the hero stands at the gate inside the light
+    if (r) {
+      // keep the whole light frame on screen (the castle art may run past the left edge)
+      const L = Math.max(4, r.left), T = Math.max(4, r.top);
+      const R = Math.min(window.innerWidth - 4, r.left + r.width), B = r.top + r.height;
+      setTaleRect({ left: L, top: T, width: Math.max(48, R - L), height: Math.max(48, B - T) });
+    }
+    return r;
+  };
+  const toGate = () => {
+    const t = taleRef.current;
+    if (!t) return;
+    cancelAnimationFrame(animation.current);
+    setPoint(t.gate);
+    setPhase("idle");
+    setTale("gate");
+    // the map re-centres on the hero after the render — light the fortress after that
+    requestAnimationFrame(() => requestAnimationFrame(() => { if (!lightNow()) taleFallback(); }));
+  };
+  const taleFallback = () => {
+    taleRef.current = null;
+    setTale(null);
+    setTourShort(true);
+    setTour(true);
+  };
+  useEffect(() => {
+    const start = () => {
+      (window as any).__chzTale = Date.now();
+      try {
+        const { save: s, point: here, phase: ph } = liveRef.current;
+        const id = nextLocation(s);
+        if (!id || ph !== "idle" || !document.querySelector(".recommended-location")) throw new Error("no fortress");
+        const from = s.worldProgress.location;
+        let pts = from === id ? [here, locationFor(id)] : routeBetween(from, id);
+        const len = pts.reduce((n, p, i) => (i ? n + Math.hypot(p.x - pts[i - 1].x, p.y - pts[i - 1].y) : 0), 0);
+        if (len < 40) {
+          // the hero already stands at this fortress (first steps end there): walk the last part of its road
+          const road = pathSamples(roads[id] || roads.camp);
+          pts = road.slice(Math.floor(road.length * 0.6));
+          if (pts.length < 2) throw new Error("no road");
+          setPoint(pts[0]);
+        }
+        const gate = pointOnPath(pts, 1);
+        taleRef.current = { id, gate };
+        trackStep("bridge_seen");
+        setTale("walk");
+        lightNow();
+        if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) { toGate(); return; }
+        let t0: number | undefined;
+        const frame = (time: number) => {
+          if (!taleRef.current) return;
+          t0 ??= time;
+          const el = time - t0;
+          if (el < 500) { animation.current = requestAnimationFrame(frame); return; } // frame 1: the fortress glows
+          const k = Math.min(1, (el - 500) / 2000); // frame 2: the walk, 2 s
+          if (k >= 1) { toGate(); return; }
+          setPhase("travelling");
+          const e = travelProgress(k),
+            p = pointOnPath(pts, e),
+            a = pointOnPath(pts, Math.min(1, e + 0.015));
+          setPoint(p);
+          if (Math.abs(a.x - p.x) > 0.8) setFacing(a.x > p.x ? 1 : -1);
+          lightNow();
+          animation.current = requestAnimationFrame(frame);
+        };
+        animation.current = requestAnimationFrame(frame);
+      } catch {
+        taleFallback();
+      }
+    };
+    window.addEventListener("chezzies-bridge-tale", start);
+    return () => window.removeEventListener("chezzies-bridge-tale", start);
+  }, []);
+  useEffect(() => {
+    if (tale !== "gate") return;
+    const on = () => lightNow();
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, [tale]);
+  function enterFromTale() {
+    const t = taleRef.current;
+    if (!t) return;
+    taleRef.current = null;
+    trackStep("bridge_tap");
+    onTourDone();
+    setTale(null);
+    setZoom(true); // frame 4: the camera rides into the fortress (≤0.5 s)
+    setPoint(locationFor(t.id));
+    emit("territory_selected", { territory: t.id });
+    setTimeout(() => {
+      emit("character_arrived", { hero, territory: t.id });
+      onArrive(t.id);
+    }, 400);
+  }
   const done = forSkill("fork").filter((c) =>
     save.worldProgress.completedChallenges.includes(c.id)
   ).length;
@@ -286,7 +392,7 @@ export default function WorldMap({
   const progress = character(save),
     next = nextUpgrade(save);
   return (
-    <main className="world-scene map-v2" data-movement-state={phase}>
+    <main className={"world-scene map-v2" + (zoom ? " tale-zoom" : "")} data-movement-state={phase}>
       <header className="scene-header">
         <div>
           <strong>CHEZZIES</strong>
@@ -502,6 +608,7 @@ export default function WorldMap({
               facing={facing}
               parts={progress.equippedParts.length}
             />
+            {tale && <img className="tale-pet" src={"/world-art/icons/" + petOf(save).icon + ".webp"} alt="" aria-hidden="true" draggable={false} />}
           </div>
           <span className="camp-label">⌂ Your camp</span>
           {onMixed && (
@@ -544,6 +651,9 @@ export default function WorldMap({
           </div>
         )}
       </footer>
+      {tale && (
+        <BridgeTale stage={tale} rect={taleRect} heroImg={heroArt[hero]?.image || "/assets/pieces/w-n.png"} onSkip={toGate} onEnter={enterFromTale} />
+      )}
       {tour && (
         <WorldTour
           short={tourShort}

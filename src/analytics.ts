@@ -86,7 +86,7 @@ export function trackGameEvent(name:string,metadata?:unknown){
 }
 /** Game funnel steps (owner 13.12, applaw 3623): once per visit, only the step name; language, time and
  * source come from the existing envelope. No new ids, no free text, never to Google or other services. */
-export type Step='open'|'intro_passed'|'board_seen'|'first_move'|'first_solved'|'game_started'|'bridge';
+export type Step='open'|'intro_passed'|'board_seen'|'first_move'|'first_solved'|'game_started'|'bridge'|'bridge_seen'|'bridge_tap';
 const stepsSent=new Set<Step>();
 export function trackStep(step:Step,label?:string){if(stepsSent.has(step))return;stepsSent.add(step);send('event','step:'+step,undefined,label?{label}:undefined);}
 /** Board trail (moves, rejected taps, drag attempts): first-party only, not sent to Google. Limits live in createBoardTrail. */

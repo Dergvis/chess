@@ -308,6 +308,12 @@ export default function LearningFlow({
     onSave(next);
   }
   function next() {
+    // 13.12 (owner, live robot): after the first mate-in-1 "Continue →" goes to the map, where Pawnie's game waits —
+    // not into the next fortress puzzle ("Is this checkmate yet?"). One path for a 3-5 year old.
+    if (c.id === "first-mate-1" && result?.correct && !save.journey?.botDone) {
+      onBack();
+      return;
+    }
     if (c.family === "first-steps") {
       const n = fsIndex + (result?.correct ? 1 : 0);
       const s = update((s) => {

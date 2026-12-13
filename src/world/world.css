@@ -3549,4 +3549,33 @@
 @media (max-width:400px){.world-arena .btn,.world-arena .mobile-piece-trigger{min-height:48px}}
 
 /* 13.12: while the lit fortress window is open, one button only — hide "Your game is waiting" */
-body:has(.world-tour) .resume-ribbon{display:none}
+body:has(.world-tour) .resume-ribbon,body:has(.tale-layer) .resume-ribbon{display:none}
+/* 13.12 «мостик-сказка» (BridgeTale.tsx): dim light on the next fortress, hand, one line. CSS only, no pictures but the pet icon. */
+.tale-layer{position:fixed;inset:0;z-index:4000;overflow:hidden}
+.tale-light{position:absolute;pointer-events:none;border:3px solid #ffdd8a;border-radius:18px;box-shadow:0 0 0 300vmax #0718228c}.tale-walk .tale-light{box-shadow:0 0 0 300vmax #07182259}.tale-light::after{content:'';position:absolute;inset:-3px;border-radius:18px;box-shadow:0 0 26px #ffd66e;animation:tale-glow 1.2s ease-in-out infinite}
+.tale-target{position:absolute;min-width:48px;min-height:48px;background:transparent;border:0;border-radius:18px;cursor:pointer;padding:0}
+.tale-target:focus-visible{outline:3px solid #fff}
+.tale-hand{position:absolute;pointer-events:none;font-size:46px;line-height:1;transform:translate(-50%,-95%);animation:tale-hand .9s ease-in-out infinite;filter:drop-shadow(0 2px 4px #0008)}
+.tale-hand-up{transform:translate(-50%,5%);animation-name:tale-hand-up}
+.tale-cloud{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(440px,calc(100% - 24px));box-sizing:border-box;display:flex;align-items:center;gap:10px;background:#fff0cd;color:#193d43;padding:10px 12px;border:2px solid #d9b369;border-radius:18px;box-shadow:0 8px 30px #0007}
+.tale-cloud b{flex:1;font-size:19px;line-height:1.25}
+.tale-cloud .speak-btn{flex:none}
+.tale-pet{position:absolute;right:-34%;bottom:2%;width:46%;max-width:56px;pointer-events:none;animation:tale-hop .5s ease-in-out infinite alternate}
+.world-scene.tale-zoom .world-landscape{transition:transform .4s ease-in;transform:scale(1.2);transform-origin:50% 55%}
+@keyframes tale-glow{50%{box-shadow:0 0 48px 6px #ffe27a}}
+@keyframes tale-hand{50%{transform:translate(-50%,-75%)}}
+@keyframes tale-hand-up{50%{transform:translate(-50%,-12%)}}
+@keyframes tale-hop{to{transform:translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){.tale-light::after,.tale-hand,.tale-pet{animation:none}.world-scene.tale-zoom .world-landscape{transition:none;transform:none}}
+
+/* 13.12 appnarr/appgameux: hero portrait in the cloud, whole cloud reads the line, tap beside the frame hops once, other fortress names dimmed */
+.tale-face{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#ffe7a8;border:2px solid #d9b369}
+.tale-cloud{cursor:pointer}
+body:has(.tale-layer) .world-marker:not(.recommended-location) .marker-scroll{opacity:.25;transition:opacity .3s}
+.tale-nudge-a .tale-hand{animation:tale-nudge .5s ease-out 1,tale-hand .9s ease-in-out .5s infinite}.tale-nudge-b .tale-hand{animation:tale-nudge2 .5s ease-out 1,tale-hand .9s ease-in-out .5s infinite}
+.tale-nudge-a .tale-hand-up{animation:tale-nudge-up .5s ease-out 1,tale-hand-up .9s ease-in-out .5s infinite}.tale-nudge-b .tale-hand-up{animation:tale-nudge-up2 .5s ease-out 1,tale-hand-up .9s ease-in-out .5s infinite}
+.tale-nudge-a .tale-light{animation:tale-pop-a .45s ease-out 1}.tale-nudge-b .tale-light{animation:tale-pop-b .45s ease-out 1}
+@keyframes tale-nudge{40%{transform:translate(-50%,-140%) scale(1.25)}}
+@keyframes tale-nudge-up{40%{transform:translate(-50%,40%) scale(1.25)}}@keyframes tale-nudge2{40%{transform:translate(-50%,-140%) scale(1.25)}}@keyframes tale-nudge-up2{40%{transform:translate(-50%,40%) scale(1.25)}}
+@keyframes tale-pop-a{40%{transform:scale(1.06)}}@keyframes tale-pop-b{40%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.tale-nudge-a .tale-hand,.tale-nudge-b .tale-hand,.tale-nudge-a .tale-light,.tale-nudge-b .tale-light{animation:none}}
