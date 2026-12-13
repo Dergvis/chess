@@ -3522,3 +3522,4 @@
 .map-dock .dock-snow{position:absolute;top:-4px;right:-4px;font-style:normal;font-size:18px;background:#e8f4ff;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
 @media (max-width:420px){.map-dock .dock-label{font-size:10px}}
 .fs-gifts{display:flex;align-items:center;gap:16px}.fs-sticker{width:96px;height:96px;object-fit:contain;transform:rotate(-8deg);filter:drop-shadow(0 4px 8px #0006)}.fs-sticker-name{font-size:16px!important;opacity:.85}
+.tour-dialog p.tour-short-line{font-size:min(21px,5.1vw);font-weight:700;white-space:nowrap;margin:4px 0 14px}.tour-dialog .world-button{min-height:48px}

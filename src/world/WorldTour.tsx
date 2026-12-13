@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from "react";
-const steps = [
+const fullSteps = [
   [
     ".map-actor-position",
     "This is the world of CHEZZIES. Fortresses filled with chess challenges await.",
@@ -19,13 +19,19 @@ const steps = [
     "Start with the first fortress and help your hero break through its defenses!",
   ],
 ];
+// 13.12 (owner, audit appgameux p.4): after the first win a 3-5 year old sees ONE window:
+// the next fortress is lit up, one short line, one ▶ button. The full tour stays behind "?".
+const shortSteps = [[".recommended-location", "Your next fortress is here!"]];
 export default function WorldTour({
   onClose,
   onGo,
+  short = false,
 }: {
   onClose: () => void;
   onGo: () => void;
+  short?: boolean;
 }) {
+  const steps = short ? shortSteps : fullSteps;
   const [step, setStep] = useState(0),
     [rect, setRect] = useState({ left: 0, top: 0, width: 0, height: 0 });
   useLayoutEffect(() => {
@@ -57,8 +63,8 @@ export default function WorldTour({
     >
       <div className="tour-spotlight" style={rect} />
       <section className="tour-dialog">
-        <small>Explore the world · {step + 1} / 6</small>
-        <p>{steps[step][1]}</p>
+        {!short && <small>Explore the world · {step + 1} / 6</small>}
+        <p className={short ? "tour-short-line" : undefined}>{steps[step][1]}</p>
         {step === 2 && (
           <div
             className="tour-example"
@@ -73,13 +79,15 @@ export default function WorldTour({
         <button
           autoFocus
           className="world-button"
-          onClick={() => (step === 5 ? onGo() : setStep(step + 1))}
+          onClick={() => (step === steps.length - 1 ? onGo() : setStep(step + 1))}
         >
-          {step === 5 ? "Let’s go!" : "Next →"}
+          {short ? "▶ Let's go!" : step === steps.length - 1 ? "Let’s go!" : "Next →"}
         </button>
-        <button className="lesson-back" onClick={onClose}>
-          Skip
-        </button>
+        {!short && (
+          <button className="lesson-back" onClick={onClose}>
+            Skip
+          </button>
+        )}
       </section>
     </div>
   );

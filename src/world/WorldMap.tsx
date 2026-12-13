@@ -187,7 +187,8 @@ export default function WorldMap({
   const animation = useRef(0),
     autoUsed = useRef(false),
     lock = useRef(false);
-  useEffect(()=>{const show=()=>setTour(true);window.addEventListener('chezzies-show-tour',show);return()=>window.removeEventListener('chezzies-show-tour',show);},[]);
+  const [tourShort,setTourShort]=useState(false);
+  useEffect(()=>{const show=()=>{setTourShort(false);setTour(true);};const showShort=()=>{setTourShort(true);setTour(true);};window.addEventListener('chezzies-show-tour',show);window.addEventListener('chezzies-show-tour-short',showShort);return()=>{window.removeEventListener('chezzies-show-tour',show);window.removeEventListener('chezzies-show-tour-short',showShort);};},[]);
   const done = forSkill("fork").filter((c) =>
     save.worldProgress.completedChallenges.includes(c.id)
   ).length;
@@ -545,6 +546,7 @@ export default function WorldMap({
       </footer>
       {tour && (
         <WorldTour
+          short={tourShort}
           onClose={() => {
             onTourDone();
             setTour(false);

@@ -170,7 +170,7 @@ export default function WorldApp({
     emit("tour_after_first_win");
     tourNowRef.current = true; setGarageToast(null); // one message at a time: the tour, not the garage toast
     // no cleanup: committing the flag re-runs this effect and must not cancel the tour
-    setTimeout(() => window.dispatchEvent(new Event("chezzies-show-tour")), 400);
+    setTimeout(() => window.dispatchEvent(new Event("chezzies-show-tour-short")), 400);
   }, [loaded, screen, morningOpen, save.journey?.tourAfterWin]);
   useEffect(() => {
     if (
