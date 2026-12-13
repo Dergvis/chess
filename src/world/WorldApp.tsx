@@ -57,7 +57,7 @@ import {
   upgradeName,
 } from "./progress";
 import { engineRequest } from "./engineClient";
-import { emit } from "./events";
+import { emit, connectAnalytics } from "./events";
 import { Celebrate } from "./Joy";
 import { BRIDGE, bridgePuzzle, clearBridge } from "./bridge";
 import type {
@@ -143,7 +143,7 @@ export default function WorldApp({
   const learning = ensureLearning(save);
   const [chapterNotice,setChapterNotice]=useState(false);
   const [feedback,setFeedback]=useState(false);
-  const [bridgeMode,setBridgeMode]=useState(false);
+  const [bridgeMode,setBridgeMode]=useState(false),[botInvite,setBotInvite]=useState(false),[simpleGame,setSimpleGame]=useState(false);
   const finishedGames=save.games.filter(g=>g.reason!=='in-progress').length;
   useEffect(()=>{if(!loaded||screen!=="map"||feedback||chapterNotice||savePrompt||paywall||parentGate||parent||training||!feedbackDue(finishedGames))return;const t=setTimeout(()=>{setFeedback(true);trackGameEvent("feedback_shown");},1200);return()=>clearTimeout(t);},[loaded,screen,finishedGames,feedback,chapterNotice,savePrompt,paywall,parentGate,parent,training]);
   useEffect(()=>{trackScreen(screen);},[screen]);
@@ -163,9 +163,21 @@ export default function WorldApp({
     }
   }, [loaded, screen, learning.experience, learning.calibrated]);
   const tourNowRef = useRef(false);
+  // Pack 3 (owner 13.12): right after the first checkmate — one window "Play a game with <weakest bot>" ▶.
+  useEffect(() => connectAnalytics((e) => { if (e.eventName === "puzzle_solved" && e.metadata?.id === "first-mate-1" && !saveRef.current.journey?.botDone) commitWith((s) => { s.journey!.botPending = true; }); }), []);
+  useEffect(() => { if (loaded && screen === "map" && !morningOpen && save.journey?.botPending && !botInvite) { setBotInvite(true); setGarageToast(null); emit("bot_invite_shown"); } }, [loaded, screen, morningOpen, save.journey?.botPending]);
+  function startFirstBot(go: boolean) {
+    setBotInvite(false);
+    commitWith((s) => { s.journey!.botPending = false; s.journey!.botDone = true; });
+    if (!go) return;
+    const g: GameRecord = { id: `game-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, result: "quit", characterId: hero, reason: "in-progress", opponent: opponentIds[0], level: 1, playerColor: "w", duration: 0, moves: [] };
+    setSimpleGame(true); setLevel(1); setColor("w"); setActive(g);
+    emit("game_started", { id: g.id, level: 1, opponent: g.opponent, first: true });
+    setScreen("game");
+  }
   // 13.12 (owner): the map tour comes after the first win, on the first return to the map.
   useEffect(() => {
-    if (!loaded || screen !== "map" || morningOpen || !save.journey?.tourAfterWin) return;
+    if (!loaded || screen !== "map" || morningOpen || !save.journey?.tourAfterWin || save.journey?.botPending || botInvite) return;
     const n = structuredClone(saveRef.current);
     ensureLearning(n);
     n.journey!.tourAfterWin = false;
@@ -174,7 +186,7 @@ export default function WorldApp({
     tourNowRef.current = true; setGarageToast(null); // one message at a time: the tour, not the garage toast
     // no cleanup: committing the flag re-runs this effect and must not cancel the tour
     setTimeout(() => window.dispatchEvent(new Event("chezzies-show-tour-short")), 400);
-  }, [loaded, screen, morningOpen, save.journey?.tourAfterWin]);
+  }, [loaded, screen, morningOpen, save.journey?.tourAfterWin, save.journey?.botPending, botInvite]);
   useEffect(() => {
     if (
       loaded &&
@@ -612,9 +624,11 @@ export default function WorldApp({
       <ArenaGame
         isGuest={isGuest}
         game={active}
-        strength={save.adaptiveOpponent.currentStrength}
-        onFinish={finishGame}
+        strength={simpleGame ? 0 : save.adaptiveOpponent.currentStrength}
+        simple={simpleGame}
+        onFinish={(g) => { setSimpleGame(false); finishGame(g); }}
         onPause={() => {
+          setSimpleGame(false);
           setActive(loadActive());
           back();
         }}
@@ -812,6 +826,12 @@ export default function WorldApp({
   return (
     <div className="gosha-world">
       <Celebrate />
+      {botInvite && <div className="modal-scrim"><div className="world-dialog bot-invite">
+        <button className="mc-x" aria-label="Close" onClick={() => startFirstBot(false)}>×</button>
+        <img src={getCharacter(opponentIds[0])?.avatar || ""} alt="" className="bot-invite-pic" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
+        <h2>Play a game with {getCharacter(opponentIds[0])?.name || "Pawnie"}!</h2>
+        <button className="world-button bot-invite-go" onClick={() => startFirstBot(true)}>▶ Let's play!</button>
+      </div></div>}
       {storageError && (
         <div className="storage-warning" role="alert">
           Your browser could not save progress. Free up space to keep your discoveries.

@@ -33,7 +33,9 @@ export default function ArenaGame({
   onFinish,
   onPause,
   isGuest = false,
+  simple = false,
 }: {
+  simple?: boolean;
   game: GameRecord;
   strength: number;
   onFinish: (g: GameRecord) => void;
@@ -155,7 +157,7 @@ export default function ArenaGame({
   return (
     <div className="world-arena">
       <div className="arena-toolbar">
-        <button
+        {!simple && <button
           className="text-button"
           onClick={() => {
             saveActive();
@@ -163,7 +165,7 @@ export default function ArenaGame({
           }}
         >
           ← Map · save game
-        </button>
+        </button>}
         <span>ARENA · USE YOUR DISCOVERIES</span>
       </div>
       <GameScreen
@@ -188,7 +190,7 @@ export default function ArenaGame({
           )
             make(selected, to, promotion);
         }}
-        onResign={() => setResign(true)}
+        onResign={() => { if (simple) { saveActive(); onPause(); } else setResign(true); }}
         isEngineTurn={state.turn !== game.playerColor || animationBusy || over}
         onAnimationBusyChange={setAnimationBusy}
         trailMode="arena"

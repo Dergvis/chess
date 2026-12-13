@@ -3541,3 +3541,7 @@
 .home-card-add{min-height:48px;width:100%;border:0;border-radius:12px;background:#ffcf33;font-weight:700;font-size:16px;cursor:pointer}
 .home-card-ios{display:flex;flex-direction:column;gap:4px;font-size:15px}
 .home-card-ios span{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+.bot-invite{text-align:center;position:relative}
+.bot-invite-pic{width:96px;height:96px;object-fit:contain;display:block;margin:4px auto}
+.bot-invite h2{font-size:22px;margin:6px 0 12px}
+.bot-invite-go{min-height:56px;min-width:200px;font-size:20px}
