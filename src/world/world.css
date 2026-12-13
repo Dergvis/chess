@@ -3545,3 +3545,5 @@
 .bot-invite-pic{width:96px;height:96px;object-fit:contain;display:block;margin:4px auto}
 .bot-invite h2{font-size:22px;margin:6px 0 12px}
 .bot-invite-go{min-height:56px;min-width:200px;font-size:20px}
+/* Pack 3: in a game on a phone every button is at least 48 px (Resign, Meet the pieces). */
+@media (max-width:400px){.world-arena .btn,.world-arena .mobile-piece-trigger{min-height:48px}}
