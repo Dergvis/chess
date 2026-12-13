@@ -6,6 +6,7 @@ import type { WorldSave } from "./types";
 import { games, moves, layout, fair, finishGame, buildings, cost, build, people, kingdomLevel, pet, heroGame } from "./fair";
 import "./morning.css";
 import { Ico } from "./Ico";
+import { HomeCard } from "./HomeCard";
 import { garage, affordable } from "./garage";
 
 const GLYPH: Record<string, string> = { N: "♞", Q: "♛", R: "♜", B: "♝", K: "♚" };
@@ -157,6 +158,7 @@ export function ParentReport({ save, onClose }: { save: WorldSave; onClose: () =
     <div className="mc-overlay" onClick={onClose}><div className="mc-panel" onClick={(e) => e.stopPropagation()}>
       <button className="mc-x" onClick={onClose}>×</button>
       <h2 className="fk-h"><Ico n="highfive" /> For parents: this week</h2>
+      <HomeCard save={save} />
       <ul className="fk-rep">
         <li>Came for the daily puzzle: <b>{st.count} of 7 days</b></li>
         <li>Puzzles solved in total: <b>{a.puzzlesSolved || 0}</b>, daily puzzles: <b>{m.days.length}</b></li>

@@ -1754,5 +1754,21 @@
  "The king has no safe square. Checkmate!": "El rey no tiene casilla segura. ¡Jaque mate!",
  "New sticker: ": "Nueva pegatina: ",
  "New sticker:": "Nueva pegatina:",
- "Your next fortress is here!": "¡Tu próxima fortaleza está aquí!"
+ "Your next fortress is here!": "¡Tu próxima fortaleza está aquí!",
+ "Today:": "Hoy:",
+ "puzzle solved": "problema resuelto",
+ "puzzles solved": "problemas resueltos",
+ ", new rule:": ", regla nueva:",
+ "how the pieces move and capture": "cómo se mueven y capturan las piezas",
+ "checkmate in one move": "jaque mate en una jugada",
+ "the fork: one piece attacks two": "el doble ataque de una pieza a dos",
+ "the pin": "la clavada",
+ "the double attack": "el ataque doble",
+ "how to defend a piece": "cómo defender una pieza",
+ "how to capture safely": "cómo capturar sin peligro",
+ "pawn promotion": "la coronación del peón",
+ "Add CHEZZIES to the home screen": "Añade CHEZZIES a la pantalla de inicio",
+ "Tap": "Toca",
+ "Share, then": "Compartir y luego",
+ "“Add to Home Screen”.": "«Añadir a pantalla de inicio»."
 }

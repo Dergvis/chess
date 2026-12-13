@@ -3536,3 +3536,8 @@
 @keyframes joy-fly{0%{opacity:1;transform:rotate(var(--a)) translateY(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(-1 * var(--d))) scale(1)}}
 @media (prefers-reduced-motion:reduce){.joy-bit{animation:none;display:none}.joy-bit.joy-star:first-child{display:block;opacity:1;font-size:40px;left:-14px;top:-20px}}
 .hero-line .speak-btn{flex:0 0 auto;min-width:48px;min-height:48px;margin-left:6px;border:0;border-radius:50%;background:#fff3c4;font-size:22px;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.home-card{background:#fff8e1;border-radius:14px;padding:10px 12px;margin:6px 0 10px;color:#2a2a2a}
+.home-card-today{margin:0 0 6px;font-size:16px}
+.home-card-add{min-height:48px;width:100%;border:0;border-radius:12px;background:#ffcf33;font-weight:700;font-size:16px;cursor:pointer}
+.home-card-ios{display:flex;flex-direction:column;gap:4px;font-size:15px}
+.home-card-ios span{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
