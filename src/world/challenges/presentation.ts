@@ -54,5 +54,6 @@ export function taskPresentation(c:Exercise,fen=c.fen,ownMoves=0,solved=false,pr
  // Mixed positions retain the recognition challenge until the result is known.
  if(c.type==='MIXED'&&!solved){view.title="Find the best move";view.instruction=b.inCheck()?"Your king is in check. Find the strongest escape.":"Compare checks, captures and threats. Choose a move that improves your position.";view.highlights=[];view.demo='capture';}
  if(solved&&terminal){view.title="Checkmate!";view.success="The king cannot escape, block or capture the attacker.";view.demo='mate';}
+ if(c.family==="first-steps"){view.title=c.prompt;view.instruction="";}
  return view;
 }
