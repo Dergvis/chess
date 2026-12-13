@@ -1758,12 +1758,11 @@
  "Today:": "Hoy:",
  "puzzle solved": "problema resuelto",
  "puzzles solved": "problemas resueltos",
- ", new rule:": ", regla nueva:",
  "how the pieces move and capture": "cómo se mueven y capturan las piezas",
  "checkmate in one move": "jaque mate en una jugada",
- "the fork: one piece attacks two": "el doble ataque de una pieza a dos",
+ "the fork: one piece attacks two": "la horquilla: una pieza ataca a dos",
  "the pin": "la clavada",
- "the double attack": "el ataque doble",
+ "the double attack": "el doble ataque",
  "how to defend a piece": "cómo defender una pieza",
  "how to capture safely": "cómo capturar sin peligro",
  "pawn promotion": "la coronación del peón",
@@ -1771,7 +1770,10 @@
  "Tap": "Toca",
  "Share, then": "Compartir y luego",
  "“Add to Home Screen”.": "«Añadir a pantalla de inicio».",
- "Play a game with": "¡Juega una partida con",
  "Let's play!": "¡A jugar!",
- "▶ Let's play!": "▶ ¡A jugar!"
+ "▶ Let's play!": "▶ ¡A jugar!",
+ "Play with": "¡Juega con",
+ "New:": "Nuevo:",
+ "puzzle solved.": "problema resuelto.",
+ "puzzles solved.": "problemas resueltos."
 }

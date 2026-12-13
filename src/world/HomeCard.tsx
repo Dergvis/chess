@@ -28,7 +28,7 @@ export function HomeCard({ save }: { save: WorldSave }) {
   const [canPrompt, setCanPrompt] = useState(!!deferred), [done, setDone] = useState(standalone());
   useEffect(() => { const on = (e: Event) => { e.preventDefault(); deferred = e; setCanPrompt(true); }; window.addEventListener("beforeinstallprompt", on); return () => window.removeEventListener("beforeinstallprompt", on); }, []);
   return <div className="home-card">
-    <p className="home-card-today">Today: <b>{solved}</b> {solved === 1 ? "puzzle" : "puzzles"} solved{rule ? <>, new rule: <b>{rule}</b></> : null}</p>
+    <p className="home-card-today">Today: <b>{solved}</b>{solved === 1 ? " puzzle solved." : " puzzles solved."}{rule ? <> New: <b>{rule}</b></> : null}</p>
     {!done && canPrompt && <button type="button" className="home-card-add" onClick={async () => { try { deferred.prompt(); const r = await deferred.userChoice; if (r?.outcome === "accepted") setDone(true); deferred = null; setCanPrompt(false); } catch { /* ignore */ } }}>Add CHEZZIES to the home screen</button>}
     {!done && !canPrompt && ios() && <div className="home-card-ios"><b>Add CHEZZIES to the home screen</b><span>Tap <Share /> Share, then <Plus /> “Add to Home Screen”.</span></div>}
   </div>;

@@ -221,7 +221,7 @@ export default function WorldApp({
     setScreen("learning");
   }
   function commitWith<T>(f: (s: WorldSave) => T): T { const n = structuredClone(saveRef.current); const r = f(n); commit(n); return r; }
-  useEffect(() => { if (!loaded || screen !== "map") return; const r = commitWith((s) => garageSync(s)); if (r.parts > 0 && !tourNowRef.current) { setGarageToast(r); const id = setTimeout(() => setGarageToast(null), 6000); return () => clearTimeout(id); } }, [loaded, screen]);
+  useEffect(() => { if (!loaded || screen !== "map") return; const r = commitWith((s) => garageSync(s)); if (r.parts > 0 && !tourNowRef.current && !botFlag) { setGarageToast(r); const id = setTimeout(() => setGarageToast(null), 6000); return () => clearTimeout(id); } }, [loaded, screen]);
   function commit(next: WorldSave) {
     saveRef.current = next;
     setSave(next);
@@ -426,7 +426,7 @@ export default function WorldApp({
           onSelectHero?.(s.player.selectedCharacter as HeroId);
         }
         const c = bridgePuzzle(BRIDGE.p);
-        emit("bridge_opened", { puzzle: BRIDGE.p || "-", known: !!c, hero: BRIDGE.hero || "-" });
+        emit("bridge_opened", { puzzle: c ? c.id : BRIDGE.p ? "unknown" : "-", known: !!c, hero: BRIDGE.hero || "-" }); // law 13.12: only known ids are recorded
         if (c) { setBridgeMode(true); setPuzzle(c); emit("challenge_started", { challenge: c.id, skill: c.skill }); setScreen("puzzle"); }
         else { setScreen("map"); const loc = nextLocation(s), l = ensureLearning(s); if (loc && (fresh || (l.firstSteps ?? 0) < 11)) setTimeout(() => arrive(loc), 0); }
         clearBridge();
@@ -831,7 +831,7 @@ export default function WorldApp({
       {botInvite && <div className="modal-scrim"><div className="world-dialog bot-invite">
         <button className="mc-x" aria-label="Close" onClick={() => startFirstBot(false)}>×</button>
         <img src={getCharacter(opponentIds[0])?.avatar || ""} alt="" className="bot-invite-pic" onError={(e) => { (e.target as HTMLImageElement).style.display = "none"; }} />
-        <h2>Play a game with {getCharacter(opponentIds[0])?.name || "Pawnie"}!</h2>
+        <h2>Play with {getCharacter(opponentIds[0])?.name || "Pawnie"}!</h2>
         <button className="world-button bot-invite-go" onClick={() => startFirstBot(true)}>▶ Let's play!</button>
       </div></div>}
       {storageError && (

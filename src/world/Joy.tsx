@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { connectAnalytics } from "./events";
 import { SPANISH } from "../locale";
+import { soundSystem } from "../shared/lib/soundSystem";
 
 const SOLVED = new Set(["puzzle_solved", "challenge_completed", "morning_task_solved", "bridge_solved", "misty_puzzle_solved"]);
 
@@ -20,7 +21,7 @@ export function Celebrate() {
 const LANG = SPANISH ? "es" : "en";
 function pickVoice(): SpeechSynthesisVoice | null {
   try {
-    const all = window.speechSynthesis?.getVoices() || [];
+    const all = (window.speechSynthesis?.getVoices() || []).filter((v) => v.localService); // law 13.12: on-device voices only
     return all.find((v) => v.lang.toLowerCase().startsWith(SPANISH ? "es" : "en-us")) || all.find((v) => v.lang.toLowerCase().startsWith(LANG)) || null;
   } catch { return null; }
 }
@@ -51,7 +52,7 @@ export function SpeakButton({ line, auto = false }: { line: string; auto?: boole
   const ok = useVoice(), ref = useRef<HTMLButtonElement>(null), spoken = useRef("");
   const read = () => (ref.current?.parentElement?.querySelector("b")?.textContent || "").trim();
   useEffect(() => {
-    if (!ok || !auto || !line || spoken.current === line) return;
+    if (!ok || !auto || !line || spoken.current === line || !soundSystem.isEnabled()) return; // auto read-aloud follows the sound switch
     spoken.current = line;
     const id = setTimeout(() => say(read()), 150);
     return () => clearTimeout(id);
