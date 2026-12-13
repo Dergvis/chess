@@ -159,6 +159,7 @@ export default function WorldApp({
       emit("world_first_view");
     }
   }, [loaded, screen, learning.experience, learning.calibrated]);
+  const tourNowRef = useRef(false);
   // 13.12 (owner): the map tour comes after the first win, on the first return to the map.
   useEffect(() => {
     if (!loaded || screen !== "map" || morningOpen || !save.journey?.tourAfterWin) return;
@@ -167,6 +168,7 @@ export default function WorldApp({
     n.journey!.tourAfterWin = false;
     commit(n);
     emit("tour_after_first_win");
+    tourNowRef.current = true; setGarageToast(null); // one message at a time: the tour, not the garage toast
     // no cleanup: committing the flag re-runs this effect and must not cancel the tour
     setTimeout(() => window.dispatchEvent(new Event("chezzies-show-tour")), 400);
   }, [loaded, screen, morningOpen, save.journey?.tourAfterWin]);
@@ -202,7 +204,7 @@ export default function WorldApp({
     setScreen("learning");
   }
   function commitWith<T>(f: (s: WorldSave) => T): T { const n = structuredClone(saveRef.current); const r = f(n); commit(n); return r; }
-  useEffect(() => { if (!loaded || screen !== "map") return; const r = commitWith((s) => garageSync(s)); if (r.parts > 0) { setGarageToast(r); const id = setTimeout(() => setGarageToast(null), 6000); return () => clearTimeout(id); } }, [loaded, screen]);
+  useEffect(() => { if (!loaded || screen !== "map") return; const r = commitWith((s) => garageSync(s)); if (r.parts > 0 && !tourNowRef.current) { setGarageToast(r); const id = setTimeout(() => setGarageToast(null), 6000); return () => clearTimeout(id); } }, [loaded, screen]);
   function commit(next: WorldSave) {
     saveRef.current = next;
     setSave(next);
