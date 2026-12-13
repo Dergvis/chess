@@ -3567,3 +3567,15 @@ body:has(.world-tour) .resume-ribbon,body:has(.tale-layer) .resume-ribbon{displa
 @keyframes tale-hand-up{50%{transform:translate(-50%,-12%)}}
 @keyframes tale-hop{to{transform:translateY(-8px)}}
 @media(prefers-reduced-motion:reduce){.tale-light::after,.tale-hand,.tale-pet{animation:none}.world-scene.tale-zoom .world-landscape{transition:none;transform:none}}
+
+/* 13.12 appnarr/appgameux: hero portrait in the cloud, whole cloud reads the line, tap beside the frame hops once, other fortress names dimmed */
+.tale-face{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:#ffe7a8;border:2px solid #d9b369}
+.tale-cloud{cursor:pointer}
+body:has(.tale-layer) .world-marker:not(.recommended-location) .marker-scroll{opacity:.25;transition:opacity .3s}
+.tale-nudge-a .tale-hand{animation:tale-nudge .5s ease-out 1,tale-hand .9s ease-in-out .5s infinite}.tale-nudge-b .tale-hand{animation:tale-nudge2 .5s ease-out 1,tale-hand .9s ease-in-out .5s infinite}
+.tale-nudge-a .tale-hand-up{animation:tale-nudge-up .5s ease-out 1,tale-hand-up .9s ease-in-out .5s infinite}.tale-nudge-b .tale-hand-up{animation:tale-nudge-up2 .5s ease-out 1,tale-hand-up .9s ease-in-out .5s infinite}
+.tale-nudge-a .tale-light{animation:tale-pop-a .45s ease-out 1}.tale-nudge-b .tale-light{animation:tale-pop-b .45s ease-out 1}
+@keyframes tale-nudge{40%{transform:translate(-50%,-140%) scale(1.25)}}
+@keyframes tale-nudge-up{40%{transform:translate(-50%,40%) scale(1.25)}}@keyframes tale-nudge2{40%{transform:translate(-50%,-140%) scale(1.25)}}@keyframes tale-nudge-up2{40%{transform:translate(-50%,40%) scale(1.25)}}
+@keyframes tale-pop-a{40%{transform:scale(1.06)}}@keyframes tale-pop-b{40%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.tale-nudge-a .tale-hand,.tale-nudge-b .tale-hand,.tale-nudge-a .tale-light,.tale-nudge-b .tale-light{animation:none}}

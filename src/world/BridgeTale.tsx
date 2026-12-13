@@ -3,29 +3,37 @@
 // then ONE line "Tap the fortress to enter!" and a pointing hand. Nothing to read, no timer:
 // a tap during the walk puts the hero at the gate; at the gate only the fortress is a target.
 // The map does the walking (WorldMap.tsx); this layer is the dim light, the hand and the line.
-import { SpeakButton } from "./Joy";
-import { Ico } from "./Ico";
+import { useState } from "react";
+import { SpeakButton, say } from "./Joy";
+import { soundSystem } from "../shared/lib/soundSystem";
 
 export type TaleRect = { left: number; top: number; width: number; height: number };
 
 export default function BridgeTale({
   stage,
   rect,
-  pet,
+  heroImg,
   onSkip,
   onEnter,
 }: {
   stage: "walk" | "gate";
   rect: TaleRect | null;
-  pet: string;
+  heroImg: string;
   onSkip: () => void;
   onEnter: () => void;
 }) {
   const line = "Tap the fortress to enter!";
+  // appgameux 13.12: a tap beside the frame is not silence — the hand and the light hop once, the line plays again (sound on)
+  const [nudge, setNudge] = useState(0);
+  const readLine = (el: HTMLElement | null) => say((el?.querySelector(".tale-cloud b")?.textContent || "").trim());
   return (
     <div
-      className={"tale-layer tale-" + stage}
-      onClick={() => stage === "walk" && onSkip()}
+      className={"tale-layer tale-" + stage + (nudge % 2 ? " tale-nudge-a" : nudge ? " tale-nudge-b" : "")}
+      onClick={(e) => {
+        if (stage === "walk") return onSkip();
+        setNudge((n) => n + 1);
+        if (soundSystem.isEnabled()) readLine(e.currentTarget);
+      }}
     >
       {rect && <div className="tale-light" style={rect} aria-hidden="true" />}
       {stage === "gate" && rect && (
@@ -51,8 +59,16 @@ export default function BridgeTale({
           >
             {rect.top < 90 ? "👆" : "👇"}
           </span>
-          <div className="tale-cloud" role="status">
-            <Ico n={pet} size={52} />
+          {/* appnarr 13.12: the line belongs to the child's hero (portrait), the little dragon stays silent by the hero */}
+          <div
+            className="tale-cloud"
+            role="status"
+            onClick={(e) => {
+              e.stopPropagation();
+              readLine(e.currentTarget.parentElement);
+            }}
+          >
+            <img className="tale-face" src={heroImg} alt="" aria-hidden="true" draggable={false} />
             <b>{line}</b>
             <SpeakButton line={line} auto />
           </div>

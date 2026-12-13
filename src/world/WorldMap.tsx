@@ -652,7 +652,7 @@ export default function WorldMap({
         )}
       </footer>
       {tale && (
-        <BridgeTale stage={tale} rect={taleRect} pet={petOf(save).icon} onSkip={toGate} onEnter={enterFromTale} />
+        <BridgeTale stage={tale} rect={taleRect} heroImg={heroArt[hero]?.image || "/assets/pieces/w-n.png"} onSkip={toGate} onEnter={enterFromTale} />
       )}
       {tour && (
         <WorldTour
