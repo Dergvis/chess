@@ -31,7 +31,8 @@ import { VisualGarage as GarageScreen } from "./codex-race/VisualGarage";
 import { RaceCodexScreen as RaceScreen } from "./codex-race/RaceCodexScreen";
 import { sync as garageSync } from "./garage";
 import { holidayPuzzle, holidayWin } from "./fair";
-import { dailyChallenge, dailyBaseId, claim as morningClaim, seen as morningSeen } from "./morning";
+import { dailyChallenge, dailyBaseId, claim as morningClaim, seen as morningSeen, status as morningStatus } from "./morning";
+import { seedExperience } from "./challenges/adaptive";
 import WorldMap from "./WorldMap";
 import KingdomScene from "./KingdomScene";
 import HeroSelectScreen from "../features/hero/HeroSelectScreen";
@@ -82,6 +83,7 @@ type Screen =
   | "game"
   | "result"
   | "review";
+const NO_SAVE_PROMPT = true; // owner 13.12: saving is offered to the parent, not pushed at the child
 export default function WorldApp({
   initialChoose = false,
   initialHero,
@@ -171,7 +173,7 @@ export default function WorldApp({
       emit("misty_lands_unlocked");
     }
   }, [loaded, screen, save]);
-  useEffect(()=>{if(!ACCOUNTS_ENABLED||!loaded||!isGuest||!['map','result'].includes(screen))return;const achievement=Object.values(save.learning?.paths||{}).reduce((n,p)=>n+p.completed.length,0);const games=save.games.filter(g=>g.reason!=='in-progress').length;const day=new Date().toDateString(),last=localStorage.getItem('chezzies-guest-day');localStorage.setItem('chezzies-guest-day',day);if((achievement>0||games>=2||(last&&last!==day))&&!sessionStorage.getItem('chezzies-save-prompt')){sessionStorage.setItem('chezzies-save-prompt','1');setSavePrompt(true);emit('save_progress_prompt_shown');}},[loaded,screen,isGuest,save]);
+  useEffect(()=>{if(NO_SAVE_PROMPT||!ACCOUNTS_ENABLED||!loaded||!isGuest||!['map','result'].includes(screen))return;const achievement=Object.values(save.learning?.paths||{}).reduce((n,p)=>n+p.completed.length,0);const games=save.games.filter(g=>g.reason!=='in-progress').length;const day=new Date().toDateString(),last=localStorage.getItem('chezzies-guest-day');localStorage.setItem('chezzies-guest-day',day);if((achievement>0||games>=2||(last&&last!==day))&&!sessionStorage.getItem('chezzies-save-prompt')){sessionStorage.setItem('chezzies-save-prompt','1');setSavePrompt(true);emit('save_progress_prompt_shown');}},[loaded,screen,isGuest,save]);
   function startPath(mode: "path" | "mixed" = "path", practice = false, skill = territory) {
     if (mode === "mixed") {if(mistyUnlocked(saveRef.current))train(undefined,true);return;}
     if((saveRef.current.learning?.paths[skill]?.completed.length||0)>=4){train(skill);return;}
@@ -382,6 +384,8 @@ export default function WorldApp({
       setScreen(
         initialChoose || !s.player.selectedCharacter ? "choose" : "map"
       );
+      // 13.12 (№512): a returning hero opens straight onto today's puzzle by the campfire.
+      if (!initialChoose && s.player.selectedCharacter && s.journey?.worldSeen && !morningStatus(s).doneToday) setMorningOpen(true);
       setLoaded(true);
     });
     return () => {
@@ -498,10 +502,15 @@ export default function WorldApp({
         localOnly
         onHeroSelected={(id) => {
           if (!id) return;
-          commit(selectCharacter(saveRef.current, id as HeroId));
+          const s = selectCharacter(saveRef.current, id as HeroId);
+          // 13.12 (№506): a new guest goes from the hero straight to the first task.
+          const fresh = isGuest && !s.learning?.experience && !s.learning?.calibrated;
+          if (fresh) { const l = ensureLearning(s); seedExperience(l, "new"); l.calibrated = true; s.journey!.onboardingSeen = true; s.journey!.worldSeen = true; }
+          commit(s);
           emit("hero_selected", { hero: id });
           onSelectHero?.(id as HeroId);
           setScreen("map");
+          if (fresh) { const loc = nextLocation(s); if (loc) setTimeout(() => arrive(loc), 0); }
         }}
       />
     );

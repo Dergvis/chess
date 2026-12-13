@@ -194,3 +194,6 @@
     letter-spacing: 1px;
   }
 }
+
+/* 13.12: button over the playing video */
+.splash-content-now{position:absolute;inset:auto 0 calc(env(safe-area-inset-bottom) + 9vh) 0;z-index:3;display:flex;justify-content:center;pointer-events:none}.splash-content-now .btn-play{pointer-events:auto;min-height:56px;font-size:22px}

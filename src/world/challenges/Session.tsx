@@ -17,6 +17,8 @@ import { topics } from "./catalog";
 import { emit } from "../events";
 import type { CandidateProof } from "./acceptance";
 import { matchesObjective } from "./acceptance";
+import { heroArt } from "../catalog";
+import { loadWorld } from "../progress";
 const material = (b: Chess, color: string) =>
   b
     .board()
@@ -107,6 +109,10 @@ export default function ChallengeSession({
       hidden: document.hidden,
     });
   const [message, setMessage] = useState("");
+  // 13.12 (owner, gameux lock): one hero line instead of "Try once more"; help ladder after each mistake.
+  const [heroLine, setHeroLine] = useState("");
+  const autoRetry = useRef(false);
+  const portrait = (() => { try { return (heroArt as any)[loadWorld().player.selectedCharacter || ""]?.image as string | undefined; } catch { return undefined; } })();
   const [proof, setProof] = useState<CandidateProof | null>(null),
     [proofError, setProofError] = useState(false),
     [proofRetry, setProofRetry] = useState(0);
@@ -404,6 +410,18 @@ export default function ChallengeSession({
         core.makeMove({ from, to, promotion: promotion as any });
         setBoard(core.getState());
         setSelected(null);
+        if (!multi) {
+          autoRetry.current = true;
+          setHeroLine("Oops! Back it goes.");
+          const lvl = Math.min(3, errors.current.filter((e) => /^[a-h][1-8][a-h][1-8]/.test(e)).length), right = candidate;
+          setTimeout(() => {
+            if (!alive.current) return;
+            reset();
+            setHints((h) => Math.max(h, lvl));
+            if (lvl >= 3 && right) showMe(right);
+            else setHeroLine(lvl === 1 ? "Tap the glowing piece!" : "Now tap this square!");
+          }, 1100);
+        }
         return;
       }
     }
@@ -447,7 +465,17 @@ export default function ChallengeSession({
       abort.abort();
     };
   }, [board.fen, videoBusy, status, retry]);
+  function showMe(m: string) {
+    autoRetry.current = true;
+    setHeroLine("Watch me! Now you try.");
+    setStatus("retry");
+    const k = new ChessCore(c.fen);
+    k.makeMove({ from: m.slice(0, 2), to: m.slice(2, 4), promotion: (m[4] || undefined) as any });
+    setBoard(k.getState());
+    setTimeout(() => { if (!alive.current) return; reset(); setHints(3); setHeroLine("Now tap this square!"); }, 1700);
+  }
   function reset() {
+    autoRetry.current = false;
     const next = new ChessCore(c.fen);
     setCore(next);
     setBoard(next.getState());
@@ -466,7 +494,8 @@ export default function ChallengeSession({
   function recognize(answer:boolean){if(answer===chess.isCheckmate())finish(true);else{attempts.current++;errors.current.push('recognition');setMessage("Check every escape: move away, block or capture the attacker.");}}
   const header=(<div className="training-task-header lesson-panel">
     <span className="lesson-number">{caption||"CHESS CHALLENGE"}</span>
-    <h1>{status==='correct'?(chess.isCheckmate()?"Checkmate!":"You did it!"):status==='retry'?"Nearly! "+view.title:view.title}</h1>
+    <h1>{status==='correct'?(chess.isCheckmate()?"Checkmate!":"You did it!"):status==='retry'&&!autoRetry.current?"Nearly! "+view.title:view.title}</h1>
+    {(status==='correct'||heroLine)&&<div className="hero-line" role="status">{portrait&&<img src={portrait} alt="" />}<b>{status==='correct'?(chess.isCheckmate()?"You did it! Checkmate!":"You did it!"):heroLine}</b></div>}
     <p className="task-instruction">{status==='correct'?view.success:message||view.instruction}</p>
     {view.step&&status==='playing'&&<p className="task-step" role="status">{view.step}</p>}
     <div className="task-tools"><div className={'turn-banner turn-'+board.turn}>{chess.isCheckmate()?"Position finished · checkmate":(board.turn==='b'?"⚫ Black to move":"⚪ White to move")+(targetMode?" · just choose an answer":'')}</div>
@@ -513,7 +542,7 @@ export default function ChallengeSession({
         </p>
       )}
 
-      {hints>0&&status==='playing'&&<p className="lesson-hint" role="status">{view.hints[Math.min(2,hints-1)]}{hints>=2&&!targetMode?" Look closely at the highlighted piece.":''}{hints>=3&&!targetMode?" Compare the squares marked in gold.":''}</p>}
+      {hints>0&&status==='playing'&&!heroLine&&<p className="lesson-hint" role="status">{view.hints[Math.min(2,hints-1)]}{hints>=2&&!targetMode?" Look closely at the highlighted piece.":''}{hints>=3&&!targetMode?" Compare the squares marked in gold.":''}</p>}
       {recognizingMate&&status==='playing'&&<div className="mate-recognition"><button className="world-button" onClick={()=>recognize(true)}>It is checkmate</button><button className="lesson-secondary" onClick={()=>recognize(false)}>The king can escape</button></div>}
       {targetMode && !recognizingMate && status === "playing" && (
         <>
@@ -543,7 +572,7 @@ export default function ChallengeSession({
           </button>
         </>
       )}
-      {c.type === "CHOOSE_MOVE" && status === "playing" && !preparing && (
+      {c.type === "CHOOSE_MOVE" && c.chapter !== 1 && status === "playing" && !preparing && (
         <div className="move-choices">
           {c.choices?.map((m) => (
             <button
@@ -588,7 +617,7 @@ export default function ChallengeSession({
               : `Hint${hints ? ` ${hints}/3` : ""}`}
           </button>
         )}
-        {status === "retry" && (
+        {status === "retry" && !autoRetry.current && (
           <button className="world-button" disabled={videoBusy} onClick={reset}>
             Try once more
           </button>
@@ -670,9 +699,9 @@ export default function ChallengeSession({
           header,
           panel,
           targets: targetMode ? picked : view.highlights,
-          candidates: hints >= 3 ? narrowed : [],
+          candidates: targetMode ? (hints >= 3 ? narrowed : []) : hints >= 2 && candidate ? [candidate.slice(2, 4)] : [],
           source: targetMode ? c.source : undefined,
-          hint: hints >= 2 ? hintSource : undefined,
+          hint: hints >= 1 ? hintSource : undefined,
           onSquare: targetMode && !recognizingMate
             ? (s) => {
                 if (status === "playing" && chess.get(s as Square))

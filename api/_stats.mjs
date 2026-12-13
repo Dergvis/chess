@@ -1,7 +1,10 @@
 // Anonymous first-party gameplay statistics and the owner's admin data (admin 2.0).
 // Kept apart from player accounts: every table here is created by statsDb(), so a stats failure
 // never breaks sign-in or saves. The leading underscore keeps Vercel from exposing this file as a route.
-import {timingSafeEqual} from 'node:crypto';
+import {timingSafeEqual,createHash} from 'node:crypto';
+// Our own servers (pult browser, owner's VPN) are not players: dropped at the door. Only salted hashes here, the repo is public.
+const OURS=new Set(['16f2cee4b5829965295ce611','0e5c9195e0855b4382a69ef6']);
+const ours=ip=>!!ip&&OURS.has(createHash('sha256').update('chezzies-ours:'+ip).digest('hex').slice(0,24));
 import {privacyMode,countryOf,clientIp,markOf,monthSalt,dayKey} from './_privacy.mjs';
 
 const out=(res,status,body)=>res.status(status).json(body);
@@ -53,6 +56,7 @@ export async function ingest(sql,req,res,b){
   if(BOTS.test(String(req.headers['user-agent']||'')))return res.status(204).end();
   const mode=privacyMode(req);
   if(mode==='off')return res.status(204).end();   // Sec-GPC / DNT: not counted at all
+  if(ours(clientIp(req)))return res.status(204).end();   // our own visits (owner 13.12)
   const e=b||{};
   if(mode==='eu'){   // nothing comes from browser storage; the visit and player ids are derived here
     const salt=await monthSalt(sql),ip=clientIp(req),ua=String(req.headers['user-agent']||'');
@@ -182,6 +186,14 @@ export async function adminData(sql,req,res,path){
     const screens=await sql`SELECT name,count(DISTINCT visit_id)::int AS visits FROM international_site_events WHERE kind='screen' AND created_at>now()-make_interval(days=>${days}) GROUP BY name ORDER BY 2 DESC LIMIT 40`;
     const buttons=await sql`SELECT label,COALESCE(params->>'screen','') AS screen,count(*)::int AS times,count(DISTINCT visit_id)::int AS visits FROM international_site_events WHERE kind='click' AND created_at>now()-make_interval(days=>${days}) GROUP BY 1,2 ORDER BY 3 DESC LIMIT 60`;
     out(res,200,{days,totals,results,started,reasons,abandoned,screens,buttons});return true;
+  }
+  if(path==='/api/admin/funnel'){
+    // Game funnel by step (owner 13.12, applaw 3623): step name, language, time and the visit's source only.
+    const days=daysOf(req);
+    const steps=await sql`WITH v AS (SELECT visit_id,(array_agg(source ORDER BY created_at))[1] AS source FROM international_site_events WHERE created_at>now()-make_interval(days=>${days}) GROUP BY visit_id)
+      SELECT e.lang,v.source,e.name,count(DISTINCT CASE WHEN e.player_id<>'' THEN e.player_id ELSE e.visit_id END)::int AS players FROM international_site_events e JOIN v USING(visit_id) WHERE e.name LIKE 'step:%' AND e.created_at>now()-make_interval(days=>${days}) GROUP BY 1,2,3 ORDER BY 1,2,3`;
+    const back=await sql`SELECT lang,count(*)::int AS players FROM (SELECT lang,player_id FROM international_site_events WHERE name='step:open' AND player_id<>'' AND created_at>now()-make_interval(days=>${days}) GROUP BY 1,2 HAVING count(DISTINCT created_at::date)>=2) x GROUP BY 1`;
+    out(res,200,{days,steps,back});return true;
   }
   if(path==='/api/admin/seo'){
     const rows=await sql`SELECT DISTINCT ON (kind) kind,taken_at,data FROM international_seo_snapshots ORDER BY kind,taken_at DESC`;

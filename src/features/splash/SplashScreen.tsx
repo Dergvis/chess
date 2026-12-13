@@ -73,6 +73,7 @@ export default function SplashScreen({ onPlay, onLogin }: SplashScreenProps) {
     ? { pointerEvents: 'none', objectFit: 'contain', width: '100%', height: '100%' }
     : { pointerEvents: 'none', objectFit: 'cover' };
 
+  const play=()=>{localStorage.setItem("chezzies-intro-seen","1");emit("play_free_clicked");if(!getAuth().isLoggedIn)emit("guest_session_started");onPlay();};
   return (
     <div className="splash-screen" data-page="1">
       {!videoEnded ? (
@@ -89,7 +90,14 @@ export default function SplashScreen({ onPlay, onLogin }: SplashScreenProps) {
             onError={handleVideoError}
             className="splash-video"
             style={videoStyle}
+            onClick={()=>setVideoEnded(true)}
           />
+          {/* Owner 13.12: the button is there at once, the video plays behind it; a tap skips the video. */}
+          <div className="splash-content splash-content-now">
+            <div className="splash-buttons">
+              <button className="btn-splash btn-play" onClick={play}>Play free</button>
+            </div>
+          </div>
         </>
       ) : (
         <>
@@ -101,7 +109,7 @@ export default function SplashScreen({ onPlay, onLogin }: SplashScreenProps) {
           <div className="splash-overlay" />
           <div className="splash-content animate-fadeIn">
             <div className="splash-buttons">
-              <button className="btn-splash btn-play" onClick={()=>{localStorage.setItem("chezzies-intro-seen","1");emit("play_free_clicked");if(!getAuth().isLoggedIn)emit("guest_session_started");onPlay();}}>
+              <button className="btn-splash btn-play" onClick={play}>
                 Play free
               </button>
               <button className="btn-splash btn-login" onClick={onLogin}>

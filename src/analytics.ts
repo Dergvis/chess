@@ -84,8 +84,13 @@ export function trackGameEvent(name:string,metadata?:unknown){
  send('event','game:'+name,undefined,{params});
  trackGoogle(name,{...googleBase(),...withoutId(params)});
 }
+/** Game funnel steps (owner 13.12, applaw 3623): once per visit, only the step name; language, time and
+ * source come from the existing envelope. No new ids, no free text, never to Google or other services. */
+export type Step='open'|'intro_passed'|'board_seen'|'first_move'|'first_solved'|'game_started';
+const stepsSent=new Set<Step>();
+export function trackStep(step:Step){if(stepsSent.has(step))return;stepsSent.add(step);send('event','step:'+step);}
 /** Board trail (moves, rejected taps, drag attempts): first-party only, not sent to Google. Limits live in createBoardTrail. */
-export function trackBoardEvent(name:TrailEvent,params:Params){send('event','game:'+name,undefined,{params});}
+export function trackBoardEvent(name:TrailEvent,params:Params){if(name==='move_made')trackStep('first_move');send('event','game:'+name,undefined,{params});}
 /** The anonymous device id, so a Help question can be linked to what this player did (empty if storage is off). */
 export function anonymousPlayerId(){return typeof window==='undefined'||mode!=='std'?'':playerId();}
 // Button and link clicks everywhere: one delegated listener, stable labels, throttled.
@@ -111,7 +116,8 @@ export function startVisitClock(){if(pinging||typeof document==='undefined')retu
 export function recordVisit(){void privacy().then(m=>{if(m==='std')rememberVisit();});startVisitClock();installClickTracking();}
 function rememberVisit(){try{if(!localStorage.getItem('chezzies-visited')&&!sessionStorage.getItem('chezzies-session'))sessionStorage.setItem('chezzies-first','1');if(localStorage.getItem('chezzies-visited')&&!sessionStorage.getItem('chezzies-session'))track('return_visit');localStorage.setItem('chezzies-visited','1');sessionStorage.setItem('chezzies-session','1');}catch{/* Play does not depend on analytics. */}}
 
-if (typeof window !== 'undefined' && ['chezzies.app','www.chezzies.app'].includes(location.hostname) && !browserOptOut()) {   // GPC/DNT: Vercel Analytics off too (applaw 07.12)
+if (typeof window !== 'undefined' && ['chezzies.app','www.chezzies.app'].includes(location.hostname) && !browserOptOut() && !/^\/(es\/)?play(\/|$)/.test(location.pathname)) {   // no external services inside the game (applaw 13.12)
+   // GPC/DNT: Vercel Analytics off too (applaw 07.12)
  inject({mode:'production',beforeSend(event){const url=new URL(event.url);url.search='';url.hash='';url.pathname=safePath(url.pathname);return {...event,url:url.toString()};}});
 }
 
