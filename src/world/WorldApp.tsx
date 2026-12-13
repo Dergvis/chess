@@ -164,11 +164,13 @@ export default function WorldApp({
   }, [loaded, screen, learning.experience, learning.calibrated]);
   const tourNowRef = useRef(false);
   // Pack 3 (owner 13.12): right after the first checkmate — one window "Play a game with <weakest bot>" ▶.
-  useEffect(() => connectAnalytics((e) => { if (e.eventName === "puzzle_solved" && e.metadata?.id === "first-mate-1" && !saveRef.current.journey?.botDone) commitWith((s) => { s.journey!.botPending = true; }); }), []);
-  useEffect(() => { if (loaded && screen === "map" && !morningOpen && save.journey?.botPending && !botInvite) { setBotInvite(true); setGarageToast(null); emit("bot_invite_shown"); } }, [loaded, screen, morningOpen, save.journey?.botPending]);
+  // Kept in memory, not in the save: the learning screen writes its own copy of the save afterwards.
+  const [botFlag, setBotFlag] = useState(false);
+  useEffect(() => connectAnalytics((e) => { if (e.eventName === "puzzle_solved" && e.metadata?.id === "first-mate-1" && !saveRef.current.journey?.botDone) setBotFlag(true); }), []);
+  useEffect(() => { if (loaded && screen === "map" && !morningOpen && botFlag && !botInvite && !saveRef.current.journey?.botDone) { setBotInvite(true); setGarageToast(null); emit("bot_invite_shown"); } }, [loaded, screen, morningOpen, botFlag]);
   function startFirstBot(go: boolean) {
-    setBotInvite(false);
-    commitWith((s) => { s.journey!.botPending = false; s.journey!.botDone = true; });
+    setBotInvite(false); setBotFlag(false);
+    commitWith((s) => { s.journey!.botDone = true; });
     if (!go) return;
     const g: GameRecord = { id: `game-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, result: "quit", characterId: hero, reason: "in-progress", opponent: opponentIds[0], level: 1, playerColor: "w", duration: 0, moves: [] };
     setSimpleGame(true); setLevel(1); setColor("w"); setActive(g);
@@ -177,7 +179,7 @@ export default function WorldApp({
   }
   // 13.12 (owner): the map tour comes after the first win, on the first return to the map.
   useEffect(() => {
-    if (!loaded || screen !== "map" || morningOpen || !save.journey?.tourAfterWin || save.journey?.botPending || botInvite) return;
+    if (!loaded || screen !== "map" || morningOpen || !save.journey?.tourAfterWin || botFlag || botInvite) return;
     const n = structuredClone(saveRef.current);
     ensureLearning(n);
     n.journey!.tourAfterWin = false;
@@ -186,7 +188,7 @@ export default function WorldApp({
     tourNowRef.current = true; setGarageToast(null); // one message at a time: the tour, not the garage toast
     // no cleanup: committing the flag re-runs this effect and must not cancel the tour
     setTimeout(() => window.dispatchEvent(new Event("chezzies-show-tour-short")), 400);
-  }, [loaded, screen, morningOpen, save.journey?.tourAfterWin, save.journey?.botPending, botInvite]);
+  }, [loaded, screen, morningOpen, save.journey?.tourAfterWin, botFlag, botInvite]);
   useEffect(() => {
     if (
       loaded &&
@@ -426,7 +428,7 @@ export default function WorldApp({
         const c = bridgePuzzle(BRIDGE.p);
         emit("bridge_opened", { puzzle: BRIDGE.p || "-", known: !!c, hero: BRIDGE.hero || "-" });
         if (c) { setBridgeMode(true); setPuzzle(c); emit("challenge_started", { challenge: c.id, skill: c.skill }); setScreen("puzzle"); }
-        else { setScreen("map"); const loc = nextLocation(s); if (fresh && loc) setTimeout(() => arrive(loc), 0); }
+        else { setScreen("map"); const loc = nextLocation(s), l = ensureLearning(s); if (loc && (fresh || (l.firstSteps ?? 0) < 11)) setTimeout(() => arrive(loc), 0); }
         clearBridge();
       }
       setLoaded(true);
