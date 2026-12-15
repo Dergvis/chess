@@ -295,7 +295,7 @@ export default function WorldApp({
       setScreen("upgrade");
     } else setScreen(destination);
   }
-  function arrive(id: string) {
+  function arrive(id: string, fromTale = false) {
     if (!locationUnlocked(saveRef.current, id)) return;
     if(id!=="polygon"&&(saveRef.current.learning?.paths[id]?.completed.length||0)<4&&!premiumGate(id))return;
     emit("location_opened", { location: id });
@@ -310,7 +310,13 @@ export default function WorldApp({
       return;
     }
     setTerritory(id);
-
+    // appnarr 13.12: the child has just "entered the fortress" from the bridge tale — straight to the board
+    // (the first path puzzle opens with its own example), the fortress card only on later visits
+    // the tale plays once (first win), so this is the first entry; the path continues the first steps here
+    if (fromTale && id !== "arena" && !saveRef.current.learning?.paths[id]?.completed.length) {
+      startPath("path", false, id);
+      return;
+    }
     setScreen(id === "arena" ? "arena" : "territory");
   }
   function startChallenge(c: Challenge) {

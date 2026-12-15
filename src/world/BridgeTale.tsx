@@ -65,6 +65,7 @@ export default function BridgeTale({
             role="status"
             onClick={(e) => {
               e.stopPropagation();
+              setNudge((n) => n + 1); // appgameux 13.12: after the line the hand hops — back to the fortress
               readLine(e.currentTarget.parentElement);
             }}
           >
