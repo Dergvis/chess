@@ -56,7 +56,8 @@ CHEZZIES (also written CHEZZIES Chess) is a chess adventure game for young begin
 - [Checkmate in 2 or 3 Moves: Fastest Checkmates for Kids](https://chezzies.app/fastest-checkmates-for-kids/): Yes, checkmate in 2 moves is possible: Fool’s mate.
 - [Chess Mini-Games for Beginners: 7 Simple Games](https://chezzies.app/chess-mini-games-for-beginners/): Short chess games for kids, on just a few pieces. Start before full chess.
 - [Free Printable Chess Rules for Kids](https://chezzies.app/chess-rules-cheat-sheet-for-kids/): Free printable chess rules for kids: one page. Print it, hang it, play.
-- [Daily Chess Puzzle: How It Works](https://chezzies.app/daily-chess-puzzle-for-kids/): A daily chess puzzle is one new puzzle each day. Solve it, then come back tomorrow.
+- [Daily Chess Puzzle: How It Works](https://chezzies.app/daily-chess-puzzle-for-kids/): A daily chess puzzle: one new puzzle each day. Solve it, come back tomorrow.
+- [What Direction Can Chess Pieces Move?](https://chezzies.app/chess-piece-moves-cheat-sheet/): Rooks go straight, bishops go diagonally, queens do both. Knights jump in an L. Pawns go forward.
 
 ## Español
 
