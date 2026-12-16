@@ -10,7 +10,7 @@ export const batch4En=[
  meta:'By the CHEZZIES team · Updated December 2026',metaDesc:'Yes, you can checkmate in 2 moves (Fool’s mate) or 3 moves. Learn both, plus Scholar’s mate in 4. Easy steps for kids, then play free.',
  intro:'Yes, checkmate in 2 moves is possible: Fool’s mate.',puzzle:['checkmate',2],
  sections:[
-  ['The fastest checkmates at a glance','This page is for kids who already know how the pieces move; younger kids can follow the boards with an adult. Checkmate means the king is attacked and has no way to escape: the game is over. A 3-move mate exists too, and Scholar’s mate takes 4 moves. Fool’s mate is named after the player who falls for it; Scholar’s mate is the classic trap that beginners learn first. Learn all three, then play free.',{table:['Fastest checkmates',['Name','Moves','Winner','Moves played'],[
+  ['The fastest checkmates at a glance','This page is for kids who already know how the pieces move; younger kids can follow the boards with an adult. Checkmate means the king is attacked and has no way to escape: the game is over. A 3-move mate exists too, and Scholar’s mate takes 4 moves. Fool’s mate is the fastest checkmate there is. It’s an old chess name, and even strong players learn it so they never fall for it. Scholar’s mate is the classic trap that beginners learn first. Learn all three, then play free.',{table:['Fastest checkmates',['Name','Moves','Winner','Moves played'],[
    ['Fool’s mate','2','Black','1. f3 e5 2. g4 Qh4#'],
    ['Mate in 3 moves','3','White','1. e4 f6 2. d4 g5 3. Qh5#'],
    ['Scholar’s mate','4','White','1. e4 e5 2. Bc4 Nc6 3. Qh5 Nf6 4. Qxf7#']]]},{note:'1 move = 1 turn for White and 1 for Black. These mates only work when the other side makes mistakes.'}],
@@ -20,7 +20,7 @@ export const batch4En=[
   ['Can you checkmate in 3 moves?','Yes. White plays e4 and d4, then Qh5. It works only if Black plays f6 and g5.'],
   ['Is there a 1-move checkmate from the start?','No. From the starting position, the fastest is Fool’s mate in 2 moves. In the middle of a game, one move can finish it: that is a “checkmate in one” puzzle, like the one on this page.'],
   ['What is Scholar’s mate for kids?','A 4-move trap. White’s queen and bishop aim at the f7 pawn. If Black doesn’t defend it, the queen takes f7: checkmate.'],
-  ['Can kids practice checkmates on Chezzies?','Yes. CHEZZIES is a free chess adventure game for kids from age 3 (the youngest play with an adult), with no ads. You play against the computer, with no chat with other players. In the Arena, the game’s play mode, kids can play the easiest computer opponents. No account needed to play; sign up only to save progress. Press Start adventure: the game opens right in your browser, no download.'],
+  ['Can kids play chess on Chezzies?','Yes. CHEZZIES is a free chess adventure game for kids from age 3 (the youngest play with an adult), with no ads. You play against the computer, with no chat with other players. In the Arena, the game’s play mode, kids can play the easiest computer opponents and try these checkmates themselves. No account needed to play; sign up only to save progress. Press Start adventure: the game opens right in your browser, no download.'],
  ],
  boardsNote:'Three boards, each at the moment of checkmate. White plays from the bottom, Black from the top. How to read the moves: K king, Q queen, R rook, B bishop, N knight, no letter for a pawn; the square comes next (f3, h4); x means captures, # checkmate.',
  boards:[

@@ -53,6 +53,7 @@ CHEZZIES (also written CHEZZIES Chess) is a chess adventure game for young begin
 - [Chess for 6-Year-Olds](https://chezzies.app/chess-for-6-year-olds/): Yes. Six is a good age: with 10-minute lessons, a child can meet every piece in a week.
 - [How to Start Learning Chess as an Adult](https://chezzies.app/how-to-learn-chess-as-an-adult/): Start with the rules, then checkmate patterns and short games: 15 minutes a day for four weeks is a good start.
 - [A 20-minute chess lesson for your class or club](https://chezzies.app/for-teachers/): Print one page and teach checkmate in 20 minutes, with no preparation: a chess lesson for kids. Tablets are optional.
+- [Checkmate in 2 or 3 Moves: Fastest Checkmates for Kids](https://chezzies.app/fastest-checkmates-for-kids/): Yes, checkmate in 2 moves is possible: Fool’s mate.
 
 ## Español
 
