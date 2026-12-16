@@ -3,6 +3,7 @@ import {batch1En} from './batch1-en.mjs';
 import {batch3En} from './batch3-en.mjs';
 import {batch4En} from './batch4-en.mjs';
 import {batch5En} from './batch5-en.mjs';
+import {batch6En} from './batch6-en.mjs';
 import {teachersEn} from './teachers.mjs';
 export {pieceGuide,teachSteps,sessionPlan} from './guides-en.mjs';
 export const origin='https://chezzies.app';
@@ -68,7 +69,7 @@ export const pages=[
 ],links:['learn-chess-for-kids','online-chess-for-kids']}
 ];
 
-pages.push(...guidePages,...batch1En,...batch3En,...teachersEn,...batch4En,...batch5En);  // #201 #232 16.12  // #269 16.12  // #518 live 13.12 (reader+applaw 3665)
+pages.push(...guidePages,...batch1En,...batch3En,...teachersEn,...batch4En,...batch5En,...batch6En);  // #570 16.12  // #201 #232 16.12  // #269 16.12  // #518 live 13.12 (reader+applaw 3665)
 
 // IDs refer to reviewed, playable positions in the production challenge catalogue.
 export const puzzleExamples=[
