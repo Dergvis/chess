@@ -127,7 +127,7 @@ export const piezasPages=[
  ['Alfil o caballo: ¿cuál es mejor?','Valen casi lo mismo, unos 3 puntos. El alfil es más fuerte cuando el tablero está abierto, con diagonales largas y libres. El caballo es mejor cuando hay muchas piezas juntas, porque salta por encima. Dos alfiles juntos suelen ser una gran pareja.'],
  ['Mini-reto para niños','Pon un alfil en d4 y cuenta en voz alta todas las casillas adonde puede ir. Pista: son 13. Después ponlo en una esquina, en a1, y cuenta otra vez: 7. ¿Dónde es más fuerte el alfil, en el centro o en la esquina?',{note:'Respuesta: en el centro, porque llega a más casillas.'}],
  ['Errores comunes de los niños con el alfil','Moverlo en línea recta como una torre. Saltar por encima de un peón. Cambiar de color de casilla. Olvidar que puede ir hacia atrás. Dejarlo encerrado detrás de sus propios peones toda la partida.'],
- ['¿Dónde puede practicar el alfil un niño?','En CHEZZIES el alfil solo se mueve por su diagonal. Así el niño ve enseguida que siempre se queda en casillas de su color.']
+ ['¿Dónde puede practicar el alfil un niño?','En CHEZZIES el alfil solo se mueve en diagonal. Así el niño ve enseguida que siempre se queda en casillas del mismo color.']
  ],links:['como-se-mueven-las-piezas-de-ajedrez','como-se-mueve-el-rey-en-ajedrez','problemas-de-ajedrez-para-ninos','juegos-de-ajedrez-para-ninos']},
 {slug:'como-se-mueve-el-caballo-en-ajedrez',en:null,article:true,title:'Cómo se mueve el caballo en ajedrez: salto en L | CHEZZIES',h1:'¿Cómo se mueve el caballo en ajedrez?',meta:M4,
  intro:'El caballo se mueve en L: dos casillas en línea recta y una de lado, y puede saltar piezas.',
@@ -146,7 +146,7 @@ export const piezasPages=[
  ['Truco para recordar la L','Di en voz alta «uno, dos… ¡y al lado!». Dos pasos rectos y uno de lado. Otro truco: el caballo siempre cae en una casilla de otro color.'],
  ['Mini-reto para niños','Pon un caballo en d4 y cuenta todas las casillas adonde puede saltar. Pista: son 8. Después ponlo en la esquina a1 y cuenta otra vez: solo 2. ¿Dónde es más fuerte el caballo?',{note:'Respuesta: en el centro. Por eso dicen «caballo en el borde, caballo que se pierde».'}],
  ['Errores comunes de los niños con el caballo','Hacer una L de tres pasos rectos. Moverlo en diagonal. Creer que captura las piezas que salta. Dejarlo en el borde, donde llega a pocas casillas.'],
- ['¿Dónde puede practicar el caballo un niño?','En CHEZZIES el tablero solo acepta saltos en L. Así el niño cuenta «uno, dos… ¡y al lado!» y el juego le confirma si la casilla es correcta.']
+ ['¿Dónde puede practicar el caballo un niño?','En CHEZZIES el tablero solo acepta saltos en L. Así el niño cuenta «dos casillas en línea y una al lado» y ve si el salto es correcto.']
  ],links:L4('como-se-mueve-el-caballo-en-ajedrez')},
 {slug:'como-se-mueve-la-torre-en-ajedrez',en:null,article:true,title:'Cómo se mueve la torre en ajedrez para niños | CHEZZIES',h1:'¿Cómo se mueve la torre en ajedrez?',meta:M4,
  intro:'La torre se mueve en línea recta, hacia adelante, atrás o a los lados, todas las casillas libres que quiera.',
@@ -183,7 +183,7 @@ export const piezasPages=[
  ['¿Por qué no sacar la reina muy pronto?','Es tu pieza más valiosa después del rey. Si sale al principio, las piezas del rival la persiguen y ganan tiempo. Es mejor sacar antes los caballos y los alfiles.'],
  ['Mini-reto para niños','Pon la reina en d4 en un tablero vacío y cuenta las casillas adonde puede ir: 14 como una torre y 13 como un alfil. ¿Cuánto da?',{note:'Respuesta: 27.'}],
  ['Errores comunes de los niños con la reina','Moverla como un caballo. Saltar por encima de una pieza. Sacarla muy pronto y perderla. Ponerla en la casilla del otro color al empezar.'],
- ['¿Dónde puede practicar la reina un niño?','En CHEZZIES la reina solo va en línea recta o en diagonal, nunca en L. Así el niño no la confunde con el caballo.']
+ ['¿Dónde puede practicar la reina un niño?','En CHEZZIES la reina se mueve en línea recta (fila o columna) o en diagonal, nunca en L. Así es más fácil no confundirla con el caballo.']
  ],links:L4('como-se-mueve-la-reina-en-ajedrez')},
 {slug:'como-se-mueve-el-peon-en-ajedrez',en:null,article:true,title:'Cómo se mueve el peón en ajedrez para niños | CHEZZIES',h1:'¿Cómo se mueve el peón en ajedrez?',meta:M4,
  intro:'El peón avanza una casilla hacia adelante, dos en su primera jugada, y captura en diagonal.',
@@ -235,10 +235,10 @@ export const piezasPages=[
  ['¿Dónde va la reina y dónde el rey?','La reina va en la casilla de su color: la reina blanca en d1, una casilla clara; la negra en d8, una casilla oscura. El rey se coloca a su lado, en e1 y e8. Truco: «la reina en su color».'],
  ['¿Cómo se acomoda el tablero?','Gira el tablero hasta que la esquina de tu derecha sea clara. Truco: «blanca a la derecha». Si el tablero tiene letras y números, las letras de la a a la h quedan delante de las blancas, de izquierda a derecha.'],
  ['¿Cómo se ubican las piezas paso a paso con un niño?','1. Torres en las esquinas, como dos castillos. 2. Caballos al lado de las torres. 3. Alfiles al lado de los caballos. 4. La reina en la casilla de su color. 5. El rey en la casilla que queda. 6. Los peones delante, como un muro. Después, haz lo mismo con las negras frente a las blancas.'],
- ['¿Cómo se llaman las casillas?','Cada casilla tiene un nombre: una letra de la columna (de la a a la h, de izquierda a derecha) y un número de la fila (del 1 al 8, desde el lado de las blancas). Por ejemplo, d4 es una casilla cerca del centro. Así, la reina blanca empieza en d1 y el rey blanco en e1.'],
+ ['¿Cómo se llaman las casillas?','Cada casilla tiene un nombre: una letra para la columna (de la «a» a la «h», de izquierda a derecha) y un número para la fila (del 1 al 8, empezando por el lado de las blancas). Por ejemplo, d4 es una de las cuatro casillas del centro. La reina blanca empieza en d1 y el rey blanco en e1.'],
  ['Errores comunes al colocar las piezas','Poner el tablero con la casilla oscura a la derecha. Cambiar el rey y la reina de lugar. Poner los alfiles al lado de las torres. Dejar los peones en la fila de atrás.'],
  ['Mini-reto para niños','Coloca las piezas blancas sin mirar esta página y luego comprueba con la tabla. ¿En qué casilla quedó tu reina?',{note:'Respuesta: en d1, una casilla clara.'}],
- ['¿Dónde puede practicar un niño?','En CHEZZIES el tablero ya aparece ordenado, así que el niño puede comparar su tablero de casa con el de la pantalla.']
+ ['¿Dónde puede practicar un niño?','En CHEZZIES el tablero ya aparece con las piezas colocadas, así que el niño puede comparar su tablero de casa con el de la pantalla.']
  ],links:['piezas-de-ajedrez-nombres','como-se-mueven-las-piezas-de-ajedrez','enroque-en-ajedrez','como-se-mueve-la-reina-en-ajedrez','como-se-mueve-el-rey-en-ajedrez']},
 {slug:'piezas-de-ajedrez-nombres',en:null,article:true,title:'Cómo se llaman las piezas de ajedrez: nombres y valor',h1:'¿Cómo se llaman las piezas de ajedrez?',
  meta:'Por el equipo de CHEZZIES · Actualizado en diciembre de 2026',
@@ -255,7 +255,7 @@ export const piezasPages=[
  ['¿Cómo reconocer cada pieza?','El rey es la pieza más alta y lleva una cruz arriba. La reina (dama) es casi igual de alta y lleva una corona. La torre parece la torre de un castillo. El alfil tiene la punta con un corte. El caballo tiene forma de cabeza de caballo. El peón es la pieza más pequeña y hay ocho de cada color.'],
  ['¿Por qué las piezas tienen valor?','Los puntos ayudan a decidir si un cambio conviene. Si entregas un alfil (3) y recibes una torre (5), ganas. Es una guía para empezar, no una regla fija: a veces una pieza vale más por dónde está.'],
  ['¿En qué orden aprende un niño las piezas?','Una pieza por sesión, por ejemplo: peón, torre, alfil, reina (dama), rey y, al final, el caballo, que es el más difícil porque salta en L. Primero el nombre y la forma; después, cómo se mueve.',{note:'Juego rápido: pon todas las piezas en una bolsa. El niño saca una sin mirar, dice su nombre y la coloca en su casilla inicial.'}],
- ['Errores comunes de los niños con los nombres','Confundir el rey y la reina: en un juego de madera, el rey lleva una cruz arriba y la reina una corona con puntas. Llamar «caballito» a todas las piezas que no son peones. Decir «el alfil» al caballo porque los dos están cerca de la torre: desde la esquina el orden es torre, caballo, alfil.'],
+ ['Errores comunes de los niños con los nombres','Confundir el rey y la reina: en muchos juegos, el rey lleva una cruz arriba y la reina una corona con puntas. Llamar «castillo» a la torre u «obispo» al alfil: se oyen en otros idiomas y en casa, pero en ajedrez se dice torre y alfil. Confundir el caballo con el alfil: desde la esquina el orden es torre, caballo, alfil, y el caballo es el que tiene cabeza de caballo.'],
  ['Mini-reto: ¿qué pieza es?','Mira el tablero de arriba: hay seis piezas blancas. ¿Qué pieza está en c4? ¿Y en e2?',{note:'Respuesta: en c4 está la torre y en e2 el peón.'}],
  ['¿Dónde puede aprender los nombres un niño?','En CHEZZIES, un juego de ajedrez gratis para niños desde 3 años, los más pequeños juegan acompañados de un adulto, con una historia de aventuras. Se juega en el navegador de la computadora (u ordenador) o del celular (o móvil), sin descargas. La guía de piezas del juego presenta cada pieza y el tablero comprueba cada jugada.']
  ],links:['como-se-mueven-las-piezas-de-ajedrez','como-se-mueve-el-rey-en-ajedrez','como-se-mueve-el-alfil-en-ajedrez','ajedrez-para-preescolar']}
