@@ -48,7 +48,7 @@ export const batch6En=[
   ['Is the sheet free to print?','Yes. It’s free, with no account and no download. Press “Print sheet.”'],
   ['Where to practice','Press Start adventure, at the top or just below. The game opens in your browser: free, no download, no ads. You play against the computer, with no chat with other players. No account needed to play; an account is optional, to save progress. Kids can start from age 3; the youngest play with an adult.',{note:'Learning one piece at a time? <a href="/how-do-chess-pieces-move/">How do chess pieces move</a> explains each piece step by step.'}],
  ],
- boardsNote:'Dots show where the piece can go from its square. Rings show where a pawn can capture.',
- moves:[['k','e4','King on e4: one square, any direction'],['q','d4','Queen on d4: any straight line'],['r','d4','Rook on d4: straight, any distance'],['b','d4','Bishop on d4: diagonally, any distance'],['n','d4','Knight on d4: eight L-shaped jumps'],['p','e2','Pawn on e2: forward one or two; captures diagonally']],
+ boardsNote:'Dots show where the piece can go from its square. Rings show where a pawn can capture.',sheetTitle:'What Direction Can Chess Pieces Move?',
+ moves:[['k','e4','King','One square in any direction.'],['q','d4','Queen','Any number of squares in any straight line.'],['r','d4','Rook','Any number of squares, straight along a row or column.'],['b','d4','Bishop','Any number of squares, diagonally.'],['n','d4','Knight','An L: two squares one way, one to the side. Jumps over pieces.'],['p','e2','Pawn','Forward one square, two on its first move. Captures one square diagonally forward.']],
  keep:'Next: free guides on this site',keepNote:'Free CHEZZIES pages for kids:',links:['how-do-chess-pieces-move','chess-rules-cheat-sheet-for-kids','chess-mini-games-for-beginners']},
 ];
