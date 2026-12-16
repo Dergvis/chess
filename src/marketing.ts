@@ -2,7 +2,7 @@ import {Chess, type Square} from 'chess.js';
 import {track,recordVisit} from './analytics';
 import exercises from './quick-challenge.json';
 recordVisit();track(location.pathname==='/'?'homepage_view':'landing_view');
-document.querySelector('.ws-print')?.addEventListener('click',()=>window.print());
+document.querySelectorAll('.ws-print').forEach(b=>b.addEventListener('click',()=>window.print()));
 document.querySelectorAll<HTMLAnchorElement>('a[href^="/play/"],a[href^="/es/play/"]').forEach(a=>a.addEventListener('click',()=>track('play_click')));
 
 const boardElement=document.querySelector<HTMLDivElement>('#quick-board');

@@ -54,6 +54,8 @@ CHEZZIES (also written CHEZZIES Chess) is a chess adventure game for young begin
 - [How to Start Learning Chess as an Adult](https://chezzies.app/how-to-learn-chess-as-an-adult/): Start with the rules, then checkmate patterns and short games: 15 minutes a day for four weeks is a good start.
 - [A 20-minute chess lesson for your class or club](https://chezzies.app/for-teachers/): Print one page and teach checkmate in 20 minutes, with no preparation: a chess lesson for kids. Tablets are optional.
 - [Checkmate in 2 or 3 Moves: Fastest Checkmates for Kids](https://chezzies.app/fastest-checkmates-for-kids/): Yes, checkmate in 2 moves is possible: Fool’s mate.
+- [Chess Mini-Games for Beginners: 7 Simple Games](https://chezzies.app/chess-mini-games-for-beginners/): Short chess games for kids, on just a few pieces. Start before full chess.
+- [Free Printable Chess Rules for Kids](https://chezzies.app/chess-rules-cheat-sheet-for-kids/): Free printable chess rules for kids: one page. Print it, hang it, play.
 
 ## Español
 
