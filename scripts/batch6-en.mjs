@@ -42,6 +42,7 @@ export const batch6En=[
    ['Bishop','diagonally, forward or back','any number','the same way it moves'],
    ['Knight','an L: two squares one way, then one to the side','always that L','lands on the piece; it jumps over others'],
    ['Pawn','forward only','1 (2 on its first move)','one square diagonally forward']]]}],
+  ['What do chess pieces move like?','Each piece has its own path: straight lines, diagonals, an L, or one square. The table above shows all six.'],
   ['Which chess pieces can move backward?','All of them except the pawn. A pawn never moves back.'],
   ['Which piece can move in every direction?','The king and the queen. The king steps one square; the queen goes as far as the path is free.'],
   ['Can a chess piece jump over other pieces?','Only the knight. Every other piece stops when a piece is in its way.'],
