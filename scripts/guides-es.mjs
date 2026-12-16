@@ -257,7 +257,7 @@ export const piezasPages=[
  ['¿En qué orden aprende un niño las piezas?','Una pieza por sesión, por ejemplo: peón, torre, alfil, reina (dama), rey y, al final, el caballo, que es el más difícil porque salta en L. Primero el nombre y la forma; después, cómo se mueve.',{note:'Juego rápido: pon todas las piezas en una bolsa. El niño saca una sin mirar, dice su nombre y la coloca en su casilla inicial.'}],
  ['Errores comunes de los niños con los nombres','Confundir el rey y la reina: en muchos juegos, el rey lleva una cruz arriba y la reina una corona con puntas. Llamar «castillo» a la torre u «obispo» al alfil: se oyen en otros idiomas y en casa, pero en ajedrez se dice torre y alfil. Confundir el caballo con el alfil: desde la esquina el orden es torre, caballo, alfil, y el caballo es el que tiene cabeza de caballo.'],
  ['Mini-reto: ¿qué pieza es?','Mira el tablero de arriba: hay seis piezas blancas. ¿Qué pieza está en c4? ¿Y en e2?',{note:'Respuesta: en c4 está la torre y en e2 el peón.'}],
- ['¿Dónde puede aprender los nombres un niño?','En CHEZZIES, un juego de ajedrez gratis para niños desde 3 años, los más pequeños juegan acompañados de un adulto, con una historia de aventuras. Se juega en el navegador de la computadora (u ordenador) o del celular (o móvil), sin descargas. La guía de piezas del juego presenta cada pieza y el tablero comprueba cada jugada.']
+ ['¿Dónde puede aprender los nombres un niño?','En la guía de piezas de CHEZZIES cada pieza aparece con su nombre y su dibujo. El niño la toca, ve cómo se mueve y la reconoce después en el tablero.']
  ],links:['como-se-mueven-las-piezas-de-ajedrez','como-se-mueve-el-rey-en-ajedrez','como-se-mueve-el-alfil-en-ajedrez','ajedrez-para-preescolar']}
 
 ];
