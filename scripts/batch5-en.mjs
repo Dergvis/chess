@@ -41,7 +41,7 @@ export const batch5En=[
  boardsNote:'Each game below has its starting position. White plays from the bottom, Black from the top. Checkmate (#) means the king is attacked and cannot escape: the game is over.',
  boards:miniGames.map(([n,fen,rule,teach,cap],i)=>[fen,`${i+1}. ${n}`,`<b>Rule:</b> ${rule}<br><b>What it teaches:</b> ${teach}<br>${cap}`]),
  tryTitle:'Your turn: tap a piece on this board to find the checkmate',
- keep:'Keep exploring',keepNote:'Free pages for the next step:',links:['how-to-teach-a-child-chess','what-age-to-start-chess','how-to-set-up-a-chessboard']},
+ keep:'Next: free guides on this site',keepNote:'Three free CHEZZIES pages for parents, on this same site:',links:['how-to-teach-a-child-chess','what-age-to-start-chess','how-to-set-up-a-chessboard']},
  {slug:'chess-rules-cheat-sheet-for-kids',title:'Free Printable Chess Rules for Kids: One-Page Cheat Sheet',h1:'Free Printable Chess Rules for Kids',
  meta:by,metaDesc:'Free printable chess rules for kids on one page: setup, how each piece moves, castling, en passant, promotion, check and mate. Print it now.',
  intro:'Free printable chess rules for kids: one page. Print it, hang it, play.',
