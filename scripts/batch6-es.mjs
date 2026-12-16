@@ -8,7 +8,7 @@ export const batch6Es=[
  intro:'Un problema de ajedrez nuevo cada día. Resuélvelo hoy y vuelve mañana.',puzzle:['checkmate',0],
  noFooter:true,
  sections:[
-  ['¿Cómo funciona el problema del día en CHEZZIES?','Cada día hay un problema fácil nuevo en la pantalla de la mañana del héroe (en el juego se llama «Hero’s morning»). Es el mismo durante todo el día. Si lo resuelves, ganas una pegatina y una estrella de la semana. Con 3 y con 7 días en una semana se abre un cofre.',{top:true}],
+  ['¿Cómo funciona el problema del día en CHEZZIES?','Cada día hay un problema fácil nuevo, el mismo durante todo el día. Aparece solo al entrar al mapa del juego; también se abre con la fogata del mapa. Cada problema resuelto da una pegatina y una estrella de la semana. Con 3 estrellas en una semana se abre el cofre del héroe; con 7, el cofre dorado. Los días no tienen que ser seguidos. Dentro hay puntos para tus héroes y monedas.',{top:true}],
   ['¿Qué pasa si mi hijo no juega un día?','Nada malo. El juego le da la bienvenida al volver y no se pierde ninguna pegatina. Para los cofres solo cuentan los días de esta semana.'],
   ['¿Y si mi hijo se equivoca?','Puede intentarlo otra vez. No se pierde nada.'],
   ['¿Cómo resolver un problema de ajedrez?','Busca tres cosas, en este orden. 1) Jugadas que dan jaque. 2) Capturas de una pieza que nadie protege. 3) Amenazas: ¿qué puede hacer el rival después? Di la jugada en voz alta antes de hacerla.'],
