@@ -3579,3 +3579,8 @@ body:has(.tale-layer) .world-marker:not(.recommended-location) .marker-scroll{op
 @keyframes tale-nudge-up{40%{transform:translate(-50%,40%) scale(1.25)}}@keyframes tale-nudge2{40%{transform:translate(-50%,-140%) scale(1.25)}}@keyframes tale-nudge-up2{40%{transform:translate(-50%,40%) scale(1.25)}}
 @keyframes tale-pop-a{40%{transform:scale(1.06)}}@keyframes tale-pop-b{40%{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.tale-nudge-a .tale-hand,.tale-nudge-b .tale-hand,.tale-nudge-a .tale-light,.tale-nudge-b .tale-light{animation:none}}
+
+/* appgameux 13.12: after "New power-up!" the same hand shows the next target — Pawnie's play button */
+.bot-invite-go{position:relative}
+.bot-invite-go::after{content:"👆";position:absolute;left:50%;top:100%;font-size:40px;line-height:1;pointer-events:none;transform:translate(-50%,5%);animation:tale-hand-up .9s ease-in-out infinite;filter:drop-shadow(0 2px 4px #0008)}
+@media(prefers-reduced-motion:reduce){.bot-invite-go::after{animation:none}}

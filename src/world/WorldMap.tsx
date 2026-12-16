@@ -163,7 +163,7 @@ export default function WorldMap({
   onParent,onTraining,
 }: {
   save: WorldSave;
-  onArrive: (id: string) => void;
+  onArrive: (id: string, fromTale?: boolean) => void;
   onHero: (tab: JournalTab) => void;
   onReview: () => void;
   onChangeHero: () => void;
@@ -292,7 +292,7 @@ export default function WorldMap({
     emit("territory_selected", { territory: t.id });
     setTimeout(() => {
       emit("character_arrived", { hero, territory: t.id });
-      onArrive(t.id);
+      onArrive(t.id, true);
     }, 400);
   }
   const done = forSkill("fork").filter((c) =>
