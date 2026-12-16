@@ -13,13 +13,13 @@ export const batch6En=[
  intro:'A daily chess puzzle: one new puzzle each day. Solve it, come back tomorrow.',puzzle:['checkmate',0],
  noFooter:true,
  sections:[
-  ['How does the Chess.com daily puzzle work?','Everyone on Chess.com gets the same puzzle. It changes at midnight in your local time. You start with 5 hearts. A wrong move or a hint costs one heart. A full hint has two steps and costs two hearts. The puzzle still counts as solved with no hearts left.',{top:true,note:'Source: Chess.com Help, “How does the Daily Puzzle work?” (dated September 1, 2026). We checked it on December 16, 2026. Rules there can change.'}],
+  ['How does the Chess.com daily puzzle work?','Everyone on Chess.com gets the same puzzle. It changes at midnight in your local time. You start with 5 hearts. A wrong move or a hint costs one heart. A full hint has two steps and costs two hearts. The puzzle still counts as solved with no hearts left.',{top:true,note:'Source: Chess.com Help, “How does the Daily Puzzle work?” (dated September 1, 2026). We checked it on December 16, 2026. Rules there can change. CHEZZIES is an independent game and is not affiliated with or endorsed by Chess.com. Chess.com is a trademark of its owner.'}],
   ['How does the daily puzzle streak work on Chess.com?','Solve each puzzle within 48 hours of its release to keep the streak. Every success adds a flame to the puzzle calendar. Missed a day? Open the calendar and play the puzzle you missed.'],
-  ['Is there a daily chess puzzle for kids?','Yes. In Chezzies, a kid gets one new easy puzzle every day, on the Hero’s morning screen. It stays the same all day. Solve it to get a sticker and a star for the week. Solving it on 3 days, and on all 7, opens a chest.',{table:['Daily puzzle: Chess.com and Chezzies',['','Chess.com','Chezzies'],[
+  ['Is there a daily chess puzzle for kids?','Yes. In Chezzies, a kid gets one new easy puzzle every day, on the Hero’s morning screen. It stays the same all day. Solve it to get a sticker and a star for the week. Solving it on 3 days, and on all 7, opens a chest.',{table:['Daily puzzle: Chess.com and Chezzies (Chess.com facts from Chess.com Help, checked December 16, 2026)',['','Chess.com','Chezzies'],[
    ['Who it’s for','Chess.com members','kids from age 3, the youngest with an adult'],
    ['New puzzle','every day at midnight, your local time','every day, one for the whole day'],
-   ['Mistakes','a wrong move or a hint costs a heart','try again, nothing is lost'],
-   ['Missed a day','keep the streak within 48 hours','“Welcome back!”, nothing is lost'],
+   ['Mistakes','a wrong move or a hint costs a heart, and the puzzle still counts','try again, no hearts to lose'],
+   ['Missed a day','a streak counts only if you solve within 48 hours; missed puzzles stay in the calendar','no streak to lose: “Welcome back!”, and every sticker is kept'],
    ['Reward','a flame on the calendar','a sticker, stars of the week, chests']]]}],
   ['What happens if my child misses a day?','Nothing bad. Chezzies says “Welcome back!” and keeps every sticker. Only the days of this week count toward the chests.'],
   ['How can a kid solve a chess puzzle?','Look for three things, in this order. 1) Moves that give check. 2) Captures of a piece nobody guards. 3) Threats: what can the other side do next? Say the move out loud before you play it.'],
