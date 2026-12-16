@@ -31,7 +31,7 @@ export const batch6En=[
  keep:'Next: free guides on this site',keepNote:'Free CHEZZIES pages with more puzzles:',links:['chess-puzzles-for-kids','fastest-checkmates-for-kids','chess-mini-games-for-beginners']},
  {slug:'chess-piece-moves-cheat-sheet',title:'What Direction Can Chess Pieces Move? Cheat Sheet for Kids',h1:'What Direction Can Chess Pieces Move?',
  meta:by,metaDesc:'What direction can chess pieces move? One table for kids: each piece, its direction, how many squares and how it captures. Six diagrams. Free to print.',
- intro:'Rooks go straight, bishops go diagonally, queens do both. Knights jump in an L. Pawns go forward.',puzzle:['checkmate',1],
+ intro:'Rooks go straight, bishops diagonally, queens both. Knights jump in an L. Pawns: forward.',puzzle:['checkmate',1],
  noFooter:true,
  heroExtra:'<button type="button" class="cta ws-print ws-print-outline">Print sheet</button>',
  sections:[
@@ -46,7 +46,7 @@ export const batch6En=[
   ['Which piece can move in every direction?','The king and the queen. The king steps one square; the queen goes as far as the path is free.'],
   ['Can a chess piece jump over other pieces?','Only the knight. Every other piece stops when a piece is in its way.'],
   ['Is the sheet free to print?','Yes. It’s free, with no account and no download. Press “Print sheet.”'],
-  ['Where to practice','Press the Start adventure button, at the top of this page or just below: the game opens right in your browser, no download. You play against the computer. It’s free, with no ads, and no account is needed to play. An account is optional, to save progress. There is no chat with other players. Kids can start from age 3, and the youngest play with an adult.',{note:'Learning one piece at a time? <a href="/how-do-chess-pieces-move/">How do chess pieces move</a> explains each piece step by step.'}],
+  ['Where to practice','Press Start adventure, at the top or just below. The game opens in your browser: free, no download, no ads. You play against the computer, with no chat with other players. No account needed to play; an account is optional, to save progress. Kids can start from age 3; the youngest play with an adult.',{note:'Learning one piece at a time? <a href="/how-do-chess-pieces-move/">How do chess pieces move</a> explains each piece step by step.'}],
  ],
  boardsNote:'Dots show where the piece can go from its square. Rings show where a pawn can capture.',
  moves:[['k','e4','King on e4: one square, any direction'],['q','d4','Queen on d4: any straight line'],['r','d4','Rook on d4: straight, any distance'],['b','d4','Bishop on d4: diagonally, any distance'],['n','d4','Knight on d4: eight L-shaped jumps'],['p','e2','Pawn on e2: forward one or two; captures diagonally']],
