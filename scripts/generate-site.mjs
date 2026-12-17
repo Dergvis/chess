@@ -19,7 +19,7 @@ const LOCALES={
    tagline:'A little courage. A clever move. A whole new world.',exploreLabel:'Explore CHEZZIES',footerSmall:'Free to play in your browser.',
    facts:'CHEZZIES at a glance',skip:'Skip to content',eyebrow:'EXPLORE THE CHEZZIES WORLD',keep:'Keep exploring',breadcrumb:'Breadcrumb',
    heroAlt:'CHEZZIES chess adventure world with castles, bridges and waterfalls',switchLabel:'Español',switchHint:'Ver esta página en español',
-   homeTitle:'CHEZZIES — Chess Adventure Game for Kids',homeH1:'Chess Becomes an Adventure',
+   homeTitle:'Chess Game for Kids — Free, No Ads, No Download | CHEZZIES',homeH1:'Chess Becomes an Adventure',
    playTitle:'Play CHEZZIES — Free Online Chess Game for Kids',playIntro:'Play CHEZZIES, a free online chess adventure for kids. Explore a fantasy map, practise chess challenges and play against computer opponents in your browser.',
    playBody:'<div id="root"><h1>Play CHEZZIES</h1><p>A free online chess adventure for kids is loading. Explore the map, solve challenges and play against computer opponents.</p></div><noscript>Enable JavaScript to play CHEZZIES. <a href="/how-to-play-chess-for-kids/">Read the beginner guide</a>.</noscript>'}},
  es:{lang:'es',root:'/es/',game:'/es/play/',content:ES,homepage:homeEs,puzzles:puzzleSetsEs,
