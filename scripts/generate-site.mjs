@@ -131,7 +131,7 @@ function richContent(L,key){
  const pg=C.pages.find(p=>(p.en||p.slug)===key);
  if(pg?.puzzle||pg?.miniPuzzle){const [set,i]=pg.puzzle||pg.miniPuzzle,t=L.puzzles.find(x=>x.anchor===set),p=t.puzzles[i];
   const go=`<a class="cta keep-playing" href="${L.game}?p=${encodeURIComponent(p.id)}">${pg.keep||(es?'Seguir jugando en el juego':'Keep playing')}<span aria-hidden="true">↗</span></a>`;
-  return (pg.boardsNote?`<p class="example-note">${pg.boardsNote}</p>`:'')+(pg.boards||[]).map(([fen,label,note])=>`<section class="illustrated-guide"><h2>${label}</h2>${posBoard(fen,label)}${note?`<p class="example-note">${note}</p>`:''}</section>`).join('')
+  return (pg.boardsNote&&!pg.noTopNote?`<p class="example-note">${pg.boardsNote}</p>`:'')+(pg.boards||[]).map(([fen,label,note])=>`<section class="illustrated-guide"><h2>${label}</h2>${posBoard(fen,label)}${note?`<p class="example-note">${note}</p>`:''}</section>`).join('')
   +(pg.moves?movesSheet(pg):'')  // #573: printable sheet of piece diagrams (dots = moves, rings = pawn captures)
    +`<section class="illustrated-guide" id="try-it"><h2>${pg.tryTitle||(es?'Pruébalo ahora: un reto del juego':'Try it now: a challenge from the game')}</h2>${puzzleCard(L,p,i+1).replace(set==='checkmate'?'¡Jaque! El rey':'\u0000','¡Jaque mate! El rey').replace(/<\/section>$/,go+'</section>')}</section>`;}
  return '';
