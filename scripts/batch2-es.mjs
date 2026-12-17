@@ -13,7 +13,7 @@ export const mate23=[
 const NAMES=['rey y reina (dama) contra el rey','dos torres contra el rey','rey y torre contra peones','rey y torre contra el rey'];
 const B=mate23.map(([fen,n],i)=>[fen,`Ejercicio ${i+1}: ${NAMES[i]}`,`Juegan las blancas: jaque mate en ${n} jugadas. Soluciones más abajo.`]);
 export const batch2Es=[
-{slug:'mate-en-2-y-3-jugadas-ejercicios',en:null,title:'Mate en 2 y 3 jugadas: ejercicios para niños | CHEZZIES',h1:'Mate en 2 y 3 jugadas: ejercicios para niños',
+{slug:'mate-en-2-y-3-jugadas-ejercicios',en:null,title:'Mate en 2 jugadas: ejercicios para niños con solución | CHEZZIES',h1:'Mate en 2 jugadas: ejercicios para niños (con solución)',
  intro:'Cuatro ejercicios de jaque mate en 2 y 3 jugadas para niños, con soluciones; puedes jugar gratis y sin cuenta.',puzzle:['checkmate',6],
  boards:B,boardsNote:'Así se escriben las jugadas: T = torre, D = dama, R = rey, # = jaque mate.',tryTitle:'Pruébalo ahora: un jaque mate en 1 para calentar',keep:'Jugar más retos gratis',
  sections:[
@@ -80,17 +80,17 @@ export const batch2Es=[
  ['¿Dónde practicar desde cero?',W+' Puedes jugar sin cuenta; la cuenta solo sirve para guardar el progreso.']
  ],links:['como-jugar-ajedrez-para-ninos','como-se-mueven-las-piezas-de-ajedrez','reglas-basicas-del-ajedrez']},
 // #256 (directora: solo el mate del loco; el pastor ya tiene su página). Tableros comprobados con chess.js.
-{slug:'jaque-mate-en-pocas-jugadas',en:null,title:'Jaque mate en pocas jugadas: mate en 2 y en 3 | CHEZZIES',h1:'Jaque mate en pocas jugadas',
+{slug:'jaque-mate-en-pocas-jugadas',en:null,title:'Jaque mate en 3 jugadas: cómo se llama y cómo hacerlo | CHEZZIES',h1:'Jaque mate en 2 y 3 jugadas: cómo se llaman',
  keep:'Seguir jugando',metaDesc:'Jaque mate en 2 y en 3 jugadas: el mate del loco (negras) y su versión con blancas, con tablero y un reto para probar.',
  intro:'El jaque mate más rápido es el del loco: las negras ganan en 2 jugadas.',puzzle:['checkmate',1],
  boards:[['rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3','Mate del loco en 2 jugadas: 1. f3 e5 2. g4 Dh4#','La reina (dama) negra da jaque desde h4. El rey blanco no tiene casilla libre y nada puede tapar el jaque.'],
   ['rnbqkbnr/ppppp2p/5p2/6pQ/3PP3/8/PPP2PPP/RNB1KBNR b KQkq - 1 3','Mate en 3 jugadas con blancas: 1. e4 f6 2. d4 g5 3. Dh5#','La misma idea, pero ahora se equivocan las negras: mueven los peones de f y g y la reina (dama) blanca da mate desde h5.']],
  sections:[
+ ['Jaque mate en 3 jugadas: ¿cómo se llama?','No hay un nombre aparte muy usado. Es la misma idea del mate del loco, pero con blancas: necesitan una jugada más.'],
  ['¿Cuál es el jaque mate más rápido?','El mate del loco (también lo llaman mate del tonto): 1. f3 e5 2. g4 Dh4#. Las negras dan mate en su segunda jugada. Es la partida más corta posible.'],
  ['¿Cómo leer las jugadas?','Juegan blancas contra negras; empiezan las blancas. Cada pieza tiene una letra: R rey, D reina (dama), T torre, A alfil, C caballo; el peón no lleva letra. «x» es captura y «#» es jaque mate. Por ejemplo, Dh4# significa: la reina va a la casilla h4 y da mate.'],
  ['¿Cómo hacer jaque mate en 2 jugadas?','Con negras, solo si el rival se equivoca: mueve los peones de f y g y deja libre el camino hasta su rey. Entonces la reina (dama) da jaque por la diagonal h4–e1 y el rey no tiene adónde ir.'],
  ['¿Cómo hacer jaque mate en 3 jugadas?','Con blancas, la misma idea tarda una jugada más: 1. e4 f6 2. d4 g5 3. Dh5#. Funciona solo si las negras mueven los peones de f y g y dejan libre el camino hasta su rey.'],
- ['Jaque mate en 3 jugadas: ¿cómo se llama?','No hay un nombre aparte muy usado. Es la misma idea del mate del loco, pero con blancas: necesitan una jugada más.'],
  ['¿Y el jaque mate en 4 jugadas?','Se llama mate del pastor: 1. e4 e5 2. Ac4 Cc6 3. Dh5 Cf6 4. Dxf7#. Solo funciona si el rival no se defiende.',{note:'Cómo se hace y cómo evitarlo: <a href="/es/jaque-mate-pastor/">jaque mate del pastor</a>.'}],
  ['¿Cómo evitar el mate del loco?','Al empezar, no muevas a la vez los peones de f y g. Es mejor empezar con los peones del centro (e y d) y sacar los caballos y los alfiles.'],
  ['¿Sirve buscar mates rápidos?','Contra alguien que ya sabe jugar, casi nunca. Pero conocerlos ayuda a tu hijo o hija a no caer en ellos y a ver por qué el rey necesita protección.'],

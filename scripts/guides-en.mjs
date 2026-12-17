@@ -167,7 +167,7 @@ export const guidePages=[
  ['What mistakes do kids make with the knight?','Moving it in a straight line of three squares, like a small rook. Making the L too long, three plus one. Forgetting that it can jump, so a child thinks the knight is trapped behind pawns. Forgetting that it can move backward. A quick fix for all of them: count out loud and check the colour of the landing square.'],
  ['How can a child practise the knight?','Put a knight on an empty board and ask your child to show all the squares it can reach. Then try a knight hunt: place three pawns on the board and see how many moves the knight needs to capture them all. In CHEZZIES, the piece guide shows each piece and checks every move, so a child cannot move the knight the wrong way by accident. It is free in the browser: press Start Adventure to open the game.',{note:'Practise the knight in <a href="/play/">CHEZZIES</a>. All six pieces: <a href="/how-do-chess-pieces-move/">how chess pieces move</a>.'}]
  ],links:['how-do-chess-pieces-move','chess-puzzles-for-kids','checkmate-in-one-puzzles']},
-{slug:'chess-activities-for-kids',article:true,title:'Chess Activities for Kids: 10 Fun Ideas | CHEZZIES',h1:'Fun Chess Activities for Kids',
+{slug:'chess-activities-for-kids',article:true,title:'Chess Activities for Kids: 10 Fun Games to Play at Home | CHEZZIES',h1:'Fun Chess Activities for Kids',
  meta:'By the CHEZZIES team · Updated November 2026',
  intro:'Ten short chess games to try at home, from age 3. Most need only a board and a few pieces and take 5–15 minutes. For each idea: the age it suits and what to try next in CHEZZIES.',
  sections:[
@@ -214,7 +214,7 @@ export const guidePages=[
  ['What if my 5-year-old cries after losing?','It is normal at this age. Name the feeling, take a short break, then find one good move your child made. Next time, give a fair head start: in the mini games, you play with one pawn fewer than your child. Shake hands after every game, win or lose, so it becomes a small ritual.'],
  ['Where can my 5-year-old practise chess?','In CHEZZIES, a chess adventure for kids, ages 3 and up, that runs in the browser with no download. It is free, with no purchases, no ads and no chat between players; an account is optional. Your child chooses a hero, learns each piece in a short piece guide, solves small challenges in fortresses, places on the map where each task teaches one idea, and later plays full games against computer opponents in the Arena. The board checks every move: a piece simply will not go to a square where it is not allowed, and your child tries again. Press the START ADVENTURE button on this page, and sit next to your child for the first session.']
  ],links:['how-to-teach-a-child-chess','what-age-to-start-chess','how-to-play-chess-for-kids','chess-games-for-kids']},
-{slug:'teach-chess-to-toddlers',article:true,title:'Teach Chess to Toddlers: Can a 3-Year-Old Learn? | CHEZZIES',h1:'Can a 3-Year-Old Learn Chess?',
+{slug:'teach-chess-to-toddlers',article:true,title:'Can a 3-Year-Old Learn Chess? A 5-Minute First Session | CHEZZIES',h1:'Can a 3-Year-Old Learn Chess?',
  meta:'By the CHEZZIES team · Updated December 2026',
  intro:'Yes, many 3-year-olds enjoy chess pieces, but as play with characters, not as rules and full games. Here is how to start with a toddler in 5 minutes.',
  sections:[

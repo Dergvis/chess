@@ -27,7 +27,7 @@ const LOCALES={
    tagline:'Un poco de valor. Una jugada ingeniosa. Un mundo nuevo.',exploreLabel:'Explora CHEZZIES',footerSmall:'Gratis en tu navegador.',
    facts:'CHEZZIES en resumen',skip:'Ir al contenido',eyebrow:'EXPLORA EL MUNDO DE CHEZZIES',keep:'Sigue explorando',breadcrumb:'Ruta de navegación',
    heroAlt:'El mundo de aventuras de ajedrez de CHEZZIES con castillos, puentes y cascadas',switchLabel:'English',switchHint:'View this page in English',
-   homeTitle:'CHEZZIES — Juego de ajedrez para niños: una gran aventura',homeH1:'El ajedrez se convierte en aventura',
+   homeTitle:'Juego de ajedrez para niños en el navegador, sin descargas | CHEZZIES',homeH1:'El ajedrez se convierte en aventura',
    playTitle:'Jugar a CHEZZIES — Juego de ajedrez online gratis para niños',playIntro:'Juega a CHEZZIES, una aventura de ajedrez online gratis para niños. Explora un mapa de fantasía, practica retos de ajedrez y juega contra rivales de computadora en tu navegador.',
    playBody:'<div id="root"><h1>Jugar a CHEZZIES</h1><p>Está cargando una aventura de ajedrez online gratis para niños. Explora el mapa, resuelve retos y juega contra rivales de computadora.</p></div><noscript>Activa JavaScript para jugar a CHEZZIES. <a href="/es/como-jugar-ajedrez-para-ninos/">Lee la guía para principiantes</a>.</noscript>'}}
 };
