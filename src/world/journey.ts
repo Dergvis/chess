@@ -17,13 +17,7 @@ export function mistyUnlocked(save: WorldSave) {
 }
 export function locationUnlocked(save: WorldSave, skill: string) {
   if (skill === "polygon") return true;
-  if (skill === "arena")
-    return (
-      ensureLearning(save).experience !== "new" ||
-      conquered(save, "mate") ||
-      !!save.games.length ||
-      !!save.journey?.legacyOpen
-    );
+  if (skill === "arena") return true; // director 203 20.12 (Б): the Arena is open from the start
   const order = journeyOrder(save);
   if (!order.includes(skill as Skill)) return false;
   if (conquered(save, skill)) return true;

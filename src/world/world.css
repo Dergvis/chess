@@ -3584,3 +3584,11 @@ body:has(.tale-layer) .world-marker:not(.recommended-location) .marker-scroll{op
 .bot-invite-go{position:relative}
 .bot-invite-go::after{content:"👆";position:absolute;left:50%;top:100%;font-size:40px;line-height:1;pointer-events:none;transform:translate(-50%,5%);animation:tale-hand-up .9s ease-in-out infinite;filter:drop-shadow(0 2px 4px #0008)}
 @media(prefers-reduced-motion:reduce){.bot-invite-go::after{animation:none}}
+
+/* director 203 20.12 (А): next step by the result, a board tap hops it and the hand */
+.lesson-next-top{display:block;position:relative;margin:8px auto 4px;min-height:48px;font-size:18px;padding:10px 22px}
+.lesson-next-top::after{content:"👈";position:absolute;left:100%;top:50%;margin-left:6px;font-size:30px;line-height:1;pointer-events:none;transform:translateY(-50%);animation:next-hand .9s ease-in-out infinite}
+.next-nudge-a{animation:next-pop .5s ease-out 1}.next-nudge-b{animation:next-pop2 .5s ease-out 1}
+@keyframes next-pop{40%{transform:scale(1.12)}}@keyframes next-pop2{40%{transform:scale(1.12)}}
+@keyframes next-hand{50%{transform:translate(-6px,-50%)}}
+@media(prefers-reduced-motion:reduce){.lesson-next-top::after,.next-nudge-a,.next-nudge-b{animation:none}}

@@ -104,6 +104,7 @@ export default function LearningFlow({
   onChapter,
   isGuest = false,
   practice = false,
+  onFirstGame,
 }: {
   save: WorldSave;
   skill?: string;
@@ -113,6 +114,7 @@ export default function LearningFlow({
   onChapter: () => void;
   isGuest?: boolean;
   practice?: boolean;
+  onFirstGame?: () => void;
 }) {
   const l = ensureLearning(save);
   function selectExercise(
@@ -247,6 +249,8 @@ export default function LearningFlow({
         <div className="fs-rook" aria-hidden="true">♜</div>
         <h1>Catch the rook!</h1>
         <button className="world-button fs-go" onClick={() => setFsIntro(false)}>▶ Let's go!</button>
+        {/* director 203 20.12 (Б): the promised game is open from the start, against the easiest bot */}
+        {onFirstGame && <button className="world-button secondary fs-game" onClick={onFirstGame}>♟ Play a game against the computer</button>}
       </main>
     );
   if (fsReward)

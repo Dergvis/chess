@@ -170,7 +170,7 @@ export default function WorldApp({
   useEffect(() => { if (loaded && screen === "map" && !morningOpen && botFlag && !botInvite && !saveRef.current.journey?.botDone) { setBotInvite(true); setGarageToast(null); emit("bot_invite_shown"); } }, [loaded, screen, morningOpen, botFlag]);
   function startFirstBot(go: boolean) {
     setBotInvite(false); setBotFlag(false);
-    commitWith((s) => { s.journey!.botDone = true; });
+    commitWith((s) => { if (s.journey) s.journey.botDone = true; });
     if (!go) return;
     const g: GameRecord = { id: `game-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, result: "quit", characterId: hero, reason: "in-progress", opponent: opponentIds[0], level: 1, playerColor: "w", duration: 0, moves: [] };
     setSimpleGame(true); setLevel(1); setColor("w"); setActive(g);
@@ -309,6 +309,8 @@ export default function WorldApp({
       setPolygonMenu(true);setScreen("polygon");
       return;
     }
+    // director 203 20.12 (Б): no game yet → the Arena starts the first game against the easiest bot right away
+    if (id === "arena" && !saveRef.current.games.length) { startFirstBot(true); return; }
     setTerritory(id);
     // appnarr 13.12: the child has just "entered the fortress" from the bridge tale — straight to the board
     // (the first path puzzle opens with its own example), the fortress card only on later visits
@@ -534,6 +536,7 @@ export default function WorldApp({
         skill={territory}
         mode={learningMode}
         practice={learningPractice}
+        onFirstGame={() => startFirstBot(true)}
         isGuest={isGuest}
         onSave={commitLearning}
         onBack={() => finishLearning("map")}

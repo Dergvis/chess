@@ -66,6 +66,7 @@ export default function ChallengeSession({
   );
   const [picked, setPicked] = useState<string[]>([]),
     [hints, setHints] = useState(0),
+    [nextNudge, setNextNudge] = useState(0),
     [status, setStatus] = useState<
       "playing" | "retry" | "correct" | "finished"
     >("playing");
@@ -498,6 +499,8 @@ export default function ChallengeSession({
     <h1>{status==='correct'?(chess.isCheckmate()?"Checkmate!":"You did it!"):status==='retry'&&!autoRetry.current?"Nearly! "+view.title:view.title}</h1>
     {(status==='correct'||heroLine)&&<div className="hero-line" role="status">{portrait&&<img src={portrait} alt="" />}<b>{status==='correct'?(chess.isCheckmate()?"You did it! Checkmate!":"You did it!"):heroLine}</b><SpeakButton line={status==='correct'?(chess.isCheckmate()?"You did it! Checkmate!":"You did it!"):heroLine} auto={status!=='correct'&&errors.current.filter((e) => /^[a-h][1-8][a-h][1-8]/.test(e)).length>=2}/></div>}
     <p className="task-instruction">{status==='correct'?view.success:message||view.instruction}</p>
+    {/* director 203 20.12 (А): the next step sits right by the result; a tap on the board hops it */}
+    {(status==='correct'||status==='finished')&&<button className={"world-button lesson-next-top"+(nextNudge?(nextNudge%2?" next-nudge-a":" next-nudge-b"):"")} disabled={videoBusy||scoring} onClick={onContinue}>{continueLabel}</button>}
     {view.step&&status==='playing'&&<p className="task-step" role="status">{view.step}</p>}
     <div className="task-tools"><div className={'turn-banner turn-'+board.turn}>{chess.isCheckmate()?"Position finished · checkmate":(board.turn==='b'?"⚫ Black to move":"⚪ White to move")+(targetMode?" · just choose an answer":'')}</div>
     {!['first-steps','first-mate'].includes(c.family)&&!(c.type==='MIXED'&&status!=='correct')&&<TacticDemo key={c.id+'-'+status} kind={view.demo} expanded={(c.chapter===1||status==='correct')&&!window.matchMedia('(max-width:767px), (max-width:960px) and (max-height:500px)').matches} resultFen={status==='correct'?board.fen:undefined}/>}</div>
@@ -623,15 +626,7 @@ export default function ChallengeSession({
             Try once more
           </button>
         )}
-        {(status === "correct" || status === "finished") && (
-          <button
-            className="world-button"
-            disabled={videoBusy || scoring}
-            onClick={onContinue}
-          >
-            {continueLabel}
-          </button>
-        )}
+        {/* the next-step button moved up, by the result (director 203 20.12, А) */}
         <PieceGuide initialOpen={false}/>
         {!done.current && !['first-steps','first-mate'].includes(c.family) && (
           <button
@@ -662,6 +657,10 @@ export default function ChallengeSession({
       className="original-puzzle"
       aria-label="Chess challenge"
       data-fen={board.fen}
+      onClickCapture={(e) => {
+        if ((status === "correct" || status === "finished") && (e.target as HTMLElement).closest("[data-square]"))
+          setNextNudge((n) => n + 1);
+      }}
     >
       <GameScreen
         key={round}

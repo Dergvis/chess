@@ -576,7 +576,7 @@ export default function WorldMap({
                     {!unlocked
                       ? "🔒 This path is not open yet"
                       : t.id === "arena"
-                      ? "Play against the computer"
+                      ? "Play a game against the computer"
                       : state === "completed"
                       ? "✓ Freed"
                       : recommended === t.id
