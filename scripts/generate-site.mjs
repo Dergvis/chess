@@ -81,17 +81,18 @@ function worksheets(L){
  return `<section class="illustrated-guide worksheets" id="worksheets"><p class="example-note ws-howto">To print: Ctrl+P on a computer, or Share → Print on a phone. Only the worksheets are printed, one per page, answers last.</p>${s1}${s2}${sheets}${key}</section>`;}
 // #218 setup guide: 8 boards, a1 dark / h1 light, new pieces outlined
 function setupBoard(fen,label,hi=[]){const F='abcdefgh',map={};fen.split('/').forEach((row,i)=>{let f=0;for(const ch of row){if(/\d/.test(ch))f+=+ch;else{map[F[f]+(8-i)]={type:ch.toLowerCase(),color:ch===ch.toUpperCase()?'w':'b'};f++;}}});let cells='';for(let r=8;r>=1;r--)for(let f=0;f<8;f++){const sq=F[f]+r,pc=map[sq];cells+=`<span class="${(f+r)%2?'dark':'light'}${hi.includes(sq)?' new':''}">${pc?`<img src="/marketing/pieces/${pc.color}-${pc.type}.webp" alt="" width="40" height="40">`:''}${f===0?`<i class="rk">${r}</i>`:''}${r===1?`<i class="fl">${F[f]}</i>`:''}</span>`;}return `<div class="board-diagram ws-board setup-board" role="img" aria-label="${esc(label)}">${cells}</div>`;}
+// #592 (20.12): each step is its own H2 "Step N. …", one board per step.
 function setupGuide(){const P='pppppppp',W='PPPPPPPP',row=(b,w)=>`${b}/${P}/8/8/8/8/${W}/${w}`;
  const steps=[
-  ['Turn the board','Each player has a light square in the bottom-right corner: “light on the right”.','8/8/8/8/8/8/8/8',['h1','a8'],'Empty chessboard with the light square h1 in the bottom-right corner'],
-  ['Pawns on the second row','White pawns fill row 2, black pawns fill row 7.',row('8','8'),['a2','b2','c2','d2','e2','f2','g2','h2','a7','b7','c7','d7','e7','f7','g7','h7'],'Chessboard with eight white pawns on row 2 and eight black pawns on row 7'],
-  ['Rooks in the corners','The rooks, which look like towers, go in the four corners.',row('r6r','R6R'),['a1','h1','a8','h8'],'Rooks added in the four corners'],
-  ['Knights next to the rooks','The horses stand beside the rooks.',row('rn4nr','RN4NR'),['b1','g1','b8','g8'],'Knights added next to the rooks'],
-  ['Bishops next to the knights','The bishops go next to the knights.',row('rnb2bnr','RNB2BNR'),['c1','f1','c8','f8'],'Bishops added next to the knights'],
-  ['Queen on her own colour','White queen on the light square d1, black queen on the dark square d8.',row('rnbq1bnr','RNBQ1BNR'),['d1','d8'],'Queens added: white queen on light d1, black queen on dark d8'],
-  ['King on the last square','The king takes the last empty square, next to his queen.',row('rnbqkbnr','RNBQKBNR'),['e1','e8'],'Kings added on e1 and e8; the starting position is complete'],
-  ['Check before you play','Light square bottom right? Queens and kings facing each other? 16 pieces each? White moves first.',row('rnbqkbnr','RNBQKBNR'),[],'Full chess starting position, ready to play']];
- return `<section class="illustrated-guide setup-guide" id="steps"><h2>How to set up a chessboard in 8 steps</h2><ol class="setup-steps">${steps.map(([t,x,fen,hi,alt],i)=>`<li>${setupBoard(fen,alt,hi)}<h3>${i+1}. ${t}</h3><p>${x}</p></li>`).join('')}</ol><p class="example-note">New pieces in each step are outlined in yellow.</p></section>`;}
+  ['Turn the board so a light square is bottom right','Each player has a light square in the bottom-right corner: “light on the right”.','8/8/8/8/8/8/8/8',['h1','a8'],'Empty chessboard with the light square h1 in the bottom-right corner'],
+  ['Put the eight pawns on the second row','White pawns fill row 2, black pawns fill row 7.',row('8','8'),['a2','b2','c2','d2','e2','f2','g2','h2','a7','b7','c7','d7','e7','f7','g7','h7'],'Chessboard with eight white pawns on row 2 and eight black pawns on row 7'],
+  ['Put the rooks in the corners','The rooks, which look like towers, go in the four corners.',row('r6r','R6R'),['a1','h1','a8','h8'],'Rooks added in the four corners'],
+  ['Put the knights next to the rooks','The horses stand beside the rooks.',row('rn4nr','RN4NR'),['b1','g1','b8','g8'],'Knights added next to the rooks'],
+  ['Put the bishops next to the knights','The bishops go next to the knights.',row('rnb2bnr','RNB2BNR'),['c1','f1','c8','f8'],'Bishops added next to the knights'],
+  ['Put the queen on her own colour','White queen on the light square d1, black queen on the dark square d8.',row('rnbq1bnr','RNBQ1BNR'),['d1','d8'],'Queens added: white queen on light d1, black queen on dark d8'],
+  ['Put the king on the last square','The king takes the last empty square, next to his queen.',row('rnbqkbnr','RNBQKBNR'),['e1','e8'],'Kings added on e1 and e8; the starting position is complete'],
+  ['Check the board before you play','Light square bottom right? Queens and kings facing each other? 16 pieces each? White moves first.',row('rnbqkbnr','RNBQKBNR'),[],'Full chess starting position, ready to play']];
+ return `<section class="illustrated-guide setup-guide" id="steps"><h2>How to set up a chessboard in 8 steps</h2><ol class="setup-steps">${steps.map(([t,x,fen,hi,alt],i)=>`<li>${setupBoard(fen,alt,hi)}<h2>Step ${i+1}. ${t}</h2><p>${x}</p></li>`).join('')}</ol><p class="example-note">New pieces in each step are outlined in yellow.</p></section>`;}
 function factsBlock(L){return `<section class="key-facts" aria-labelledby="key-facts-title"><h2 id="key-facts-title">${L.t.facts}</h2><dl>${L.content.keyFacts.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></section>`;}
 function richContent(L,key){
  const es=L.lang==='es',C=L.content,link=enSlug=>pathOf(L,es?toEs.get(enSlug):enSlug);
