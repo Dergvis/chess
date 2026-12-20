@@ -89,6 +89,7 @@ export default function GameScreen({
   // One trail per mounted board (callers remount the board per game/puzzle/task with `key`).
   const [trail] = useState<BoardTrail | null>(() => trailMode ? createBoardTrail(trailMode, trackBoardEvent) : null);
   const [dragHint, setDragHint] = useState(false);
+  const [resignAsk, setResignAsk] = useState(false); // appgameux 20.12: a small grey button that asks once
   const [refusal, setRefusal] = useState<{ text: string; n: number } | null>(null);
   const dragRef = useRef<{ id: number; x: number; y: number; from: string; piece: Piece; moved: boolean } | null>(null);
   const [checkAnimation, setCheckAnimation] = useState<CheckAnimationState | null>(null);
@@ -736,8 +737,8 @@ export default function GameScreen({
 
           {/* Кнопки управления */}
           {!training && <div className="game-controls">
-            <button className="btn btn-secondary" onClick={onResign}>
-              Resign
+            <button className="btn btn-secondary btn-resign" onClick={() => { if (resignAsk) onResign(); else { setResignAsk(true); setTimeout(() => setResignAsk(false), 4000); } }}>
+              {resignAsk ? "Tap again to stop the game" : "Resign"}
             </button>
           </div>}
         </div>

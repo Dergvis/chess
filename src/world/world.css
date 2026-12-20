@@ -3592,3 +3592,7 @@ body:has(.tale-layer) .world-marker:not(.recommended-location) .marker-scroll{op
 @keyframes next-pop{40%{transform:scale(1.12)}}@keyframes next-pop2{40%{transform:scale(1.12)}}
 @keyframes next-hand{50%{transform:translate(-6px,-50%)}}
 @media(prefers-reduced-motion:reduce){.lesson-next-top::after,.next-nudge-a,.next-nudge-b{animation:none}}
+.lesson-next-top:disabled::after{display:none}
+/* appgameux 20.12: the game board fits 360 px with its coordinates; Resign is small and grey */
+@media(max-width:400px){.gosha-world .game-container{--board-safe-size:calc(100vw - 32px)!important}.gosha-world .original-puzzle .game-container{--board-safe-size:calc(100vw - 16px)!important}}
+.gosha-world .game-controls .btn-resign{width:auto!important;min-height:36px;padding:6px 14px;background:#e6e7ec!important;color:#555!important;border:none!important;font-size:14px;box-shadow:none!important;margin:0 auto;display:block}
