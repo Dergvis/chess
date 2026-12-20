@@ -3516,6 +3516,8 @@
 .first-steps-intro h1,.first-steps-reward h1{font-size:34px;margin:0}
 .first-steps-reward p{font-size:20px;max-width:320px;margin:0}
 .fs-go{min-width:220px;min-height:64px;font-size:24px;border-radius:32px}
+/* appgameux 20.12: the game button stays one line at 360 px (es is long) and smaller than "Let's go!" */
+.fs-game{white-space:nowrap;font-size:14px;padding:10px 14px;min-height:48px;max-width:calc(100vw - 24px)}
 @keyframes fsBob{50%{transform:translateY(-8px)}}
 /* "My turn to try" always on screen on phones (360/390 px) */
 @media (max-width:600px){.teaching-example .lesson-panel>.world-button{position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom));z-index:50;min-height:56px;font-size:20px}.teaching-example{padding-bottom:90px}}
