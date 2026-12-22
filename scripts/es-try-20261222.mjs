@@ -1,0 +1,14 @@
+// Directora Chezzies global, 22.12.2026: 19 páginas es «rastreadas, no indexadas». Cada página de la serie de piezas
+// recibe su propio tablero «Pruébalo» con un reto solo de esa pieza (comprobado con chess.js: jugada legal y única).
+export const esTry={
+'como-se-mueve-el-caballo-en-ajedrez':{h:'Pruébalo: el salto en L',p:'El caballo blanco de d4 solo puede capturar una de las dos piezas negras que tiene cerca. Busca la que está al final de una L: dos casillas rectas y una de lado.',
+ fen:'k7/8/4r3/3p4/3N4/8/8/7K w - - 0 1',solution:'d4e6',task:'Captura con el caballo la pieza que está al final de una L.',hint:'El peón de d5 está pegado al caballo: una L nunca termina en la casilla de al lado.',answer:'Caballo de d4 a e6: dos casillas hacia arriba y una a la derecha. Captura la torre.'},
+'como-se-mueve-el-alfil-en-ajedrez':{h:'Pruébalo: el alfil y su color',p:'El alfil de c1 vive en casillas oscuras. Hay una torre negra pegada a él y un caballo negro lejos. Solo uno de los dos está en su diagonal.',
+ fen:'k7/8/7n/8/8/8/2r5/K1B5 w - - 0 1',solution:'c1h6',task:'Captura con el alfil la pieza que está en su diagonal.',hint:'Sigue la diagonal oscura desde c1: d2, e3, f4, g5…',answer:'Alfil de c1 a h6: cinco casillas en diagonal sin saltar nada. La torre de c2 está en línea recta, el alfil no llega a ella.'},
+'como-se-mueve-la-torre-en-ajedrez':{h:'Pruébalo: mate del pasillo',p:'El rey negro está encerrado detrás de sus tres peones. La torre blanca de a1 puede recorrer una columna entera en una sola jugada.',
+ fen:'6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1',solution:'a1a8',task:'Da jaque mate con la torre en una jugada.',hint:'El rey no puede subir: sus peones le tapan la salida. Ataca la fila donde está.',answer:'Torre de a1 a a8: jaque mate. La torre ataca toda la fila 8 y los peones no dejan escapar al rey.'},
+'como-se-mueve-la-reina-en-ajedrez':{h:'Pruébalo: la reina y su rey',p:'El rey blanco de g6 ya cierra las casillas g7 y h7. Falta una jugada larga de la reina, que se mueve como torre y como alfil a la vez.',
+ fen:'7k/8/6K1/8/8/8/8/3Q4 w - - 0 1',solution:'d1d8',task:'Da jaque mate con la reina en una jugada.',hint:'Busca una línea recta que llegue a la fila del rey negro.',answer:'Reina de d1 a d8: jaque mate. La reina cierra toda la fila 8 y el rey blanco cuida g7 y h7.'},
+'como-se-mueve-el-peon-en-ajedrez':{h:'Pruébalo: el peón captura en diagonal',p:'El peón de e4 no puede avanzar: la torre negra le tapa el camino. Pero el peón no captura hacia delante, sino en diagonal.',
+ fen:'k7/8/8/3nr3/4P3/8/8/7K w - - 0 1',solution:'e4d5',task:'Captura con el peón la pieza que puede alcanzar.',hint:'Mira las dos casillas en diagonal delante del peón: d5 y f5.',answer:'Peón de e4 a d5: captura el caballo en diagonal. A la torre de e5 no puede capturarla, porque está justo delante.'},
+};
