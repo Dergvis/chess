@@ -481,7 +481,7 @@ export default function WorldApp({
   },[loaded,isGuest]);
   useEffect(()=>{
     const tab=parent?'account':journal==='hero'||screen==='choose'?'hero':journal?'skills':screen==='map'&&!training?'map':'play';
-    const title=morningMode&&screen==='puzzle'?"Daily puzzle":holidayMode&&screen==='puzzle'?"Winter Fortress":parent?"Child’s progress":journal==='hero'?"My hero":journal?"Skills":training?"Practice":screen==='map'?'CHEZZIES':screen==='arena'||screen==='game'?"Arena":screen==='polygon'?"Training ground":screen==='choose'?"Choose your hero":screen==='activities'?"Play":place?.name||"Adventure";
+    const title=morningMode&&screen==='puzzle'?"Daily puzzle":bridgeMode&&screen==='puzzle'?(territories.find(t=>t.id===puzzle?.skill)?.short||"Adventure"):holidayMode&&screen==='puzzle'?"Winter Fortress":parent?"Child’s progress":journal==='hero'?"My hero":journal?"Skills":training?"Practice":screen==='map'?'CHEZZIES':screen==='arena'||screen==='game'?"Arena":screen==='polygon'?"Training ground":screen==='choose'?"Choose your hero":screen==='activities'?"Play":place?.name||"Adventure";
     publishMobileScreen(tab,title);
   },[screen,journal,parent,training,loaded,place,morningMode,holidayMode]);
   const remaining = forSkill(territory).filter(

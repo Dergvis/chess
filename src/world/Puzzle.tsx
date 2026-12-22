@@ -52,6 +52,7 @@ export default function Puzzle({
   const [ready, setReady] = useState(false);
   const [videoBusy, setVideoBusy] = useState(false);
   const [round, setRound] = useState(0);
+  const [nextNudge, setNextNudge] = useState(0);
   const completion = useRef(false);
   const baseline = useRef({
     points: save?.mastery[puzzle.skill].points || 0,
@@ -134,8 +135,9 @@ export default function Puzzle({
   }
   const panel = (
     <div className={"lesson-panel " + status}>
-      <div className={'turn-banner turn-'+state.fen.split(' ')[1]}>{state.fen.split(' ')[1]==='b'?"⚫ BLACK TO MOVE":"⚪ WHITE TO MOVE"}</div>
-      <span className="lesson-number">
+      {status !== "correct" && <div className={'turn-banner turn-'+state.fen.split(' ')[1]}>{state.fen.split(' ')[1]==='b'?"⚫ BLACK TO MOVE":"⚪ WHITE TO MOVE"}</div>}
+      {/* appgameux 22.12: a puzzle outside its topic list (bridge from an article) has no "Challenge 0 / N" */}
+      {(!("id" in puzzle) || forSkill(puzzle.skill).some((c) => c.id === puzzle.id)) && <span className="lesson-number">
         {"id" in puzzle
           ? (puzzle.skill === "fork"
               ? "Chapter " +
@@ -149,7 +151,7 @@ export default function Puzzle({
             " / " +
             forSkill(puzzle.skill).length
           : "YOUR GAME · MOVE " + Number(puzzle.fen.split(" ")[5])}
-      </span>
+      </span>}
       <h1>
         {status === "correct"
           ? "✓ Correct!"
@@ -162,6 +164,16 @@ export default function Puzzle({
       <p className="lesson-prompt">
         {status === "playing" ? puzzle.prompt : message}
       </p>
+      {/* appgameux 22.12: the next step sits right by the result, above the board, with the hand; a board tap hops it */}
+      {status === "correct" && (
+        <button
+          className={"world-button lesson-next-top" + (nextNudge ? (nextNudge % 2 ? " next-nudge-a" : " next-nudge-b") : "")}
+          disabled={!ready || videoBusy}
+          onClick={() => onBack(true)}
+        >
+          {backLabel ? backLabel + " →" : "Next step →"}
+        </button>
+      )}
       <div role="status" aria-live="polite" className="lesson-status">
         {status === "playing"
           ? message
@@ -206,15 +218,6 @@ export default function Puzzle({
         </div>
       )}
       <div className="lesson-actions">
-        {status === "correct" && (
-          <button
-            className="world-button"
-            disabled={!ready || videoBusy}
-            onClick={() => onBack(true)}
-          >
-            {backLabel || "Return to the fortress"} →
-          </button>
-        )}
         {status === "retry" && (
           <button
             className="world-button"
@@ -250,7 +253,14 @@ export default function Puzzle({
     </div>
   );
   return (
-    <section className="original-puzzle" aria-label="Chess challenge">
+    <section
+      className="original-puzzle"
+      aria-label="Chess challenge"
+      onClickCapture={(e) => {
+        if (status === "correct" && ready && !videoBusy && (e.target as HTMLElement).closest("[data-square]"))
+          setNextNudge((n) => n + 1);
+      }}
+    >
       <GameScreen
         key={round}
         gameState={state}
