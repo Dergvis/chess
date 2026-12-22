@@ -1,5 +1,6 @@
 import {preschoolPages,piezasPages,piezasGuia} from './guides-es.mjs';
 import {esUnique} from './es-unique-20261210.mjs';
+import {esTry} from './es-try-20261222.mjs';
 import {batch1Es} from './batch1-es.mjs';
 import {batch2Es} from './batch2-es.mjs';
 import {batch6Es} from './batch6-es.mjs';
@@ -107,3 +108,5 @@ export const keyFacts=[
 pages.push(...preschoolPages,...piezasPages,...batch1Es,...batch2Es,...teachersEs,...batch6Es);  // #574 16.12
 // 10.12.2026: bloques propios para las 10 páginas «rastreadas, no indexadas» — antes del último bloque «¿Dónde…?».
 for(const p of pages){const x=esUnique[p.slug];if(x)p.sections.splice(p.sections.length-1,0,...x);}
+// 22.12.2026: tablero «Pruébalo» propio, justo después del primer bloque.
+for(const p of pages){const t=esTry[p.slug];if(t)p.sections.splice(1,0,[t.h,t.p,{try:t}]);}
