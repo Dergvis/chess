@@ -12,7 +12,14 @@ export const batch1Es=[
  ['¿A qué edad puede un niño resolver mates en una jugada?','Muchos niños de 5 o 6 años ya los resuelven cuando conocen cómo se mueven las piezas y qué es el jaque. Empieza con posiciones de pocas piezas y una sola idea.',{note:'Más por edades: <a href="/es/a-que-edad-aprender-ajedrez/">¿a qué edad aprender ajedrez?</a>'}],
  ['Errores típicos al buscar el mate','Dar el primer jaque que aparece sin contar las salidas del rey. Olvidar que el rey puede capturar a una pieza que no está protegida. No ver que otra pieza puede ponerse en medio.'],
  ['¿Dónde hay más ejercicios de mate en una jugada?','En CHEZZIES hay {count} problemas de ajedrez para niños con pista y respuesta; los de jaque mate están en la Fortaleza del Jaque Mate.',{note:'Todos los temas: <a href="/es/problemas-de-ajedrez-para-ninos/">problemas de ajedrez para niños</a>.'}]
- ],links:['problemas-de-ajedrez-para-ninos','jaque-mate-pastor','mate-en-2-y-3-jugadas-ejercicios']},
+ ],links:['problemas-de-ajedrez-para-ninos','jaque-mate-pastor','mate-en-2-y-3-jugadas-ejercicios'],
+ // #733 24.12: 4 mini-boards of common mates, each checked with chess.js (isCheckmate)
+ boardsNote:'Cuatro mates que se repiten mucho. Cada tablero muestra la posición justo después del mate: mira dónde está el rey negro y por qué no escapa.',
+ boards:[
+  ['4R1k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1','Mate del pasillo: torre en la última fila','El rey negro está en g8. La torre blanca da jaque desde e8. El rey no escapa: sus propios peones f7, g7 y h7 le tapan la salida, y la torre controla f8 y h8.'],
+  ['4k3/4Q3/4K3/8/8/8/8/8 b - - 0 1','Mate con la reina pegada al rey','El rey negro está en e8 y la reina blanca, justo delante, en e7. La reina controla todas las casillas de alrededor. El rey no puede capturarla porque el rey blanco en e6 la protege.'],
+  ['R3k3/8/4K3/8/8/8/8/8 b - - 0 1','Mate de la torre en el borde','El rey negro está en el borde, en e8. La torre da jaque desde a8 y controla toda la fila. El rey blanco en e6 tapa d7, e7 y f7. No queda ninguna casilla libre.'],
+  ['6rk/5Npp/8/8/8/8/8/6K1 b - - 0 1','Mate del caballo: el rey ahogado por sus piezas','El rey negro está en h8 y el caballo blanco da jaque desde f7. El rey no escapa: la torre en g8 y los peones en g7 y h7 son suyos y le quitan todas las casillas. Nadie puede capturar al caballo.']]},
 
 {slug:'reglas-del-ajedrez-para-ninos',en:'chess-rules-for-kids',title:'Reglas del ajedrez para niños: explicadas fácil | CHEZZIES',h1:'Reglas del ajedrez para niños',
  intro:'Las reglas del ajedrez para niños caben en diez frases: tablero, turnos, movimientos, jaque, jaque mate y tablas.',puzzle:['checkmate',1],
