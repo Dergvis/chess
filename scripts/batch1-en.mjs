@@ -85,7 +85,7 @@ export const batch1En=[
  ['Where can kids play the computer for free?',W+' The Arena has full games against computer opponents; fortresses have short challenges.',{note:'More: <a href="/online-chess-for-kids/">online chess for kids</a>.'}]
  ],links:['online-chess-for-kids','chess-games-for-kids','is-online-chess-good-for-kids']},
 
-{slug:'how-to-learn-chess-step-by-step',title:'How to Learn Chess Step by Step: 7 Steps | CHEZZIES',h1:'How to Learn Chess Step by Step',
+{slug:'how-to-learn-chess-step-by-step',title:'How to Learn Chess Step by Step: 7 Steps | CHEZZIES',h1:'How to Learn Chess Step by Step',metaDesc:'Learn chess step by step in 7 easy steps: the board, how pieces move, captures, check, checkmate, special moves and your first full game. Free, with a try-it-now puzzle.',
  intro:'Learn chess in seven steps: board, pieces, captures, check, checkmate, special moves, then full games.',puzzle:['checkmate',7],
  sections:[
  ['What are the steps to learn chess?','',{table:['7 steps to learn chess',['Step','Learn','Try'],[['1','The board and setup','Set up the pieces without help'],['2','How each piece moves','One piece per session'],['3','Captures','Pawn game, knight vs pawns'],['4','Check','Three ways out: move, capture, block'],['5','Checkmate','Checkmate in one puzzles'],['6','Castling, en passant, promotion','Use each once in a game'],['7','Full games','A slow game, then look back']]]}],

@@ -29,7 +29,7 @@ export const batch9En=[
   ['Where to practice',practice],
  ],
  boards:[[batch9Boards.foolBefore,'Fool’s Mate: before the last move','White has played f3 and g4. Black to move: the queen goes to h4.'],
-  [batch9Boards.foolMate,'Fool’s Mate: checkmate','The queen on h4 checks the king on e1. The king has no free square, and no white piece can block on g3 or capture the queen.'],
+  [batch9Boards.foolMate,'Fool’s Mate: checkmate','The queen on h4 checks the king on e1. The king has no free square, and no white piece can block on g3 or f2, or capture the queen.'],
   [batch9Boards.whiteMate3,'White’s fastest checkmate: 3 moves','After 1.e4 g5 2.d4 f6 the queen goes to h5: checkmate. It works only after two very bad Black moves.']],
  links:['fastest-checkmates-for-kids','checkmate-in-one-puzzles','chess-rules-for-kids']},
 ];
