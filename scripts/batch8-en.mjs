@@ -58,7 +58,7 @@ export const batch8En=[
 
  {slug:'chess-time-controls-for-kids',title:'Chess Time Controls for Kids: Bullet, Blitz, Rapid, Classical',h1:'Chess Time Controls for Kids',
  meta:by,metaDesc:'Chess time controls explained for kids: bullet, blitz, rapid and classical, what “10+5” means, which one a beginner should play, and how to use a chess clock.',
- intro:'A time control is how much time each player gets for the whole game.',puzzle:['double-attack',2],
+ intro:'A time control is how much time each player gets for the whole game, plus the seconds added after each move (increment).',puzzle:['double-attack',2],
  noFooter:true,
  sections:[
   ['Bullet, blitz, rapid, classical','Roughly: bullet is under 3 minutes for each player, blitz is 3 to 10 minutes, rapid is 10 to 60 minutes, classical is longer. Different sites draw the lines a little differently.',{top:true,table:['Chess time controls',['Name','Time for each player (roughly)','Good for a beginner?'],[
