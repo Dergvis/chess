@@ -41,6 +41,8 @@ export default function ChallengeSession({
   isGuest = false,
   caption,
   continueLabel = "Continue →",
+  altLabel,
+  onAlt,
 }: {
   exercise: Exercise;
   mode: Attempt["mode"];
@@ -50,6 +52,9 @@ export default function ChallengeSession({
   isGuest?: boolean;
   caption?: string;
   continueLabel?: string;
+  /** second, quieter choice under the main button (director 203 27.12: "One more puzzle" under "Play with Pawnie") */
+  altLabel?: string;
+  onAlt?: () => void;
 }) {
   const startedEvent = useRef(false);
   useEffect(() => { document.querySelector('.mobile-shell-content')?.scrollTo(0,0); }, []);
@@ -496,11 +501,13 @@ export default function ChallengeSession({
   function recognize(answer:boolean){if(answer===chess.isCheckmate())finish(true);else{attempts.current++;errors.current.push('recognition');setMessage("Check every escape: move away, block or capture the attacker.");}}
   const header=(<div className="training-task-header lesson-panel">
     <span className="lesson-number">{caption||"CHESS CHALLENGE"}</span>
-    <h1>{status==='correct'?(chess.isCheckmate()?"Checkmate!":"You did it!"):status==='retry'&&!autoRetry.current?"Nearly! "+view.title:view.title}</h1>
+    {status!=='correct'&&<h1>{status==='retry'&&!autoRetry.current?"Nearly! "+view.title:view.title}</h1>}
     {(status==='correct'||heroLine)&&<div className="hero-line" role="status">{portrait&&<img src={portrait} alt="" />}<b>{status==='correct'?(chess.isCheckmate()?"You did it! Checkmate!":"You did it!"):heroLine}</b><SpeakButton line={status==='correct'?(chess.isCheckmate()?"You did it! Checkmate!":"You did it!"):heroLine} auto={status!=='correct'&&errors.current.filter((e) => /^[a-h][1-8][a-h][1-8]/.test(e)).length>=2}/></div>}
-    <p className="task-instruction">{status==='correct'?view.success:message||view.instruction}</p>
+    {/* 27.12: one cloud — the line under it only adds what the cloud does not say */}
+    {!(status==='correct'&&view.success==="You did it!")&&<p className="task-instruction">{status==='correct'?view.success:message||view.instruction}</p>}
     {/* director 203 20.12 (А): the next step sits right by the result; a tap on the board hops it */}
     {(status==='correct'||status==='finished')&&<button className={"world-button lesson-next-top"+(nextNudge?(nextNudge%2?" next-nudge-a":" next-nudge-b"):"")} disabled={videoBusy||scoring} onClick={onContinue}>{continueLabel==="Continue →"?"Next step →":continueLabel}</button>}
+    {status==='correct'&&onAlt&&altLabel&&<button className="world-button secondary lesson-alt" disabled={videoBusy||scoring} onClick={onAlt}>{altLabel}</button>}
     {view.step&&status==='playing'&&<p className="task-step" role="status">{view.step}</p>}
     <div className="task-tools">{status!=='correct'&&status!=='finished'&&<div className={'turn-banner turn-'+board.turn}>{chess.isCheckmate()?"Position finished · checkmate":(board.turn==='b'?"⚫ Black to move":"⚪ White to move")+(targetMode?" · just choose an answer":'')}</div>}
     {!['first-steps','first-mate'].includes(c.family)&&!(c.type==='MIXED'&&status!=='correct')&&<TacticDemo key={c.id+'-'+status} kind={view.demo} expanded={(c.chapter===1||status==='correct')&&!window.matchMedia('(max-width:767px), (max-width:960px) and (max-height:500px)').matches} resultFen={status==='correct'?board.fen:undefined}/>}</div>

@@ -1780,5 +1780,14 @@
  "New:": "Nuevo:",
  "puzzle solved.": "problema resuelto.",
  "puzzles solved.": "problemas resueltos.",
- "Tap the fortress to enter!": "¡Toca la fortaleza y entra!"
+ "Tap the fortress to enter!": "¡Toca la fortaleza y entra!",
+ "♟ Play with Pawnie": "♟ Juega con Pawnie",
+ "One more puzzle": "Un reto más",
+ "One piece attacks several targets at once.": "Una pieza ataca varios objetivos a la vez.",
+ "The pawn promoted.": "El peón coronó.",
+ "The piece is pinned to its king and cannot expose it to check.": "La pieza está clavada a su rey y no puede dejarlo en jaque.",
+ "The pin helped your attack.": "La clavada ayudó a tu ataque.",
+ "The threat is stopped.": "La amenaza se detuvo.",
+ "You held the position.": "Mantuviste la posición.",
+ "You won material.": "Ganaste material."
 }

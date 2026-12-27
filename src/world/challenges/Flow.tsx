@@ -311,6 +311,19 @@ export default function LearningFlow({
     const next = recordAttempt(save, c, a);
     onSave(next);
   }
+  // director 203 27.12: funnel 8 solved → 1 game. A new player who solved a first step or the first mate gets
+  // "Play with Pawnie" as the main button and "One more puzzle" under it. No timers, nothing taken away.
+  const offerBot = !!onFirstGame && mode === "path" && !save.journey?.botDone && (c.family === "first-steps" || c.family === "first-mate");
+  function more() {
+    emit("more_puzzle_chosen", { family: c.family });
+    if (c.family === "first-mate") {
+      setActive(fsIndex < FIRST_STEPS_COUNT ? firstStepsExercise(fsIndex) : selectExercise(ensureLearning(save), skill, "path"));
+      setResult(null);
+      setRun((k) => k + 1);
+      return;
+    }
+    next();
+  }
   function next() {
     // 13.12 (owner, live robot): after the first mate-in-1 "Continue →" goes to the map, where Pawnie's game waits —
     // not into the next fortress puzzle ("Is this checkmate yet?"). One path for a 3-5 year old.
@@ -334,7 +347,10 @@ export default function LearningFlow({
       setFsIndex(n);
       // After first steps: a plain mate-in-1 move (no "is it already mate?" question), owner plan 13.12.
       const mate1 = skill === "mate" ? firstMateExercise() : undefined;
-      setActive(n < FIRST_STEPS_COUNT ? firstStepsExercise(n) : mate1 || selectExercise(ensureLearning(s), skill, "path"));
+      // director 203 27.12 (applevel 20.12): the rook mate comes right after the 3rd step (after the dragon), then Pawnie's game;
+      // the other 8 steps wait until after the first game.
+      const mateNow = n === 3 && fsIndex === 2 && !s.journey?.botDone;
+      setActive(mateNow ? firstMateExercise() : n < FIRST_STEPS_COUNT ? firstStepsExercise(n) : mate1 || selectExercise(ensureLearning(s), skill, "path"));
       if (n >= FIRST_STEPS_COUNT) emit("first_steps_done", {});
       setResult(null);
       setRun((k) => k + 1);
@@ -463,13 +479,15 @@ export default function LearningFlow({
           ? `${c.chapter}. ${learningStageNames(skill)[c.chapter - 1]}`
           : undefined
       }
-      onResult={receive}
-      continueLabel={
+      onResult={(a) => { receive(a); if (a.correct && offerBot) emit("bot_offer_shown", { family: c.family }); }}
+      altLabel={offerBot ? "One more puzzle" : undefined}
+      onAlt={offerBot ? more : undefined}
+      continueLabel={offerBot ? "♟ Play with Pawnie" :
         (l.paths[skill]?.completed.length || 0) > chapterBefore
           ? "Test your hero’s strength →"
           : "Continue →"
       }
-      onContinue={next}
+      onContinue={offerBot ? () => onFirstGame!() : next}
       onExit={onBack}
       isGuest={isGuest}
     />

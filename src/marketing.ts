@@ -52,7 +52,12 @@ document.querySelectorAll<HTMLElement>('.example-card[data-fen]').forEach(card=>
   card.classList.add('solved');
   // Owner 07.12 (appux run 3093): after the child's own correct move, one button into the game (es only; not after «Ver la solución»).
   // Audit 13.12 (appcopy 3616 p.5, #510): both languages; ?puzzle= lets the game open the same task once branch 227 supports it (unknown params are ignored).
-  if(!card.querySelector('.keep-playing')){const es=document.documentElement.lang==='es',go=document.createElement('a');go.className='cta keep-playing';go.href=(es?'/es/play/':'/play/')+'?p='+encodeURIComponent(card.dataset.puzzleId||'');go.textContent=es?'Jugar gratis: más retos':'Play free: more puzzles';go.onclick=()=>track('puzzle_keep_playing');status!.after(go);}
+  // director 203 27.12 (applaw 4316, appgameux 20.12): right under the mini-board after the child's own move — one button
+  // "Continue this topic in the fortress" (no sign-up wall on the way: the game opens the same task for a guest) + the
+  // progress line. The earlier "Keep playing" link of the card goes away, so there is one button.
+  if(!card.querySelector('.topic-continue')){const es=document.documentElement.lang==='es',go=document.createElement('a');go.className='cta keep-playing topic-continue';go.href=(es?'/es/play/':'/play/')+'?p='+encodeURIComponent(card.dataset.puzzleId||'');go.textContent=es?'Sigue con este tema en la fortaleza':'Continue this topic in the fortress';go.onclick=()=>track('puzzle_keep_playing');
+   const note=document.createElement('p');note.className='example-note topic-note';note.textContent=es?'Resolver aquí no suma a tu progreso sin cuenta. Un adulto puede crear una para guardarlo.':"Solving on this page doesn't count toward progress without an account. A grown-up can create one to save it.";
+   card.querySelectorAll('.keep-playing:not(.topic-continue)').forEach(e=>e.remove());status!.after(go,note);}
   track('puzzle_complete');
  }));
 });
