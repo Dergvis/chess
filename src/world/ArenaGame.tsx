@@ -177,6 +177,7 @@ export default function ArenaGame({
         difficulty={difficulty}
         selectedSquare={selected}
         legalMoves={selected ? core.getLegalMoves(selected) : []}
+        glowSquares={simple && !selected && !over && state.turn === game.playerColor && /^rnbqkbnr\/pppppppp\/8\/8\/8\/8\/PPPPPPPP\/RNBQKBNR w/.test(state.fen || "") ? ["e2", "d2"] : undefined}
         onSelectSquare={(s) => {
           if (state.turn === game.playerColor && !animationBusy && !over)
             setSelected(s);

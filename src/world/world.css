@@ -3600,3 +3600,7 @@ body:has(.tale-layer) .world-marker:not(.recommended-location) .marker-scroll{op
 /* appgameux 20.12: the game board fits 360 px with its coordinates; Resign is small and grey */
 @media(max-width:400px){.gosha-world .game-container{--board-safe-size:calc(100vw - 32px)!important}.gosha-world .original-puzzle .game-container{--board-safe-size:calc(100vw - 16px)!important}}
 .gosha-world .game-controls .btn-resign{width:auto!important;min-height:36px;padding:6px 14px;background:#e6e7ec!important;color:#555!important;border:none!important;font-size:14px;box-shadow:none!important;margin:0 auto;display:block}
+
+/* 27.12 appgameux: first move of the first game — the pawns to tap glow (no reading) */
+.square-container.first-move-glow{box-shadow:inset 0 0 0 5px #ffd23f;animation:chzGlow 1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.square-container.first-move-glow{animation:none}}
+.hero-line.hero-invite b{white-space:normal;font-size:18px}

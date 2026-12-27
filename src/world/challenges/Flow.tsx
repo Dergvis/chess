@@ -480,7 +480,8 @@ export default function LearningFlow({
           : undefined
       }
       onResult={(a) => { receive(a); if (a.correct && offerBot) emit("bot_offer_shown", { family: c.family }); }}
-      altLabel={offerBot ? "One more puzzle" : undefined}
+      altLabel={offerBot ? "🧩 One more puzzle" : undefined}
+      inviteLine={offerBot ? "You did it! Now play a game with Pawnie!" : undefined}
       onAlt={offerBot ? more : undefined}
       continueLabel={offerBot ? "♟ Play with Pawnie" :
         (l.paths[skill]?.completed.length || 0) > chapterBefore

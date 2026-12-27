@@ -42,6 +42,7 @@ export default function ChallengeSession({
   caption,
   continueLabel = "Continue →",
   altLabel,
+  inviteLine,
   onAlt,
 }: {
   exercise: Exercise;
@@ -54,6 +55,8 @@ export default function ChallengeSession({
   continueLabel?: string;
   /** second, quieter choice under the main button (director 203 27.12: "One more puzzle" under "Play with Pawnie") */
   altLabel?: string;
+  /** 27.12 appgameux: after a new player's first solve the cloud invites to the Pawnie game and reads it aloud (on-device voice, sound switch). */
+  inviteLine?: string;
   onAlt?: () => void;
 }) {
   const startedEvent = useRef(false);
@@ -502,7 +505,7 @@ export default function ChallengeSession({
   const header=(<div className="training-task-header lesson-panel">
     <span className="lesson-number">{caption||"CHESS CHALLENGE"}</span>
     {status!=='correct'&&<h1>{status==='retry'&&!autoRetry.current?"Nearly! "+view.title:view.title}</h1>}
-    {(status==='correct'||heroLine)&&<div className="hero-line" role="status">{portrait&&<img src={portrait} alt="" />}<b>{status==='correct'?(chess.isCheckmate()?"You did it! Checkmate!":"You did it!"):heroLine}</b><SpeakButton line={status==='correct'?(chess.isCheckmate()?"You did it! Checkmate!":"You did it!"):heroLine} auto={status!=='correct'&&errors.current.filter((e) => /^[a-h][1-8][a-h][1-8]/.test(e)).length>=2}/></div>}
+    {(status==='correct'||heroLine)&&<div className={"hero-line"+(status==='correct'&&inviteLine?" hero-invite":"")} role="status">{portrait&&<img src={portrait} alt="" />}<b>{status==='correct'?(inviteLine||(chess.isCheckmate()?"You did it! Checkmate!":"You did it!")):heroLine}</b><SpeakButton line={status==='correct'?(inviteLine||(chess.isCheckmate()?"You did it! Checkmate!":"You did it!")):heroLine} auto={(status==='correct'&&!!inviteLine)||(status!=='correct'&&errors.current.filter((e) => /^[a-h][1-8][a-h][1-8]/.test(e)).length>=2)}/></div>}
     {/* 27.12: one cloud — the line under it only adds what the cloud does not say */}
     {!(status==='correct'&&view.success==="You did it!")&&<p className="task-instruction">{status==='correct'?view.success:message||view.instruction}</p>}
     {/* director 203 20.12 (А): the next step sits right by the result; a tap on the board hops it */}

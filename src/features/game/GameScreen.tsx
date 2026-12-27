@@ -56,6 +56,8 @@ interface GameScreenProps {
   onAnimationBusyChange?: (busy: boolean) => void;
   training?: { header?: ReactNode; panel: ReactNode; targets: string[]; candidates?: string[]; source?: string; move?: {from: string; to: string}; hint?: string; onSquare?: (square:string)=>void };
   /** Records the player's board trail (moves, rejected taps, drag attempts) under this mode; omitted = not recorded. */
+  /** 27.12 appgameux: first move of the first game — glowing pieces to tap, no reading needed. */
+  glowSquares?: string[];
   trailMode?: 'arena' | 'puzzle' | 'training' | 'classic';
 }
 
@@ -84,6 +86,7 @@ export default function GameScreen({
   isGuest = false,
   onAnimationBusyChange,
   training,
+  glowSquares,
   trailMode,
 }: GameScreenProps) {
   // One trail per mounted board (callers remount the board per game/puzzle/task with `key`).
@@ -629,7 +632,7 @@ export default function GameScreen({
                             data-square={square}
                             role="button"
                             aria-label={square}
-                            className={`square-container ${isLight ? 'square-light' : 'square-dark'} ${training?.targets.includes(square) ? 'lesson-target' : ''} ${training?.candidates?.includes(square) ? 'lesson-candidate' : ''} ${training?.source === square ? 'lesson-source' : ''} ${training?.hint === square ? 'lesson-hinted' : ''}`}
+                            className={`square-container ${isLight ? 'square-light' : 'square-dark'} ${training?.targets.includes(square) ? 'lesson-target' : ''} ${training?.candidates?.includes(square) ? 'lesson-candidate' : ''} ${training?.source === square ? 'lesson-source' : ''} ${training?.hint === square ? 'lesson-hinted' : ''} ${glowSquares?.includes(square) ? 'first-move-glow' : ''}`}
                             onClick={(event) => {const cell=event.currentTarget;cell.parentElement?.parentElement?.querySelectorAll(".piece-tapped").forEach(e=>e.classList.remove("piece-tapped"));if(piece){cell.classList.add("piece-tapped");window.setTimeout(()=>cell.classList.remove("piece-tapped"),1800);}handleSquareClick(square, piece, rank, file);}}
                           >
                             {renderPiece(piece, rank, file)}
