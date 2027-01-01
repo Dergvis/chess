@@ -1,6 +1,6 @@
 // Batch 12 (en), appseo 01.01 (#808, #809 merged with #817, #810–813, #818). appux ветка 130, 01.01.2027.
 // Facts: knowledge/seo-analytics/chezzies-app/drafts/facts-20270101.md. Boards: scripts/batch12.test.mjs.
-const practice=(lead='')=>`${lead?lead+' ':''}Press Play free below. The game opens in your browser: free, no download, no ads. You play against the computer, starting with easy opponents. There is no chat with other players. No account needed to play; sign up only to save progress. Ages 3+; at first, play with an adult.`;
+const practice=(lead='')=>`${lead?lead+' ':''}Press Play free below. The game opens in your browser: free, no download, no ads. You play against the computer, starting with easy opponents. There is no chat with other players. No account needed to play. A parent can create a free account to save progress. Ages 3+; at first, play with an adult.`;
 const common={meta:'By the CHEZZIES team',keep:'Play free',noFooter:true};
 export const batch12Boards={
  backRankRook:'7k/6pp/8/8/8/8/6PP/4R1K1 w - - 0 1',
