@@ -124,7 +124,7 @@ export const batch11En=[
 
  {slug:'how-to-play-chess-with-two-players',title:'How to Play Chess With 2 Players: Board, Turns, Rules',h1:'How to Play Chess With Two Players',...common,
  metaDesc:'How two people play chess on one board: what you need, how to set up, whose turn it is, and how the game ends. Plus how to practice alone first.',
- intro:'Two players share one board. White moves first, then you take turns.',puzzle:['checkmate',8],tryTitle:'Practice alone: a puzzle from the CHEZZIES game',
+ intro:'Two players share one board. White moves first, then you take turns.',puzzle:['checkmate',8],tryTitle:'Practice alone: a puzzle from the CHEZZIES game',trust:'Our chess game: you against the computer · Ages 3+ · Free · No ads',
  boards:[[B.start,'The board at the start of a game','White sits at the bottom, Black at the top. Each player has a light square in the right-hand corner.']],
  sections:[
   ['How do two people play chess?','You need one board, 32 pieces and a table. Each player gets 16 pieces of one color.',{top:true,ol:[
