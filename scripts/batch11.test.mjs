@@ -7,3 +7,4 @@ test('Batch 11: stalemate, bare kings, mate-not-stalemate, fork',()=>{
  const f=new Chess(B.forkQueen);f.move('Ne7+');assert.ok(f.isCheck());for(const m of f.moves()){const x=new Chess(f.fen());x.move(m);assert.ok(x.moves().some(y=>y.startsWith('Nxc8')),m);}
 });
 test('Batch 11: title ≤60, first screen ≤20 words in intro, no banned words',()=>{for(const p of batch11En){assert.ok(p.title.length<=60,p.title);assert.ok(p.intro.split(/\s+/).length<=20,p.slug);assert.ok(!/\bsafe for kids\b|Updated|colour|centre|practise/i.test(JSON.stringify(p)),p.slug);}});
+test('Batch 11: only Qf7 and Qa2 are stalemate on the “not stalemate” board',()=>{const s=new Chess(B.notStalemate).moves().filter(m=>{const x=new Chess(B.notStalemate);x.move(m);return x.isStalemate();});assert.deepEqual(s.sort(),['Qa2','Qf7']);});
