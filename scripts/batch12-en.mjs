@@ -67,18 +67,18 @@ export const batch12En=[
   ['Can you learn chess and Spanish on Duolingo at the same time?','Yes. Languages, math, music and chess are in one place, and you can switch between courses. A lesson in any subject counts toward the same daily streak.'],
   ['Who do you play against?','You can play Oscar, invite a friend, or be matched with another learner. Parents: if your child plays there, check the account and privacy settings together first.'],
   ['Who is it good for?','It suits you if you already use Duolingo, like short lessons and want to start from zero. If you want to read long explanations, choose a book or a guide as well.'],
-  ['What should you practice next to it?','Two things help any beginner.',{ul:['<b>Full games,</b> from the first move to checkmate.','<b>A real board</b> with a friend or family.']}],
+  ['What else should you practice besides Duolingo?','Two things help any beginner.',{ul:['<b>Full games,</b> from the first move to checkmate.','<b>A real board</b> with a friend or family.']}],
   ['How is CHEZZIES different?','CHEZZIES is a free chess adventure for kids from 3. It opens in a browser, and the opponent is always the computer.'],
   ['Where to practice',practice('Want a full game after your lesson?')],
  ],links:['chess-for-beginners-online','learn-chess-for-kids','how-do-chess-pieces-move']},
 
  {slug:'do-chess-puzzles-make-you-better',title:'Do Chess Puzzles Make You Better? Benefits and Limits',h1:'Do Chess Puzzles Make You Better?',...common,
  metaDesc:'Yes, chess puzzles train you to see checkmates and tricks, but they don’t replace full games. What puzzles teach, how many to solve and how to help a child.',
- intro:'Yes. Puzzles train your eye for tricks. But they don’t replace full games.',puzzle:['checkmate',6],
+ intro:'Yes. Puzzles train your eye for tricks. But they don’t replace full games.',puzzle:['checkmate',6],tryTitle:'Now a harder one: a puzzle from the CHEZZIES game',
  sections:[
   ['What do chess puzzles teach, and what don’t they?','Use both puzzles and games.',{top:true,table:['',['Puzzles help with','Puzzles don’t teach'],[
    ['seeing checkmate in one or two moves','how to start a game'],['spotting forks and pins','how to make a plan'],['checking what the other side can do','using your time well'],['remembering patterns','staying calm in a long game']]]}],
-  ['An easier one: what a puzzle looks like','One position, one best move. Tap the piece, then the square.',t('Checkmate',B.queenRow,'b2b8','White to move. Find checkmate in one move.','The black king has no way out past its own pawns.','Queen to b8: checkmate. The queen covers the whole top row, and the pawns block the king.')],
+  ['Try one: what a puzzle looks like','One position, one best move. Tap the piece, then the square.',{top:true,...t('Checkmate',B.queenRow,'b2b8','White to move. Find checkmate in one move.','The black king has no way out past its own pawns.','Queen to b8: checkmate. The queen covers the whole top row, and the pawns block the king.')}],
   ['How many chess puzzles should you do a day?','A few, solved slowly. For a child, we suggest two to five easy puzzles. Stop while it is still fun.'],
   ['How do you solve a puzzle the right way?','Ask the same questions every time.',{ol:['Whose move is it?','Is a king in danger?','Which checks and captures are there?','What will the other side answer?','Only now make your move.']}],
   ['How do you solve puzzles with a child?','Let the child move first. If it is wrong, ask “What can the king do now?” and try again. Don’t show the answer too soon. Say the idea out loud: “The rook covers the whole row.”'],

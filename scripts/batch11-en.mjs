@@ -34,7 +34,7 @@ export const batch11En=[
    '<b>Play full games.</b> Short games against the computer or the family, from the first move to the last.',
    '<b>Practice “touch move.”</b> In tournament chess, if you touch your own piece on purpose, you must move it if you can.',
    '<b>Ask the organizer.</b> What to bring, how long it lasts, whether kids write down their moves, and where parents wait.']}],
-  ['Does a child need a rating to play?','Not always. Some events have a section for players with no rating. Check the sign-up page.'],
+  ['Does a child need a rating to play?','Not always. A rating is a number that shows how strong a player is. Some events have a section for players with no rating. Check the sign-up page.'],
   ['Where to practice',practice11('Get used to full games first.')],
  ],links:['chess-clubs-for-kids','what-is-a-chess-rating-for-kids','chess-time-controls-for-kids']},
 
@@ -118,7 +118,7 @@ export const batch11En=[
    ['Interactive book','how each piece moves','a parent next to the child'],
    ['Real board','setting up, taking turns','a chess set and a partner'],
    ['Free browser game','moves, puzzles, a full game against the computer','a phone, tablet or computer']]]}],
-  ['Are light-up chess books good for babies?','The examples above are not listed for babies. Check the age and safety warnings on the product, and keep batteries and small parts away from little ones. Learning the moves comes later, as a game with an adult.'],
+  ['Are light-up chess books good for babies?','The books above are listed for ages 2 and up, not for babies. Check the age and safety warnings on the product, and keep batteries and small parts away from little ones. Learning the moves comes later, as a game with an adult.'],
   ['Where to practice',practice11('Try the moves for free, together.')],
  ],links:['chess-books-for-kids','chess-for-4-year-olds','teach-chess-to-toddlers']},
 
