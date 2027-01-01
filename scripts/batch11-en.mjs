@@ -11,7 +11,7 @@ export const batch11Boards={
  forkQueen:'2q3k1/5ppp/8/3N4/8/8/5PPP/6K1 w - - 0 1',
 };
 const B=batch11Boards;
-const common={meta:by,keep:'Play free',noFooter:true};
+const common={meta:by,keep:'Play free',playName:'Play free',tryTitle:'Try it now: a puzzle from the CHEZZIES game',noFooter:true};
 export const batch11En=[
  {slug:'chess-tournaments-for-kids',title:'Chess Tournaments for Kids: Age Limits and First Steps',h1:'Chess Tournaments for Kids',...common,
  metaDesc:'Is there an age limit for a chess tournament? How kids’ events are split by grade and age, how to find a first one, and how to tell if your child is ready.',
@@ -62,7 +62,7 @@ export const batch11En=[
 
  {slug:'can-you-draw-a-game-of-chess',title:'Can You Draw a Game of Chess? 5 Ways It Ends in a Draw',h1:'Can a Chess Game End in a Draw?',...common,
  metaDesc:'Yes, a chess game can end in a draw: stalemate, agreement, the same position three times, the 50-move rule, or not enough pieces. Simple rules with boards.',
- intro:'Yes. A chess game can end in a draw: stalemate, agreement, repetition, the 50-move rule or too few pieces.',puzzle:['checkmate',4],tryTitle:'Now try to win: a challenge from the game',
+ intro:'Yes. A chess game can end in a draw: stalemate, agreement, repetition, the 50-move rule or too few pieces.',puzzle:['checkmate',4],tryTitle:'Now try to win: a puzzle from the CHEZZIES game',
  boards:[[B.stalemate,'Stalemate: Black to move','The black king is not in check, but it has no legal move. Stalemate: the game is a draw.'],[B.kings,'King against king','Two kings can never checkmate each other. The game is a draw.']],
  sections:[
   ['What are the 5 ways to draw in chess?','Here they are in one table.',{top:true,table:['',['Draw','What it means'],[
@@ -102,7 +102,7 @@ export const batch11En=[
   ['Where to practice',practice11('Pick one tip and try it in a game.')],
  ],links:['chess-strategy-for-kids','chess-openings-for-kids','checkmate-in-one-puzzles']},
 
- {slug:'interactive-chess-books-for-little-kids',title:'Interactive Chess Books for Little Kids: Light-Up and Play',h1:'Interactive Chess Books for Little Kids',...common,
+ {slug:'interactive-chess-books-for-little-kids',title:'Interactive Chess Books for Little Kids: Light-Up and Play',h1:'Interactive Chess Books for Little Kids',...common,trust:'Our chess game: ages 3+ · Free · No sign-up to play · No ads',
  metaDesc:'What light-up and touch-and-trace chess books teach little kids, what to check before you buy, and a free way to try the same moves on a screen.',
  intro:'Interactive chess books show how pieces move with lights, buttons or paths to trace with a finger.',puzzle:['checkmate',6],
  sections:[
@@ -124,7 +124,7 @@ export const batch11En=[
 
  {slug:'how-to-play-chess-with-two-players',title:'How to Play Chess With 2 Players: Board, Turns, Rules',h1:'How to Play Chess With Two Players',...common,
  metaDesc:'How two people play chess on one board: what you need, how to set up, whose turn it is, and how the game ends. Plus how to practice alone first.',
- intro:'Two players share one board. White moves first, then you take turns.',puzzle:['checkmate',8],tryTitle:'Practice alone first: a challenge from the game',
+ intro:'Two players share one board. White moves first, then you take turns.',puzzle:['checkmate',8],tryTitle:'Practice alone first: a puzzle from the CHEZZIES game',
  boards:[[B.start,'Ready for two players','White sits at the bottom, Black at the top. Each player has a light square in the right-hand corner.']],
  sections:[
   ['How do two people play chess?','You need one board, 32 pieces and a table. Each player gets 16 pieces of one color.',{top:true,ol:[

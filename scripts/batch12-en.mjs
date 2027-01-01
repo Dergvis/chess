@@ -1,7 +1,7 @@
 // Batch 12 (en), appseo 01.01 (#808, #809 merged with #817, #810–813, #818). appux ветка 130, 01.01.2027.
 // Facts: knowledge/seo-analytics/chezzies-app/drafts/facts-20270101.md. Boards: scripts/batch12.test.mjs.
 const practice=(lead='')=>`${lead?lead+' ':''}Press Play free below. The game opens in your browser: free, no download, no ads. You play against the computer, starting with easy opponents. There is no chat with other players. No account needed to play. A parent can create a free account to save progress. Ages 3+; at first, play with an adult.`;
-const common={meta:'By the CHEZZIES team',keep:'Play free',noFooter:true};
+const common={meta:'By the CHEZZIES team',keep:'Play free',playName:'Play free',tryTitle:'Try it now: a puzzle from the CHEZZIES game',noFooter:true};
 export const batch12Boards={
  backRankRook:'7k/6pp/8/8/8/8/6PP/4R1K1 w - - 0 1',
  kingHelps:'6k1/8/6K1/8/8/8/8/R7 w - - 0 1',
@@ -17,7 +17,7 @@ const B=batch12Boards,t=(title,fen,solution,task,hint,answer)=>({try:{title,fen,
 export const batch12En=[
  {slug:'can-you-play-chess-by-yourself',title:'Can You Play Chess by Yourself? 5 Ways to Learn Solo',h1:'Can You Play Chess Alone?',...common,
  metaDesc:'Yes, you can play chess alone: solve puzzles, play the computer, or play both sides of one board. 5 ways, 3 checkmate puzzles to try and a simple week plan.',
- intro:'Yes. Solve puzzles, play the computer, or play both sides on one board.',puzzle:['checkmate',2],tryTitle:'One more: a challenge from the game',
+ intro:'Yes. Solve puzzles, play the computer, or play both sides on one board.',puzzle:['checkmate',2],tryTitle:'Try it now: a puzzle from the CHEZZIES game',
  sections:[
   ['5 ways to play chess by yourself','Pick one for today.',{top:true,table:['',['Way','What it trains'],[
    ['Play the computer','full games, from the first move to the last'],['Solve puzzles','seeing checkmates and tricks'],['Play both sides','looking at the board from the other side'],['Replay an old game','understanding why each move was made'],['Practice one checkmate','finishing a game you are winning']]]}],
@@ -60,7 +60,7 @@ export const batch12En=[
 
  {slug:'learn-chess-on-duolingo',title:'Can You Learn Chess on Duolingo? What to Expect',h1:'Can You Learn Chess on Duolingo?',...common,
  metaDesc:'Yes, Duolingo has a free chess course. How to add it, whether you can learn chess and Spanish together, who it suits and what to practice next.',
- intro:'Yes. Duolingo has a free chess course for beginners, on phones and on the web.',puzzle:['checkmate',5],tryTitle:'Try a checkmate now: a challenge from our game',
+ intro:'Yes. Duolingo has a free chess course for beginners, on phones and on the web.',puzzle:['checkmate',5],tryTitle:'Try a checkmate now: a puzzle from the CHEZZIES game',
  sections:[
   ['What is the Duolingo chess course?','Duolingo added chess in June 2025. A character named Oscar is the coach. It starts with how each piece moves. There are step-by-step lessons, puzzles and short matches with Oscar. Duolingo says the course is free, like its language courses.',{top:true,note:'We checked these facts on duolingo.com in January 2027; the app can change. CHEZZIES is a separate game and is not connected with Duolingo.'}],
   ['How do you start chess on Duolingo?','Duolingo describes it like this.',{ol:['Open the app and tap the flag of your current course.','Tap the rectangle with the plus sign.','Pick Chess from the list of courses.','Choose your level. Not sure? Take the placement test or play a practice match with Oscar.']}],
@@ -78,7 +78,7 @@ export const batch12En=[
  sections:[
   ['What do chess puzzles teach, and what don’t they?','Use both puzzles and games.',{top:true,table:['',['Puzzles help with','Puzzles don’t teach'],[
    ['seeing checkmate in one or two moves','how to start a game'],['spotting forks and pins','how to make a plan'],['checking what the other side can do','using your time well'],['remembering patterns','staying calm in a long game']]]}],
-  ['Try one: what a puzzle looks like','One position, one best move. Tap the piece, then the square.',t('Checkmate',B.queenRow,'b2b8','White to move. Find checkmate in one move.','The black king has no way out past its own pawns.','Queen to b8: checkmate. The queen covers the whole top row, and the pawns block the king.')],
+  ['An easier one: what a puzzle looks like','One position, one best move. Tap the piece, then the square.',t('Checkmate',B.queenRow,'b2b8','White to move. Find checkmate in one move.','The black king has no way out past its own pawns.','Queen to b8: checkmate. The queen covers the whole top row, and the pawns block the king.')],
   ['How many chess puzzles should you do a day?','A few, solved slowly. For a child, we suggest two to five easy puzzles. Stop while it is still fun.'],
   ['How do you solve a puzzle the right way?','Ask the same questions every time.',{ol:['Whose move is it?','Is a king in danger?','Which checks and captures are there?','What will the other side answer?','Only now make your move.']}],
   ['How do you solve puzzles with a child?','Let the child move first. If it is wrong, ask “What can the king do now?” and try again. Don’t show the answer too soon. Say the idea out loud: “The rook covers the whole row.”'],
@@ -95,14 +95,14 @@ export const batch12En=[
   ['Which chess puzzle app is free without a limit?','Lichess. It is run by a non-profit, and its puzzles have no daily limit and no paid plan.'],
   ['Which chess puzzle app works offline?','Lichess says you can solve puzzles online or offline. Try it before a trip: open the app at home, then turn off the internet and check.'],
   ['Which one is made for kids?','ChessKid is made for children. Its store page says kids can chat in games only with their parents, with no other free chat. Chess.com and Lichess are general chess sites, not made only for children.'],
-  ['How do you choose?','Answer three questions.',{ul:['Who is it for: a child or an adult?','Do you need it without the internet?','Are a few puzzles a day enough?']}],
+  ['How do you choose?','Start with what matters most to you.',{ul:['<b>For a child:</b> ChessKid is made for kids.','<b>Without the internet:</b> Lichess says its puzzles work offline.','<b>More than three puzzles a day for free:</b> Lichess.']}],
   ['Can kids solve puzzles without an app?','Yes. CHEZZIES has {count} free puzzles on its site, with hints and answers, and a chess adventure in the browser. You need the internet for it.'],
   ['Where to practice',practice('No app to install.')],
  ],links:['chess-puzzles-for-kids','do-chess-puzzles-make-you-better','checkmate-in-one-puzzles']},
 
  {slug:'chess-tactics-for-kids',title:'Chess Tactics for Kids: 5 First Tricks to Learn',h1:'Chess Tactics for Kids',...common,
  metaDesc:'The first chess tactics for kids: fork, pin, skewer, discovered attack and back-rank mate. Each one in simple words, with a board to try.',
- intro:'The first chess tactics for kids are the fork, pin, skewer, discovered attack and back-rank mate.',puzzle:['fork',2],tryTitle:'One more trick: a challenge from the game',
+ intro:'The first chess tactics for kids are the fork, pin, skewer, discovered attack and back-rank mate.',puzzle:['fork',2],tryTitle:'Try it now: a fork from the CHEZZIES game',
  sections:[
   ['What are chess tactics?','A tactic is a short trick that helps you win a piece or the game, usually in one to three moves. Learn them in this order.',{top:true,table:['',['Trick','In one sentence'],[
    ['Fork','one piece attacks two'],['Pin','a piece can’t move, because the king is behind it'],['Skewer','the big piece must move, and you take the one behind it'],['Discovered attack','one piece moves away, and the piece behind it attacks'],['Back-rank mate','the king is stuck behind its own pawns']]]}],
@@ -110,7 +110,7 @@ export const batch12En=[
   ['2. Pin: stop a piece','Aim your bishop or rook at a piece that has its king behind it.',t('Pin',B.pin,'f1b5','Pin the black knight to its king.','Put the bishop on the same diagonal as the knight and the king.','Bishop to b5: the knight on c6 is pinned. If it moved, its king would be in check, so it may not move.')],
   ['3. Skewer: the big one runs, the next one falls','It is a pin the other way round.',t('Skewer',B.skewer,'a1e1','Attack the king so you can take the queen behind it.','The king and the queen stand in the same column (the e-file).','Rook to e1: check. The king must step aside, then the rook takes the queen on e8.')],
   ['4. Discovered attack: a surprise from behind','Move one piece, and the one behind it attacks.',t('Discovered attack',B.discovered,'e4c5','Move the knight so the rook gives check and the knight attacks the queen.','The queen is on a6. From which square can the knight attack her?','Knight to c5: the rook on e1 gives check, and the knight attacks the queen. Black must answer the check, and White wins the queen.')],
-  ['5. Back-rank mate: the king is stuck','Three pawns in front of a king can be a wall.',t('Back-rank mate',B.backRank,'d1d8','White to move. Find checkmate in one move.','Look at the top row.','Rook to d8: checkmate. The rook covers the whole top row, and the black pawns block the king.')],
+  ['5. Back-rank mate: the king is stuck','The back rank is the row where the king starts. Three pawns in front of him can be a wall.',t('Back-rank mate',B.backRank,'d1d8','White to move. Find checkmate in one move.','Look at the top row.','Rook to d8: checkmate. The rook covers the whole top row, and the black pawns block the king.')],
   ['How should kids practice tactics?','One trick a week is enough. Solve two or three boards with the same trick, then look for it in a real game.'],
   ['What is the difference between tactics and strategy?','A tactic is a quick trick. A strategy is a longer plan, such as where to put your pieces.'],
   ['Where to practice',practice('Now find these tricks in a game.')],
