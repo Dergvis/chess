@@ -40,14 +40,14 @@ export const batch5En=[
  ],
  boardsNote:'Each game below has its starting position. White plays from the bottom, Black from the top. Checkmate (#) means the king is attacked and cannot escape: the game is over.',
  boards:miniGames.map(([n,fen,rule,teach,cap],i)=>[fen,`${i+1}. ${n}`,`<b>Rule:</b> ${rule}<br><b>What it teaches:</b> ${teach}<br>${cap}`]),
- tryFirst:true,  // 815: right under the table
+ tryFirst:true,goLabel:'Keep playing',  // 815: right under the table; the button opens the game, not the guides
  tryTitle:'Your turn: tap a piece on this board to find the checkmate',
  keep:'Next: free guides on this site',keepNote:'Three free CHEZZIES pages for parents, on this same site:',links:['how-to-teach-a-child-chess','what-age-to-start-chess','how-to-set-up-a-chessboard']},
  {slug:'chess-rules-cheat-sheet-for-kids',title:'Free Printable Chess Rules for Kids: One-Page Cheat Sheet',h1:'Free Printable Chess Rules for Kids',
  meta:by,metaDesc:'Free printable chess rules for kids on one page: setup, how each piece moves, castling, en passant, promotion, check and mate. Print it now.',
  intro:'Free printable chess rules for kids: one page. Print it, hang it, play.',
  noFooter:true,  // footer and old pages frozen to 26.12
- heroExtra:'<button type="button" class="cta ws-print ws-print-outline">Print sheet</button><a class="cta ws-print-outline" href="/downloads/chess-rules-cheat-sheet-for-kids.pdf" download>Download PDF</a><p class="cta-trust">Free PDF, 1 page</p>',  // 814
+ heroExtra:'<button type="button" class="cta ws-print ws-print-outline">Print sheet</button><a class="cta ws-print-outline" href="/downloads/chess-rules-cheat-sheet-for-kids.pdf" download>Download PDF</a><p class="cta-trust">Free PDF, 1 page</p>',trust:'Our chess game: ages 3+ · Free · No sign-up to play · No ads',  // 814
  sections:[
   ['Where to practice',practice('Try the moves in Chezzies.')+' Prefer words to a sheet? <a href="/chess-rules-for-kids/">Chess Rules for Kids</a> explains 10 simple rules in words; this page puts them on one sheet to print.'],
   ['Is the cheat sheet free to print?','Yes. It’s free, with no account. Press “Download PDF” or “Print sheet.” The sheet and the game are for kids from age 3; the youngest learn with an adult.'],
