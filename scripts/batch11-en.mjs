@@ -1,7 +1,7 @@
 // Batch 11 (en), appseo 24.12, director 203 01.01: #735 tournaments, #736 board size, #737 draws, #738 tips, #739 interactive books, #740 two players.
 // appux ветка 130, 01.01.2027. Facts: knowledge/seo-analytics/chezzies-app/drafts/facts-20270101.md. Boards: scripts/batch11.test.mjs.
 const by='By the CHEZZIES team';
-export const practice11=(lead='')=>`${lead?lead+' ':''}Press Play free below. The game opens in your browser: free, no download, no ads. You play against the computer, starting with easy opponents. There is no chat with other players. No account needed to play; sign up only to save progress. Ages 3+; at first, play with an adult.`;
+export const practice11=(lead='')=>`${lead?lead+' ':''}Press Play free below. The game opens in your browser: free, no download, no ads. You play against the computer, starting with easy opponents. There is no chat with other players. No account needed to play. A parent can create a free account to save progress. Ages 3+; at first, play with an adult.`;
 export const batch11Boards={
  start:'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
  empty:'8/8/8/8/8/8/8/8 w - - 0 1',
@@ -118,7 +118,7 @@ export const batch11En=[
    ['Interactive book','how each piece moves','a parent next to the child'],
    ['Real board','setting up, taking turns','a chess set and a partner'],
    ['Free browser game','moves, puzzles, a full game against the computer','a phone, tablet or computer']]]}],
-  ['Are light-up chess books good for babies?','A baby can look at the lights and pictures, but not learn chess. Learning the moves comes later, as a game with an adult.'],
+  ['Are light-up chess books good for babies?','The examples above are not listed for babies. Check the age and safety warnings on the product, and keep batteries and small parts away from little ones. Learning the moves comes later, as a game with an adult.'],
   ['Where to practice',practice11('Try the moves for free, together.')],
  ],links:['chess-books-for-kids','chess-for-4-year-olds','teach-chess-to-toddlers']},
 
