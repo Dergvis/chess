@@ -18,7 +18,7 @@ export const ruleSheet={head:'CHEZZIES · Cheat sheet',h:'Chess Rules on One Pag
  ['5. Promotion','4k3/P7/8/8/8/8/8/4K3 w - - 0 1',['A pawn that reaches the far edge becomes a queen, rook, bishop, or knight.','Remember: most players choose a queen.'],'White pawn on a7 moves to a8.'],
  ['6. Check, checkmate, stalemate','7k/8/6K1/8/8/8/8/R7 w - - 0 1',['<b>Check:</b> the king is attacked. Move it, block, or capture the attacker.','<b>Checkmate:</b> the king is attacked and cannot escape. The game ends.','<b>Stalemate:</b> it’s your move, you are not in check, and you have no legal move. It’s a draw.'],'Board 1: White to move. Rook to a8 is checkmate.','7k/5Q2/6K1/8/8/8/8/8 b - - 0 1','Board 2: Black to move, but has no legal move and is not in check. That’s stalemate.'],
 ]};
-const by='By the CHEZZIES team · Updated December 2026',
+const by='By the CHEZZIES team',
  practice=(lead)=>`${lead} Press the Start adventure button, at the top of this page or just below: the game opens right in your browser, no download. You play against the computer. It’s free, with no ads, and no account is needed to play. Sign up only to save progress. There is no chat with other players. Kids can start from age 3, and the youngest play with an adult.`;
 export const batch5En=[
  {slug:'chess-mini-games-for-beginners',title:'Chess Mini-Games for Beginners: 7 Simple Games',h1:'Chess Mini-Games for Beginners: 7 Simple Games',
@@ -40,16 +40,17 @@ export const batch5En=[
  ],
  boardsNote:'Each game below has its starting position. White plays from the bottom, Black from the top. Checkmate (#) means the king is attacked and cannot escape: the game is over.',
  boards:miniGames.map(([n,fen,rule,teach,cap],i)=>[fen,`${i+1}. ${n}`,`<b>Rule:</b> ${rule}<br><b>What it teaches:</b> ${teach}<br>${cap}`]),
+ tryFirst:true,  // 815: right under the table
  tryTitle:'Your turn: tap a piece on this board to find the checkmate',
  keep:'Next: free guides on this site',keepNote:'Three free CHEZZIES pages for parents, on this same site:',links:['how-to-teach-a-child-chess','what-age-to-start-chess','how-to-set-up-a-chessboard']},
  {slug:'chess-rules-cheat-sheet-for-kids',title:'Free Printable Chess Rules for Kids: One-Page Cheat Sheet',h1:'Free Printable Chess Rules for Kids',
  meta:by,metaDesc:'Free printable chess rules for kids on one page: setup, how each piece moves, castling, en passant, promotion, check and mate. Print it now.',
  intro:'Free printable chess rules for kids: one page. Print it, hang it, play.',
  noFooter:true,  // footer and old pages frozen to 26.12
- heroExtra:'<button type="button" class="cta ws-print ws-print-outline">Print sheet</button>',
+ heroExtra:'<button type="button" class="cta ws-print ws-print-outline">Print sheet</button><a class="cta ws-print-outline" href="/downloads/chess-rules-cheat-sheet-for-kids.pdf" download>Download PDF</a><p class="cta-trust">Free PDF, 1 page</p>',  // 814
  sections:[
   ['Where to practice',practice('Try the moves in Chezzies.')+' Prefer words to a sheet? <a href="/chess-rules-for-kids/">Chess Rules for Kids</a> explains 10 simple rules in words; this page puts them on one sheet to print.'],
-  ['Is the cheat sheet free to print?','Yes. It’s free, with no account and no download. Press “Print sheet.” The sheet and the game are for kids from age 3; the youngest learn with an adult.'],
+  ['Is the cheat sheet free to print?','Yes. It’s free, with no account. Press “Download PDF” or “Print sheet.” The sheet and the game are for kids from age 3; the youngest learn with an adult.'],
   ['Will it fit on one page?','Yes. It prints on one page, in black and white.'],
   ['How is this different from Chess Rules for Kids?','That page explains 10 simple rules in words, with examples. This page is a one-page cheat sheet: print it and hang it on the wall next to the board.'],
   ['Where can kids try the moves?','In Chezzies, for kids from age 3 (the youngest play with an adult). Press Start adventure to play against the computer, right in your browser. There is no chat with other players.'],
