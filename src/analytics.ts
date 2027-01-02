@@ -1,5 +1,6 @@
 import {inject} from '@vercel/analytics';
 import {trackGoogle} from './googleAnalytics';
+import {createGameCounters} from './gameCounters';
 import {sanitizeParams,clickLabel,blockedEvent,type Params,type TrailEvent} from './analyticsCore';
 export type SiteEvent = 'homepage_view'|'landing_view'|'play_click'|'game_start'|'puzzle_start'|'puzzle_complete'|'return_visit'|'signup_start'|'signup_complete'|'puzzle_keep_playing';
 const paths=['/','/play/','/chess-games-for-kids/','/online-chess-for-kids/','/learn-chess-for-kids/','/how-to-play-chess-for-kids/','/chess-puzzles-for-kids/','/parents/','/how-do-chess-pieces-move/','/how-to-teach-a-child-chess/'];
@@ -62,9 +63,11 @@ function post(m:Mode,kind:Kind,name:string,attribution?:{source:string,landing_p
 }
 const seenScreens=new Set<string>();
 let currentScreen=(()=>{if(typeof location==='undefined')return 'site';const m=location.pathname.replace(/^\/es(?=\/|$)/,'').match(/^\/([a-z-]{2,40})\/?$/);return m?m[1]:location.pathname.replace(/^\/es/,'')==='/'||location.pathname==='/es'?'home':'site';})();
+// The shell reports 'home' right after the world screen inside it ('choose', 'map'…), so the counters keep the inner one.
+let place='';
 const googleBase=()=>({source:source(),landing_page:safePath(location.pathname)});
 /** Each game section is reported once per visit: which sections a visitor opened, in order. */
-export function trackScreen(screen:string){if(!/^[a-z_]{2,30}$/.test(screen))return;currentScreen=screen;if(seenScreens.has(screen))return;seenScreens.add(screen);send('screen',screen);trackGoogle('game_section_view',{...googleBase(),section:screen});}
+export function trackScreen(screen:string){if(!/^[a-z_]{2,30}$/.test(screen))return;currentScreen=screen;if(screen!=='home')place=screen;if(seenScreens.has(screen))return;seenScreens.add(screen);send('screen',screen);trackGoogle('game_section_view',{...googleBase(),section:screen});}
 // Game abandonment: a started game that has neither finished nor reported a result.
 let game:{id:string,level?:number,opponent?:string,moves:number,reported:boolean}|null=null;
 /** Called by the arena on every move so abandonment can say at which move the player left. */
@@ -89,8 +92,18 @@ export function trackGameEvent(name:string,metadata?:unknown){
 export type Step='open'|'intro_passed'|'board_seen'|'first_move'|'first_solved'|'game_started'|'bridge'|'bridge_seen'|'bridge_tap'|'bot_offer'|'more_puzzle';
 const stepsSent=new Set<Step>();
 export function trackStep(step:Step,label?:string){if(stepsSent.has(step))return;stepsSent.add(step);send('event','step:'+step,undefined,label?{label}:undefined);}
+/** Game counters (src/gameCounters.ts): numbers only, same envelope and privacy mode as the steps, never to Google. */
+let counters:ReturnType<typeof createGameCounters>|null=null;
+export function installGameCounters(){
+ if(counters||typeof document==='undefined')return;
+ const c=counters=createGameCounters((name,params,leaving)=>send('event','count:'+name,undefined,{params:sanitizeParams(params)},leaving),undefined,()=>place||currentScreen);
+ document.addEventListener('pointerup',e=>{if((e as PointerEvent).isPrimary)c.tap();},{capture:true,passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')c.hide();else c.show();});
+ window.addEventListener('pagehide',()=>c.hide());
+}
+export const countWorldEvent=(name:string,metadata?:Record<string,unknown>)=>counters?.world(name,metadata);
 /** Board trail (moves, rejected taps, drag attempts): first-party only, not sent to Google. Limits live in createBoardTrail. */
-export function trackBoardEvent(name:TrailEvent,params:Params){if(name==='move_made')trackStep('first_move');send('event','game:'+name,undefined,{params});}
+export function trackBoardEvent(name:TrailEvent,params:Params){counters?.trail(name,params);if(name==='move_made')trackStep('first_move');send('event','game:'+name,undefined,{params});}
 /** The anonymous device id, so a Help question can be linked to what this player did (empty if storage is off). */
 export function anonymousPlayerId(){return typeof window==='undefined'||mode!=='std'?'':playerId();}
 // Button and link clicks everywhere: one delegated listener, stable labels, throttled.

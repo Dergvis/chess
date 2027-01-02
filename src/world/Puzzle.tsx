@@ -1,3 +1,4 @@
+import { emit } from "./events";
 import Badge from "./Badge";
 import { playWorldSound } from "./worldSound";
 import { forSkill } from "./catalog";
@@ -115,6 +116,7 @@ export default function Puzzle({
     } else {
       const count = attempts + 1;
       setAttempts(count);
+      emit("puzzle_failed", { id: "id" in puzzle ? puzzle.id : "review", reason: "move" });
       if (count >= 2) setHint(true);
       setMessage(
         kind === "defend"

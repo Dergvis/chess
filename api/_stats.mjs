@@ -193,7 +193,14 @@ export async function adminData(sql,req,res,path){
     const steps=await sql`WITH v AS (SELECT visit_id,(array_agg(source ORDER BY created_at))[1] AS source FROM international_site_events WHERE created_at>now()-make_interval(days=>${days}) GROUP BY visit_id)
       SELECT e.lang,v.source,e.name,count(DISTINCT CASE WHEN e.player_id<>'' THEN e.player_id ELSE e.visit_id END)::int AS players FROM international_site_events e JOIN v USING(visit_id) WHERE e.name LIKE 'step:%' AND e.created_at>now()-make_interval(days=>${days}) GROUP BY 1,2,3 ORDER BY 1,2,3`;
     const back=await sql`SELECT lang,count(*)::int AS players FROM (SELECT lang,player_id FROM international_site_events WHERE name='step:open' AND player_id<>'' AND created_at>now()-make_interval(days=>${days}) GROUP BY 1,2 HAVING count(DISTINCT created_at::date)>=2) x GROUP BY 1`;
-    out(res,200,{days,steps,back});return true;
+    // Game counters (02.01.2027): numbers per player, no ids in the answer. human = at least one tap on a button, a 30 s ping or a move.
+    const counters=await sql`SELECT lang,human,name,params FROM (
+      SELECT DISTINCT ON (e.pid,e.name,e.params->>'task') e.lang,h.human,h.board,e.name,e.params FROM (SELECT *,CASE WHEN player_id<>'' THEN player_id ELSE visit_id END AS pid FROM international_site_events WHERE name LIKE 'count:%' AND created_at>now()-make_interval(days=>${days})) e
+      JOIN (SELECT CASE WHEN player_id<>'' THEN player_id ELSE visit_id END AS pid,bool_or(kind IN ('click','ping') OR name='step:first_move') AS human,bool_or(name='count:board') AS board FROM international_site_events WHERE created_at>now()-make_interval(days=>${days}) GROUP BY 1) h USING(pid)
+      ORDER BY e.pid,e.name,e.params->>'task',(e.params->>'result'='solved') DESC NULLS LAST,e.created_at,e.id) x WHERE NOT (name='count:left_before_board' AND board) ORDER BY name,lang LIMIT 5000`;
+    const stepsHuman=await sql`SELECT e.lang,e.name,count(DISTINCT e.pid)::int AS players FROM (SELECT lang,name,CASE WHEN player_id<>'' THEN player_id ELSE visit_id END AS pid FROM international_site_events WHERE name LIKE 'step:%' AND created_at>now()-make_interval(days=>${days})) e
+      JOIN (SELECT CASE WHEN player_id<>'' THEN player_id ELSE visit_id END AS pid FROM international_site_events WHERE created_at>now()-make_interval(days=>${days}) GROUP BY 1 HAVING bool_or(kind IN ('click','ping') OR name='step:first_move')) h USING(pid) GROUP BY 1,2 ORDER BY 1,2`;
+    out(res,200,{days,steps,back,counters,stepsHuman});return true;
   }
   if(path==='/api/admin/seo'){
     const rows=await sql`SELECT DISTINCT ON (kind) kind,taken_at,data FROM international_seo_snapshots ORDER BY kind,taken_at DESC`;
