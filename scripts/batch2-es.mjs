@@ -43,8 +43,8 @@ export const batch2Es=[
  ['Ajedrez para niños de 3 y 4 años: ¿por dónde empezar?','A los 3 años basta con los ejercicios 1 y 2: nombres de piezas y tablero, unos 5 minutos. A los 4 años suma el peón, la torre y el rey. El alfil, la reina y el caballo pueden esperar hasta que los anteriores le salgan solos.',{note:'Más ideas: <a href="/es/ajedrez-para-preescolar/">ajedrez para preescolar (3 años)</a>.'}],
  ['¿Dónde puede jugar un niño de 4 años?',W+' Sin chat con otros jugadores. Puedes jugar gratis y sin cuenta; la cuenta solo sirve para guardar el progreso.']
  ],links:['ajedrez-para-preescolar','ajedrez-para-ninos-de-5-anos','actividades-de-ajedrez-para-ninos']},
-{slug:'reglas-basicas-del-ajedrez',en:null,title:'Reglas básicas del ajedrez: las 10 que necesitas | CHEZZIES',h1:'Reglas básicas del ajedrez',
- intro:'Las reglas básicas del ajedrez caben en 10 frases: tablero, turnos, movimientos, jaque y jaque mate.',puzzle:['checkmate',1],keep:'Seguir jugando en CHEZZIES',
+{slug:'reglas-basicas-del-ajedrez',en:null,title:'Reglas del ajedrez para principiantes: las 10 básicas | CHEZZIES',h1:'Reglas básicas del ajedrez para principiantes',
+ intro:'Las reglas del ajedrez para principiantes caben en 10 frases: tablero, turnos, movimientos, jaque y jaque mate.',puzzle:['checkmate',1],keep:'Seguir jugando en CHEZZIES',
  sections:[
  ['¿Cuáles son las 10 reglas básicas del ajedrez?','Con estas reglas ya puedes jugar una partida completa.',{table:['Las 10 reglas básicas del ajedrez',['#','Regla'],[['1','El tablero tiene 8 × 8 casillas; la casilla clara queda abajo a la derecha.'],['2','Cada jugador tiene 16 piezas: rey, reina (dama), 2 torres, 2 alfiles, 2 caballos y 8 peones.'],['3','Empiezan las blancas y se juega por turnos, una jugada cada uno.'],['4','La torre va en línea recta, el alfil en diagonal y la reina (dama) de las dos formas.'],['5','El caballo se mueve en forma de L y es la única pieza que salta.'],['6','El rey se mueve una casilla en cualquier dirección.'],['7','El peón avanza una casilla (dos en su primera jugada) y captura en diagonal.'],['8','Para capturar, ocupas la casilla de la pieza rival.'],['9','Jaque: el rey está atacado y hay que salvarlo en la jugada siguiente.'],['10','Jaque mate: el rey está en jaque y no puede escapar. Gana quien da jaque mate.']]]}],
  ['¿Y si solo quiero 5 reglas básicas?','Estas cinco bastan para empezar.',{ol:['Empiezan las blancas.','Se juega por turnos.','Cada pieza tiene su forma de moverse.','No puedes dejar a tu rey en jaque.','Gana quien da jaque mate.']}],
@@ -55,12 +55,12 @@ export const batch2Es=[
  ['¿Dónde practicar las reglas?',W+' Aquí puedes practicar las reglas jugando: si un movimiento no se puede, el juego te explica por qué.']
  ],links:['reglas-del-ajedrez-para-ninos','como-se-mueven-las-piezas-de-ajedrez','enroque-en-ajedrez']},
 
-{slug:'jugar-ajedrez-gratis-sin-registrarse',en:null,title:'Jugar ajedrez gratis sin registrarse, en español | CHEZZIES',h1:'Jugar ajedrez gratis sin registrarse',
+{slug:'jugar-ajedrez-gratis-sin-registrarse',en:null,title:'Ajedrez contra la computadora, gratis y sin registro | CHEZZIES',h1:'Jugar ajedrez gratis sin registrarse',
  intro:'Sí: en CHEZZIES juegas ajedrez gratis, en español y sin registrarte; la cuenta solo guarda el progreso.',puzzle:['checkmate',2],keep:'Seguir jugando en CHEZZIES',
  sections:[
+ ['Ajedrez contra la computadora para niños','Sí: en CHEZZIES los niños juegan ajedrez contra la computadora (el ordenador), gratis y sin registro. Cada rival es un personaje del juego y siempre está listo para jugar. Los primeros son fáciles.'],
  ['¿Se puede jugar ajedrez online sin registrarse?','Sí. Abres el juego en el navegador y empiezas a jugar. Si creas una cuenta, el juego guarda tu progreso; si no, juegas igual.'],
  ['¿Qué hay en el juego?','Una aventura de ajedrez con historia y personajes, y {count} problemas con pista y respuesta. Cuando una jugada no vale, el juego te explica por qué.'],
- ['¿Se puede jugar contra la computadora?','Sí. En el juego te enfrentas a personajes que mueve la computadora (el ordenador): siempre están listos para jugar.'],
  ['¿Es para niños?','Sí, está hecho para niños desde 3 años. Sin chat con otros jugadores.'],
  ['¿Qué necesito para jugar?',W]
  ],links:['ajedrez-online-para-ninos','juegos-de-ajedrez-para-ninos','problemas-de-ajedrez-para-ninos']},

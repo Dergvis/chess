@@ -1,7 +1,8 @@
+import {coloringSheets} from './coloring.mjs';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import * as EN from './content.mjs';
 import * as ES from './content-es.mjs';
-import {homepage as homeEn} from './homepage.mjs';
+import {homeFaq,homepage as homeEn} from './homepage.mjs';
 import {homepage as homeEs} from './homepage-es.mjs';
 import freeze from './freeze.json' with {type:'json'};
 import {puzzleSets,puzzleSetsEs,puzzleCount} from './puzzles.mjs';
@@ -135,7 +136,7 @@ function richContent(L,key){
  if(pg?.puzzle||pg?.miniPuzzle){const [set,i]=pg.puzzle||pg.miniPuzzle,t=L.puzzles.find(x=>x.anchor===set),p=t.puzzles[i];
   const go=`<a class="cta keep-playing" href="${L.game}?p=${encodeURIComponent(p.id)}">${pg.goLabel||pg.keep||(es?'Seguir jugando en el juego':'Keep playing')}<span aria-hidden="true">↗</span></a>`;
   const play=`<section class="illustrated-guide" id="try-it"><h2>${pg.tryTitle||(es?'Pruébalo ahora: un reto del juego':'Try it now: a challenge from the game')}</h2>${puzzleCard(L,p,i+1).replace(set==='checkmate'?'¡Jaque! El rey':'\u0000','¡Jaque mate! El rey').replace(/<\/section>$/,go+'</section>')}</section>`;
-  return (pg.tryFirst?play:'')+(pg.boardsNote&&!pg.noTopNote?`<p class="example-note">${pg.boardsNote}</p>`:'')+(pg.boards||[]).map(([fen,label,note])=>`<section class="illustrated-guide"><h2>${label}</h2>${posBoard(fen,label)}${note?`<p class="example-note">${note}</p>`:''}</section>`).join('')
+  return (pg.coloring?coloringSheets():'')+(pg.tryFirst?play:'')+(pg.boardsNote&&!pg.noTopNote?`<p class="example-note">${pg.boardsNote}</p>`:'')+(pg.boards||[]).map(([fen,label,note])=>`<section class="illustrated-guide"><h2>${label}</h2>${posBoard(fen,label)}${note?`<p class="example-note">${note}</p>`:''}</section>`).join('')
   +(pg.moves?movesSheet(pg):'')  // #573: printable sheet of piece diagrams (dots = moves, rings = pawn captures)
    +(pg.tryFirst?'':play);}
  return '';
@@ -173,10 +174,10 @@ function linkPages(C){const key=p=>p.en||p.slug,by=new Map(C.pages.map(p=>[key(p
 function renderLocale(L){
 
  linkPages(L.content);const dir=L.root.replace(/^\/|\/$/g,''),at=s=>[dir,s].filter(Boolean).join('/'),c=cta(L),C=L.content;
- writePage(dir,html(L,{title:L.t.homeTitle,h1:L.t.homeH1,body:L.homepage(c,factsBlock(L),puzzleCount)}));
+ writePage(dir,html(L,{title:L.t.homeTitle,h1:L.t.homeH1,faq:L.lang==='en'?homeFaq:[],body:L.homepage(c,factsBlock(L),puzzleCount)}));
  for(const page of C.pages){const p={...page,sections:page.sections.map(([q,a,x])=>[q,a.replaceAll('{count}',String(puzzleCount)),x&&JSON.parse(JSON.stringify(x).replaceAll('{count}',String(puzzleCount)))]),intro:page.intro.replaceAll('{count}',String(puzzleCount)),meta:page.meta&&page.meta.replaceAll('{count}',String(puzzleCount)),title:page.title.replaceAll('{count}',String(puzzleCount))};const key=p.en||p.slug;
   const crumb=L.lang==='es'?p.h1:p.slug.replaceAll('-',' ');
-  const sec=([q,a,x],i)=>`<section id="section-${i}"><h2>${q}</h2><p>${a}</p>${x?.ol?`<ol>${x.ol.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}${x?.ul?`<ul>${x.ul.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}${x?.table?table(...x.table):''}${x?.note?`<p class="example-note">${x.note}</p>`:''}${x?.try?puzzleCard(L,{id:'try-'+p.slug+(p.sections.findIndex(z=>z[2]?.try)===i?'':'-'+i),fen:x.try.fen,solution:x.try.solution,turn:'w',level:1,source:x.try.solution.slice(0,2),themeTitle:x.try.title||'Pruébalo',task:x.try.task,hint:x.try.hint,answer:x.try.answer},1):''}</section>`;
+  const sec=([q,a,x],i)=>`<section id="section-${i}"><h2>${q}</h2><p>${a}</p>${x?.ol?`<ol>${x.ol.map(t=>`<li>${t}</li>`).join('')}</ol>`:''}${x?.ul?`<ul>${x.ul.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}${x?.table?(x.compact?`<div class="compact-table">${table(...x.table)}</div>`:table(...x.table)):''}${x?.boards?`<div class="step-boards">${x.boards.map(([f,l,n])=>`<figure><figcaption>${l}</figcaption>${posBoard(f,l)}<p>${n}</p></figure>`).join('')}</div>`:''}${x?.note?`<p class="example-note">${x.note}</p>`:''}${x?.try?puzzleCard(L,{id:'try-'+p.slug+(p.sections.findIndex(z=>z[2]?.try)===i?'':'-'+i),fen:x.try.fen,solution:x.try.solution,turn:'w',level:1,source:x.try.solution.slice(0,2),themeTitle:x.try.title||'Pruébalo',task:x.try.task,hint:x.try.hint,answer:x.try.answer},1):''}</section>`;
   const body=`<article class="topic-page"><section class="article-hero"><picture><source media="(max-width:600px)" srcset="/marketing/world-mobile.webp"><img class="article-hero-image" src="/marketing/world-wide.webp" alt="${L.t.heroAlt}" width="1536" height="1024" fetchpriority="high"></picture><div class="article-hero-shade"></div><div class="article-hero-content"><nav class="breadcrumbs" aria-label="${L.t.breadcrumb}"><a href="${L.root}">CHEZZIES</a><span>/</span><span>${crumb}</span></nav><p class="eyebrow">${p.eyebrow||L.t.eyebrow}</p><h1>${p.h1}</h1>${p.meta?`<p class="hero-meta">${p.meta}</p>`:''}<p class="lead">${p.intro}</p>${trustOn('/'+at(p.slug)+'/')?`<div class="hero-go">${c()}${p.heroExtra||''}<p class="cta-trust">${p.trust||L.t.trust}</p></div>`:c()}${p.heroNote?`<p class="hero-meta">${p.heroNote}</p>`:''}${p.forWho?`<p class="hero-meta">${p.forWho}</p>`:''}</div></section><div class="article">${(t=>t?`<div class="article-body article-top">${t}</div>`:'')(p.sections.map(sec).filter((h,i)=>p.sections[i][2]?.top).join(''))}${richContent(L,key)}<div class="article-body">${p.sections.map(sec).filter((h,i)=>!p.sections[i][2]?.top).join('')}</div><aside class="related">${p.playName?c(p.playName):''}<h2>${p.playName?'Read next':p.keep||L.t.keep}</h2>${p.keepNote?`<p>${p.keepNote}</p>`:''}${p.links.map(s=>`<a href="${pathOf(L,s)}">${C.pages.find(x=>x.slug===s).h1}${p.playName?'':' ↗'}</a>`).join('')}${p.playName?'':c()}</aside></div></article>`;  // playName (01.01, blind reader): one name for every play button, button before the links
   const out=html(L,{...p,body,faq:p.sections.filter(([q])=>/[?]$/.test(q))});
   writePage(at(p.slug),p.playName?out.replaceAll(L.t.start,p.playName):out);}

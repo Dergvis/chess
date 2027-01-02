@@ -2,6 +2,13 @@
 // Cada página: su propio reto del juego (puzzle:[tema, índice]) + botón «Seguir jugando en el juego».
 // Reglas: español neutro, tú, reina (dama); sin «seguro/segura»; sin «la cuenta es opcional»; solo hechos del juego.
 import {ES_WHERE_PLAY as W} from './guides-es.mjs';
+// #862: положение после каждого хода, проверено chess.js в batch13.test.mjs
+export const pastorBoards=[
+ ['rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2','1. e4 e5','Los dos peones del centro salen.'],
+ ['r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR w KQkq - 2 3','2. Ac4 Cc6','El alfil blanco mira a f7.'],
+ ['r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4','3. Dh5 Cf6','La reina también mira a f7. Las negras no lo ven.'],
+ ['r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4','4. Dxf7#','Jaque mate.'],
+];
 export const batch1Es=[
 {slug:'jaque-mate-en-una-jugada',en:null,title:'Jaque mate en una jugada: ejercicios para niños | CHEZZIES',h1:'Jaque mate en una jugada',
  intro:'Un jaque mate en una jugada es una posición donde un solo movimiento deja al rey atacado y sin salida.',puzzle:['checkmate',4],
@@ -48,8 +55,8 @@ export const batch1Es=[
  boards:[['r1bqkb1r/pppp1Qpp/2n2n2/4p3/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 0 4','El mate del pastor, posición final','La reina (dama) blanca en f7, protegida por el alfil de c4. El rey negro no puede capturarla ni escapar.']],
  sections:[
  ['¿Qué es el mate del pastor?','Es un jaque mate muy rápido que sorprende a muchos principiantes. Las blancas atacan la casilla f7, que al principio solo defiende el rey negro.'],
- ['¿Cuáles son las jugadas del mate del pastor?','Una forma muy común es esta: 1. e4 e5 2. Ac4 Cc6 3. Dh5 Cf6 4. Dxf7#. La reina (dama) captura el peón de f7 y el alfil la protege.'],
- ['¿Cómo evitar el mate del pastor?','Mira siempre qué atacan las piezas contrarias. Si la reina y el alfil apuntan a f7, defiende esa casilla: por ejemplo, con 3... g6 contra la reina en h5, o con 3... De7. No hace falta asustarse: la reina sale muy pronto y puede ser atacada.'],
+ ['¿Cuáles son las jugadas del mate del pastor?','Una forma muy común es esta: 1. e4 e5 2. Ac4 Cc6 3. Dh5 Cf6 4. Dxf7#. La reina (dama) captura el peón de f7 y el alfil la protege.',{table:['',['Jugada','Blancas','Negras','Qué amenaza'],[['Jugada 1','e4','e5','Nada todavía: las blancas abren paso al alfil y a la reina.'],['Jugada 2','Ac4','Cc6','El alfil apunta a f7.'],['Jugada 3','Dh5','Cf6, el error','Mate en f7: la reina y el alfil atacan la misma casilla.'],['Jugada 4','Dxf7#','—','Es jaque mate. Solo el rey toca a la reina, y no puede capturarla porque el alfil la protege.']]],boards:pastorBoards}],
+ ['¿Cómo evitar el mate del pastor?','Mira siempre qué atacan las piezas contrarias. Si la reina y el alfil apuntan a f7, defiende esa casilla. Estas tres defensas funcionan:',{ol:['<b>3... g6.</b> El peón cierra el camino y ataca a la reina. Si ella va a f3 y vuelve a apuntar a f7, juega 4... Cf6: el caballo tapa la columna.','<b>3... De7.</b> Tu reina protege f7.','<b>2... Cf6, una jugada antes.</b> El caballo vigila h5: si la reina va allí, la capturas.'],note:'No hace falta asustarse: la reina blanca sale muy pronto y puedes atacarla.'}],
  ['Jaque mate pastor con negras','Las negras pueden usar la misma idea contra el peón de f2, con la reina (dama) y el alfil de c5. Funciona solo si las blancas no defienden f2; si lo defienden, la reina negra sale pronto y pierde tiempo.'],
  ['¿Por qué se llama mate del pastor?','Es un nombre tradicional: un mate tan sencillo y rápido que lo conoce casi cualquier principiante. En otros idiomas tiene otros nombres, por ejemplo «mate del escolar».'],
  ['¿Es buena idea intentar el mate del pastor?','Contra un rival que lo conoce, no: la reina sale demasiado pronto y pierde tiempo. Es mejor sacar primero los caballos y los alfiles. Pero conocerlo ayuda a no caer en él.'],
@@ -107,8 +114,10 @@ export const batch1Es=[
  ['¿Dónde practicar lo que dice el libro?',W+' Hay {count} problemas de ajedrez para niños con pista y respuesta.',{note:'Por temas: <a href="/es/problemas-de-ajedrez-para-ninos/">problemas de ajedrez para niños</a>.'}]
  ],links:['cuento-de-ajedrez-para-ninos','problemas-de-ajedrez-para-ninos','aprender-ajedrez-para-ninos']},
 
-{slug:'ajedrez-para-colorear',en:null,title:'Ajedrez para colorear: ideas para niños | CHEZZIES',h1:'Ajedrez para colorear',
- intro:'Colorear piezas y tableros ayuda a los niños pequeños a recordar nombres, formas y colores del ajedrez.',puzzle:['checkmate',0],
+{slug:'ajedrez-para-colorear',en:null,title:'Ajedrez para colorear: dibujos para imprimir gratis | CHEZZIES',h1:'Ajedrez para colorear',
+ intro:'Seis dibujos para imprimir y colorear: rey, reina (dama), torre, alfil, caballo y peón.',puzzle:['checkmate',0],coloring:true,
+ heroExtra:'<a class="cta ws-print-outline" href="/downloads/ajedrez-para-colorear.pdf" download>Descargar PDF</a><button type="button" class="cta ws-print ws-print-outline">Imprimir láminas</button><p class="cta-trust">PDF gratis, 6 láminas</p>',trust:'Nuestro juego de ajedrez: desde 3 años · Gratis · Sin registro · Sin anuncios',  // 865
+
  sections:[
  ['¿Para qué sirve colorear ajedrez?','Para niños de 3 a 5 años, colorear es una forma tranquila de conocer las piezas antes de jugar: el niño mira la forma de la torre, la cruz del rey o la corona de la reina (dama).'],
  ['Ideas para colorear','',{table:['5 ideas de ajedrez para colorear',['Idea','Qué aprende el niño'],[['Colorear un tablero de 8 × 8 alternando claro y oscuro','Que las casillas cambian de color y la esquina inferior derecha es clara'],['Dibujar y colorear las 6 piezas','Nombres y formas'],['Colorear el camino de la torre','Que la torre va en línea recta'],['Colorear las casillas del alfil','Que el alfil siempre está en su color'],['Colorear las casillas adonde puede saltar el caballo (hasta 8)','El salto en L']]]}],
@@ -153,6 +162,7 @@ export const batch1Es=[
  sections:[
  ['¿Qué puede aprender un niño de 8 a 12 años?','Todas las reglas, incluidas el enroque y la captura al paso, y las primeras tácticas: horquilla, clavada y ataque doble. Muchos empiezan a pensar dos o tres jugadas por adelantado.'],
  ['Plan por edades','',{table:['Ajedrez de 8 a 12 años',['Edad','Objetivo','Práctica'],[['8–9','Partidas completas y mates básicos','Mates en una jugada, partidas contra la computadora'],['9–10','Horquillas y clavadas','Ejercicios por tema, 3 o 4 al día'],['10–11','Aperturas por principios','Desarrollar piezas, enrocar, controlar el centro'],['11–12','Planes y finales sencillos','Rey y torre contra rey; anotar partidas']]]}],
+ ['¿Qué ajedrez comprar para un niño de 8 a 12 años?','A esta edad ya sirve un tablero de tamaño normal. Fíjate en cuatro cosas.',{table:['',['Qué mirar','Por qué'],[['Tamaño: casillas de 5 a 6 cm','Es la medida que recomienda la FIDE, la Federación Internacional de Ajedrez, para torneos. Las piezas caben sin chocar.'],['Piezas: forma clásica','Se reconocen de un vistazo y son como las de los clubes y los libros.'],['Material: plástico o madera','El plástico aguanta golpes y se limpia fácil. La madera pesa más y es más delicada.'],['Plegable o enrollable','Se guarda en poco espacio y se lleva al colegio o al club.']]],note:'Mira también que el tablero tenga letras y números en los bordes: ayudan a leer y anotar las jugadas.'}],
  ['¿Cuánto tiempo practicar?','De 20 a 30 minutos, dos o tres veces por semana, es una buena base. Si el niño quiere más, un club permite jugar con otros.',{note:'Cómo elegir: <a href="/es/clases-de-ajedrez-para-ninos/">clases de ajedrez para niños</a>.'}],
  ['¿Es tarde para empezar a los 10 o 12 años?','No. A esta edad las reglas llegan rápido, y nunca es tarde para empezar.'],
  ['¿Cómo mantener la motivación?','Retos con una meta clara, partidas contra rivales de su nivel y revisar juntos una buena jugada después de cada partida.'],
