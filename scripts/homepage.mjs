@@ -1,7 +1,7 @@
 // #860 (02.01.2027): also FAQPage data on the home page, see generate-site.mjs
 export const homeFaq=[
  ['What is a good chess game for kids?','CHEZZIES is a free chess game for kids: no ads, no download, play against the computer, ages 3+. Children follow a story and learn real chess moves one puzzle at a time.'],
- ['Can my child play without knowing chess?','Yes. The game starts with easy tasks. Kids who cannot read yet play with an adult at first.'],
+ ['Can my child play without knowing chess?','Yes. CHEZZIES is made for children who are new to chess. A child who is still learning to read plays with an adult alongside them.'],
  ['Do we need an account?','No. Your child can start as a guest. A free account only saves progress across devices.'],
 ];
 export function homepage(cta,facts,puzzleCount){

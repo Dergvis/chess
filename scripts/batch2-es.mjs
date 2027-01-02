@@ -55,14 +55,14 @@ export const batch2Es=[
  ['¿Dónde practicar las reglas?',W+' Aquí puedes practicar las reglas jugando: si un movimiento no se puede, el juego te explica por qué.']
  ],links:['reglas-del-ajedrez-para-ninos','como-se-mueven-las-piezas-de-ajedrez','enroque-en-ajedrez']},
 
-{slug:'jugar-ajedrez-gratis-sin-registrarse',en:null,title:'Ajedrez contra la computadora, gratis y sin registro | CHEZZIES',h1:'Jugar ajedrez gratis sin registrarse',
+{slug:'jugar-ajedrez-gratis-sin-registrarse',en:null,title:'Ajedrez online gratis sin registrarse, contra la computadora | CHEZZIES',h1:'Jugar ajedrez gratis sin registrarse',
  intro:'Sí: en CHEZZIES juegas ajedrez gratis, en español y sin registrarte; la cuenta solo guarda el progreso.',puzzle:['checkmate',2],keep:'Seguir jugando en CHEZZIES',
  sections:[
- ['Ajedrez contra la computadora para niños','Sí: en CHEZZIES los niños juegan ajedrez contra la computadora (el ordenador), gratis y sin registro. Cada rival es un personaje del juego y siempre está listo para jugar. Los primeros son fáciles.'],
+ ['Ajedrez contra la computadora para niños','Sí: en CHEZZIES los niños juegan ajedrez contra la computadora (el ordenador), gratis y sin registro. Juegas contra personajes del juego que mueve la computadora: no hay que esperar a otra persona. Hay rivales fáciles para empezar.'],
  ['¿Se puede jugar ajedrez online sin registrarse?','Sí. Abres el juego en el navegador y empiezas a jugar. Si creas una cuenta, el juego guarda tu progreso; si no, juegas igual.'],
  ['¿Qué hay en el juego?','Una aventura de ajedrez con historia y personajes, y {count} problemas con pista y respuesta. Cuando una jugada no vale, el juego te explica por qué.'],
- ['¿Es para niños?','Sí, está hecho para niños desde 3 años. Sin chat con otros jugadores.'],
- ['¿Qué necesito para jugar?',W]
+ ['¿Es para niños?','Sí, está hecho para niños desde 3 años. No juegan con otras personas: los rivales son de la computadora y no hay chat con otros jugadores.'],
+ ['¿Qué necesito para jugar?','Solo un navegador, en la computadora, la tableta o el celular. '+W]
  ],links:['ajedrez-online-para-ninos','juegos-de-ajedrez-para-ninos','problemas-de-ajedrez-para-ninos']},
 
 {slug:'aprender-ajedrez-desde-cero',en:null,title:'Aprender ajedrez desde cero: 7 pasos | CHEZZIES',h1:'Aprender ajedrez desde cero',
