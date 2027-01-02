@@ -1,0 +1,2 @@
+import {test} from 'node:test';import assert from 'node:assert';import {Chess} from 'chess.js';import {dailyBoards} from './batch6-en.mjs';
+test('batch6: daily puzzle boards — legal, answer correct and unique for mates',()=>{for(const [fen,san] of dailyBoards){const c=new Chess(fen);const m=c.move(san);assert.ok(m,fen);if(san.endsWith('#')){assert.ok(c.isCheckmate(),fen);c.undo();const mates=c.moves().filter(x=>{c.move(x);const r=c.isCheckmate();c.undo();return r;});assert.deepStrictEqual(mates,[san],fen);}}});
